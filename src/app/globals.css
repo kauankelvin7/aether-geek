@@ -1,0 +1,397 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   AETHER GEEK — Design System Neo-Retrô Editorial v1.0
+   Tokens semânticos (espelho de design-tokens.json / DESIGN.md).
+   Nomes do protótipo auditado (--void, --panel, --ink...) mapeados
+   para os nomes semânticos oficiais (--bg-void, --text-ink...).
+   ============================================================ */
+
+/* Tema claro = padrão */
+:root {
+  --void: #f1f0fb;
+  --panel: #ffffff;
+  --panel2: #e8e6f7;
+  --rule: #cfcbea;
+  --ink: #191535;
+  --mute: #5b5683;
+  --ether: #5a45e6;
+  --ember: #c9391a;
+  --mint: #07806a;
+  --gilt: #8f6200;
+  --sky: #0a6fb5;
+  --on: #ffffff;
+
+  --bg-void: var(--void);
+  --bg-panel: var(--panel);
+  --bg-panel-alt: var(--panel2);
+  --border-rule: var(--rule);
+  --text-ink: var(--ink);
+  --text-muted: var(--mute);
+  --text-on-accent: var(--on);
+  --accent-ether: var(--ether);
+  --accent-ember: var(--ember);
+  --accent-mint: var(--mint);
+  --accent-gilt: var(--gilt);
+  --accent-sky: var(--sky);
+
+  color-scheme: light;
+}
+
+/* Tema escuro via sistema (sem escolha manual salva) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --void: #0d0b1a;
+    --panel: #151230;
+    --panel2: #1d1940;
+    --rule: #2d2858;
+    --ink: #ece7f7;
+    --mute: #a09ac4;
+    --ether: #9a8aff;
+    --ember: #ff6a4d;
+    --mint: #5ee6c4;
+    --gilt: #f4c542;
+    --sky: #5cc0ff;
+    --on: #0d0b1a;
+    color-scheme: dark;
+  }
+}
+
+/* Tema escuro manual (localStorage: aether-theme) */
+:root[data-theme='dark'] {
+  --void: #0d0b1a;
+  --panel: #151230;
+  --panel2: #1d1940;
+  --rule: #2d2858;
+  --ink: #ece7f7;
+  --mute: #a09ac4;
+  --ether: #9a8aff;
+  --ember: #ff6a4d;
+  --mint: #5ee6c4;
+  --gilt: #f4c542;
+  --sky: #5cc0ff;
+  --on: #0d0b1a;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Âncoras (#review-semana, #ultimas, #newsletter) nunca sob ticker+header */
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 118px);
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-ink);
+  font-family: theme(fontFamily.sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+::selection {
+  background: var(--accent-ether);
+  color: var(--text-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ether);
+  outline-offset: 3px;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Container oficial: 1200px, padding fluido e safe-area lateral */
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+  padding-left: max(clamp(16px, 3vw, 28px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 28px), env(safe-area-inset-right, 0px));
+}
+
+/* Ritmo vertical das seções */
+.section {
+  margin-top: clamp(36px, 6vw, 64px);
+}
+
+/* ------------------------------------------------------------
+   Glass — REGRA DE PERFORMANCE: backdrop-filter SOMENTE no
+   Header, no modal de busca e em badges de destaque.
+   Nunca em listas longas de cards.
+   ------------------------------------------------------------ */
+.glass {
+  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border-bottom: 1px solid var(--border-rule);
+}
+.glass-panel {
+  background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid var(--border-rule);
+}
+.glass-badge {
+  background: color-mix(in srgb, var(--bg-void) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-rule);
+}
+
+/* Superfície sólida de cards e painéis (sem blur) */
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-rule);
+  border-radius: 4px;
+}
+
+.divider > * + * {
+  border-top: 1px solid var(--border-rule);
+}
+
+/* Etiqueta pixelada de editoria (Silkscreen — só textos curtos) */
+.pixel-tag {
+  font-family: theme(fontFamily.pixel);
+  font-size: 0.65rem;
+  line-height: 1;
+  color: var(--c, var(--accent-ether));
+  border: 1px solid var(--c, var(--accent-ether));
+  background: var(--bg-void);
+  padding: 4px 7px 3px;
+  white-space: nowrap;
+}
+
+/* Botão com sombra pixel (protótipo: .b) */
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-panel);
+  color: var(--text-ink);
+  font-family: theme(fontFamily.mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--border-rule);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-pixel:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--accent-ether);
+}
+.btn-pixel:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--accent-ether);
+}
+.btn-pixel.pri {
+  background: var(--accent-ether);
+  border-color: var(--accent-ether);
+  color: var(--text-on-accent);
+}
+
+/* Divisor de seção com linha tracejada mono (protótipo: .rule) */
+.rule-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: theme(fontFamily.mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rule-head::after {
+  content: '────────────────────────────────────────────────────────────';
+  color: var(--border-rule);
+  overflow: hidden;
+  flex: 1;
+  font-weight: 400;
+}
+
+/* Moldura de capa com canto pixelado (protótipo: .cover) */
+.cover-frame {
+  clip-path: polygon(
+    0 6px, 6px 6px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+/* ------------------------------------------------------------
+   Ticker "Em Pauta" — pausa no hover/foco, no botão e com
+   prefers-reduced-motion.
+   ------------------------------------------------------------ */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll 70s linear infinite;
+}
+.ticker-track.paused,
+.ticker-mask:hover .ticker-track,
+.ticker-mask:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-mask {
+  overflow: hidden;
+  flex: 1;
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.blink {
+  animation: blink 1.4s steps(1) infinite;
+}
+
+/* Barra visual de pontuação da review */
+.score-track {
+  height: 12px;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-panel-alt);
+  overflow: hidden;
+}
+.score-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-gilt) 0 8px,
+    color-mix(in srgb, var(--accent-gilt) 72%, transparent) 8px 10px
+  );
+}
+
+/* Assinatura ASCII discreta do rodapé */
+.ascii-sig {
+  font-family: theme(fontFamily.mono);
+  font-size: clamp(6px, 1.6vw, 11px);
+  line-height: 1.35;
+  white-space: pre;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--accent-ether), var(--accent-ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* ------------------------------------------------------------
+   Corpo da matéria — conforto de leitura (DS 3.3/3.4):
+   1.0625–1.125rem, line-height 1.7–1.75, respiro de 20–24px.
+   ------------------------------------------------------------ */
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--text-ink);
+  max-width: 65ch;
+}
+.article-body p {
+  margin: 0 0 1.35em; /* ≈ 22px a 1.0625rem */
+}
+.article-body p:first-of-type {
+  font-size: 1.14em;
+}
+.article-body h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 1.7em 0 0.65em;
+}
+.article-body h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.5em 0 0.55em;
+}
+.article-body blockquote {
+  border-left: 3px solid var(--accent-ether);
+  padding-left: 1.1em;
+  margin: 1.8em 0;
+  font-size: 1.18rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.article-body a {
+  color: var(--accent-ether);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.35em;
+  padding-left: 1.4em;
+}
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li { margin-bottom: 0.4em; }
+
+/* ------------------------------------------------------------
+   RESPONSIVIDADE MOBILE-FIRST (reforço do Kauan)
+   Base = telas pequenas (320px–390px). Os min-width abaixo só
+   ADICIONAM respiro conforme a tela cresce; grids, tipografia
+   fluida (clamp) e colunas são definidos nos componentes com a
+   mesma lógica progressiva (base → sm 641px → lg 1024px).
+   ------------------------------------------------------------ */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* Títulos de seção fluidos quando usados sem clamp inline */
+h1 { font-size: clamp(1.7rem, 5vw, 2.7rem); }
+h2 { font-size: clamp(1.3rem, 3.4vw, 1.9rem); }
+h3 { font-size: clamp(1.02rem, 2.4vw, 1.2rem); }
+
+@media (max-width: 400px) {
+  .rule-head { font-size: 0.85rem; }
+  .btn-pixel { padding-inline: 10px; }
+  .pixel-tag { font-size: 0.58rem; }
+}
+
+@media (min-width: 641px) {
+  body { font-size: 17px; }
+}
+
+@media (min-width: 1024px) {
+  body { font-size: 17.5px; }
+  .section { margin-top: 64px; }
+}
+
+@media (min-width: 1440px) {
+  .wrap { padding-inline: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-mask {
+    overflow-x: auto;
+  }
+}

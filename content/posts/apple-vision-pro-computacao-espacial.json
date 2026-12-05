@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "slug": "apple-vision-pro-computacao-espacial",
+  "title": "Vision Pro e a aposta da Apple na computação espacial",
+  "subtitle": "Entre o preço salgado e a tecnologia absurda, o headset da Apple é menos um produto e mais um manifesto sobre o futuro das telas.",
+  "category": "Tech",
+  "editorias": [
+    "tecnologia"
+  ],
+  "tags": [
+    "apple",
+    "vision-pro",
+    "realidade-mista"
+  ],
+  "author": "Atlas",
+  "publishedAt": "2026-11-25T09:00:00-03:00",
+  "updatedAt": "2026-11-25T09:00:00-03:00",
+  "readTimeMinutes": 6,
+  "cover": {
+    "src": "/images/posts/apple-vision-pro-computacao-espacial.webp",
+    "alt": "O Vision Pro visto de frente: painéis micro-OLED e o EyeSight, a tela externa que mostra os olhos de quem usa o headset.",
+    "caption": "O Vision Pro visto de frente: painéis micro-OLED e o EyeSight, a tela externa que mostra os olhos de quem usa o headset.",
+    "credit": "Apple"
+  },
+  "isHero": false,
+  "isTrending": false,
+  "isFeaturedReview": false,
+  "status": "published",
+  "sources": [
+    {
+      "name": "Apple — Apple Vision Pro (página oficial)",
+      "url": "https://www.apple.com/apple-vision-pro/"
+    }
+  ],
+  "contentHtml": "<p>A Apple raramente chega primeiro — chega quando acredita que a tecnologia finalmente aguenta a experiência que ela quer vender. Com o Vision Pro, a empresa tenta fazer pela realidade mista o que o iPhone fez pelos smartphones: não inventar a categoria, mas definir como ela deveria funcionar.</p><h2>Tecnologia de outro planeta</h2><p>Os números impressionam: dois painéis micro-OLED com 23 milhões de pixels combinados, rastreamento ocular preciso o bastante para substituir o cursor e um sistema de câmeras que reconstrói o ambiente em tempo real com latência quase imperceptível. O gesto de pinça para clicar, depois de cinco minutos, parece mais natural do que qualquer controle de VR já lançado.</p><p>O EyeSight — a tela externa que mostra os olhos de quem usa — segue divisivo: genial como conceito social, estranho na prática. Mas é exatamente esse tipo de decisão que revela a ambição do produto: a Apple não quer um headset para se isolar do mundo, e sim um computador que se sobrepõe a ele.</p><h2>O problema é o preço (e o peso)</h2><p>Os obstáculos são conhecidos: o valor de um carro popular, o conforto que cansa após sessões longas e um catálogo de apps nativos ainda em construção. O Vision Pro de hoje é um kit de desenvolvedor glorificado para early adopters — e a Apple sabe disso.</p><blockquote>Toda plataforma revolucionária da Apple começou cara, limitada e subestimada. O Vision Pro segue o roteiro à risca.</blockquote><p>A pergunta relevante não é se este modelo específico vai vender milhões, mas se a computação espacial é o próximo paradigma. Depois de algumas horas com janelas flutuando sobre a sua sala, voltar a olhar para baixo, para uma telinha de 6 polegadas, parece estranhamente antiquado. É esse sentimento que a Apple está vendendo.</p>"
+}

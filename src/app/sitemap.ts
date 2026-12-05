@@ -1,0 +1,25 @@
+import type { MetadataRoute } from 'next';
+import { EDITORIAS, SITE_URL, getPublishedPosts } from '@/lib/content';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getPublishedPosts();
+  const staticRoutes = ['', '/sobre', '/contato', '/privacidade', '/termos'].map((route) => ({
+    url: `${SITE_URL}${route}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: route === '' ? 1 : 0.6,
+  }));
+  const editorias = EDITORIAS.map((e) => ({
+    url: `${SITE_URL}/editoria/${e.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'daily' as const,
+    priority: 0.8,
+  }));
+  const materias = posts.map((p) => ({
+    url: `${SITE_URL}/materia/${p.slug}`,
+    lastModified: new Date(p.updatedAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }));
+  return [...staticRoutes, ...editorias, ...materias];
+}
