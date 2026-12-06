@@ -41,10 +41,18 @@ export function AffiliateLinksRow({ links }: { links?: AffiliateLink[] }) {
                 {item.priceHint}
               </span>
             ) : null}
+            <span className="whitespace-nowrap font-sans text-xs font-bold text-[var(--accent-editorial)]">
+              Ver oferta
+            </span>
             <IconArrowRight size={16} />
           </a>
         ))}
       </div>
+      {links.some((item) => item.verifiedAt) ? (
+        <p className="mt-2 font-mono text-[0.6875rem] text-[var(--ink-3)]">
+          Preço verificado em {links.find((item) => item.verifiedAt)?.verifiedAt}
+        </p>
+      ) : null}
     </div>
   );
 }
