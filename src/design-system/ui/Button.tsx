@@ -6,7 +6,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 /**
- * Botão editorial Aether DS: zero border-radius, zero sombra,
+ * Botão editorial Éter DS: zero border-radius, zero sombra,
  * filete nítido de 1px, curva orgânica (< 250ms) e feedback tátil active:scale-[0.97].
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(

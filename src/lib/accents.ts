@@ -1,5 +1,5 @@
 /**
- * Acentos editoriais Aether DS (Direção A v1.0):
+ * Acentos editoriais Éter DS (Direção A v1.0):
  * A paleta é sóbria (papel, tinta, filete) com brasa (--ember) como único
  * acento editorial, usado em no máximo 1 destaque por bloco.
  * Mantemos o contrato de função para compatibilidade com rotas existentes.

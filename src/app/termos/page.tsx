@@ -6,7 +6,7 @@ import { Rule } from '@/design-system/ui/Rule';
 export const metadata: Metadata = {
   title: 'Termos de Uso',
   description:
-    'Termos de uso, direitos autorais (Lei nº 9.610/1998), transparência comercial (CDC / CONAR) e conformidade legal do Aether Geek.',
+    'Termos de uso, direitos autorais (Lei nº 9.610/1998), transparência comercial (CDC / CONAR) e conformidade legal do Éter Geek.',
 };
 
 export default function TermosPage() {
@@ -23,7 +23,7 @@ export default function TermosPage() {
 
       <div className="article-body mt-7">
         <p>
-          Ao acessar o Aether Geek, você concorda com estes termos. Eles seguem a legislação
+          Ao acessar o Éter Geek, você concorda com estes termos. Eles seguem a legislação
           brasileira vigente — em especial o Marco Civil da Internet (Lei nº 12.965/2014), a Lei de
           Direitos Autorais (Lei nº 9.610/1998), o Código de Defesa do Consumidor (Lei nº 8.078/1990)
           e a LGPD (Lei nº 13.709/2018).
@@ -31,7 +31,7 @@ export default function TermosPage() {
 
         <h2>1. Conteúdo e direitos autorais (Lei nº 9.610/1998)</h2>
         <p>
-          Os textos publicados no Aether Geek são de nossa autoria editorial e podem ser citados para
+          Os textos publicados no Éter Geek são de nossa autoria editorial e podem ser citados para
           fins informativos ou críticos com crédito explícito e link para a matéria original.
           Imagens, capturas de tela e materiais de divulgação pertencem aos respectivos estúdios,
           fabricantes e distribuidoras — sempre creditados na legenda e usados sob o amparo do
@@ -40,7 +40,7 @@ export default function TermosPage() {
 
         <h2>2. Independência editorial, reviews e transparência comercial</h2>
         <p>
-          O acesso ao Aether Geek é gratuito ao leitor. Reviews expressam avaliação editorial
+          O acesso ao Éter Geek é gratuito ao leitor. Reviews expressam avaliação editorial
           independente no momento da publicação. Em conformidade com o Código de Defesa do Consumidor
           (Art. 36) e as diretrizes do CONAR, não publicamos publieditorial disfarçado de notícia
           nem comercializamos notas de review. Caso o portal venha a veicular parcerias comerciais,
@@ -68,7 +68,7 @@ export default function TermosPage() {
         <p>
           Para dúvidas, pedidos de direito de resposta, notificações de direitos autorais ou
           correções, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>.
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>.
         </p>
       </div>
     </article>

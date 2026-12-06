@@ -7,7 +7,7 @@ import { OpenPreferencesButton } from '@/components/layout/OpenPreferencesButton
 export const metadata: Metadata = {
   title: 'Política de Cookies (LGPD e Google AdSense)',
   description:
-    'Como o Aether Geek usa cookies, armazenamento local, Google Consent Mode v2 e Google AdSense em conformidade com a LGPD (Lei nº 13.709/2018).',
+    'Como o Éter Geek usa cookies, armazenamento local, Google Consent Mode v2 e Google AdSense em conformidade com a LGPD (Lei nº 13.709/2018).',
 };
 
 export default function CookiesPage() {
@@ -18,14 +18,14 @@ export default function CookiesPage() {
         Política de Cookies
       </h1>
       <p className="mt-3 font-mono text-xs text-[var(--ink-3)]">
-        Última atualização: 5 de dezembro de 2026 · Controlador: Aether Geek (Redação Editorial)
+        Última atualização: 5 de dezembro de 2026 · Controlador: Éter Geek (Redação Editorial)
       </p>
       <Rule variant="thin" className="mt-5" />
 
       <div className="article-body mt-7">
         <p>
           Esta Política de Cookies explica o que são cookies e tecnologias equivalentes (como{' '}
-          <code>localStorage</code>), quais categorias utilizamos no <strong>Aether Geek</strong>,
+          <code>localStorage</code>), quais categorias utilizamos no <strong>Éter Geek</strong>,
           como funciona a exibição de anúncios via <strong>Google AdSense</strong> com{' '}
           <strong>Google Consent Mode v2</strong> e como você pode gerenciar ou revogar seu
           consentimento a qualquer momento.
@@ -58,7 +58,7 @@ export default function CookiesPage() {
                 <td>
                   <code>aether-theme</code>, <code>aether-locale</code>, <code>aether-saved</code>,{' '}
                   <code>aether-ticker-paused</code>, <code>aether-cookie-consent-v1</code>,{' '}
-                  <code>aether_consent</code> (Aether Geek)
+                  <code>aether_consent</code> (Éter Geek)
                 </td>
                 <td>
                   Preserva tema Papel/CRT, idioma selecionado, pausa do ticker, lista de salvos e o
@@ -163,7 +163,7 @@ export default function CookiesPage() {
           direito a confirmação da existência de tratamento, acesso, correção, anonimização ou
           eliminação de dados, portabilidade, informação sobre compartilhamento e revogação do
           consentimento. Para exercer seus direitos, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a> ou consulte nossa{' '}
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a> ou consulte nossa{' '}
           <Link href="/privacidade">Política de Privacidade (LGPD)</Link>.
         </p>
       </div>

@@ -35,7 +35,7 @@ async function expectAllImagesLoaded(page: Page) {
   expect(broken, `imagens quebradas: ${broken.join(', ')}`).toEqual([]);
 }
 
-test.describe('Aether Geek — Edição Diária: auditoria editorial, SEO e acessibilidade', () => {
+test.describe('Éter Geek — Edição Diária: auditoria editorial, SEO e acessibilidade', () => {
   test('SEO na raiz: sitemap, news-sitemap, robots, rss geral, rss por editoria e OG respondem 200', async ({
     request,
   }) => {
@@ -59,7 +59,7 @@ test.describe('Aether Geek — Edição Diária: auditoria editorial, SEO e aces
     expect(sitemap).toContain('/equipe');
 
     const rss = await (await request.get('/rss.xml')).text();
-    expect(rss).toContain('Aether Geek');
+    expect(rss).toContain('Éter Geek');
     expect(rss).toContain('GTA VI');
   });
 
@@ -114,7 +114,7 @@ test.describe('Aether Geek — Edição Diária: auditoria editorial, SEO e aces
     const audit = watch(page);
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('GTA VI');
-    await expect(page.locator('#site-header')).toContainText(/Aether Geek/i);
+    await expect(page.locator('#site-header')).toContainText(/Éter Geek/i);
     await expectAllImagesLoaded(page);
 
     const axeResults = await new AxeBuilder({ page })
@@ -181,7 +181,7 @@ test.describe('Aether Geek — Edição Diária: auditoria editorial, SEO e aces
       ['/termos', 'Termos'],
       ['/acessibilidade', 'Acessibilidade'],
       ['/busca', 'Buscar'],
-      ['/design-system', 'Aether Geek'],
+      ['/design-system', 'Éter Geek'],
     ] as const) {
       await page.goto(route);
       await expect(page.locator('h1')).toContainText(heading);
@@ -192,7 +192,7 @@ test.describe('Aether Geek — Edição Diária: auditoria editorial, SEO e aces
   });
 });
 
-test.describe('Aether Geek — Tema, Movimento Reduzido em 2 camadas, Ticker, Salvos e Responsividade', () => {
+test.describe('Éter Geek — Tema, Movimento Reduzido em 2 camadas, Ticker, Salvos e Responsividade', () => {
   test('tema Claro/Escuro alterna data-theme e persiste após reload', async ({ page }) => {
     const audit = watch(page);
     await page.goto('/');

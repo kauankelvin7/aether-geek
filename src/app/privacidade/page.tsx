@@ -7,7 +7,7 @@ import { OpenPreferencesButton } from '@/components/layout/OpenPreferencesButton
 export const metadata: Metadata = {
   title: 'Política de Privacidade (LGPD)',
   description:
-    'Como o Aether Geek trata dados pessoais em conformidade com a LGPD (Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).',
+    'Como o Éter Geek trata dados pessoais em conformidade com a LGPD (Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).',
 };
 
 export default function PrivacidadePage() {
@@ -18,13 +18,13 @@ export default function PrivacidadePage() {
         Política de Privacidade
       </h1>
       <p className="mt-3 font-mono text-xs text-[var(--ink-3)]">
-        Última atualização: 5 de dezembro de 2026 · Controlador: Aether Geek (Redação Editorial)
+        Última atualização: 5 de dezembro de 2026 · Controlador: Éter Geek (Redação Editorial)
       </p>
       <Rule variant="thin" className="mt-5" />
 
       <div className="article-body mt-7">
         <p>
-          Esta política explica de forma direta quais dados o Aether Geek coleta, com qual base
+          Esta política explica de forma direta quais dados o Éter Geek coleta, com qual base
           legal e como você exerce seus direitos — em conformidade com a Lei Geral de Proteção de
           Dados Pessoais (LGPD, Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).
         </p>
@@ -58,7 +58,7 @@ export default function PrivacidadePage() {
 
         <h2>3. Cookies, Google Consent Mode v2 e Google AdSense</h2>
         <p>
-          O Aether Geek adota privacidade por padrão (<em>privacy by design</em>) integrada ao{' '}
+          O Éter Geek adota privacidade por padrão (<em>privacy by design</em>) integrada ao{' '}
           <strong>Google Consent Mode v2</strong>: por padrão, todos os cookies de métricas e
           publicidade (<code>ad_storage</code>, <code>ad_user_data</code>,{' '}
           <code>ad_personalization</code> e <code>analytics_storage</code>) iniciam negados (
@@ -92,15 +92,15 @@ export default function PrivacidadePage() {
           Você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos
           dados, correção de dados incompletos ou desatualizados, eliminação, portabilidade e
           revogação do consentimento. Para exercer qualquer direito, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Respondemos em
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>. Respondemos em
           até 15 dias corridos, conforme o Art. 19 da LGPD.
         </p>
 
         <h2>5. Encarregado pelo Tratamento de Dados (DPO — Art. 41)</h2>
         <p>
-          Encarregado (DPO): <strong>Kauan Kelvin — Redação Aether Geek</strong>. Canal oficial de
+          Encarregado (DPO): <strong>Kauan Kelvin — Redação Éter Geek</strong>. Canal oficial de
           atendimento:{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Veja também os{' '}
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>. Veja também os{' '}
           <Link href="/termos">Termos de Uso</Link> e a nossa{' '}
           <Link href="/acessibilidade">Declaração de Acessibilidade</Link>.
         </p>

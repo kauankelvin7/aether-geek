@@ -276,7 +276,7 @@ const ptBR: Dictionary = {
     saved: 'Salvos',
     savedAria: 'Abrir lista de matérias salvas',
     quickNavAria: 'Navegação rápida',
-    homeAria: 'Aether Geek — capa',
+    homeAria: 'Éter Geek — capa',
     closeNotice: 'Fechar aviso',
   },
   nav: {
@@ -338,7 +338,7 @@ const ptBR: Dictionary = {
       lean: 'Edição enxuta',
     },
     briefingTitle: 'Briefing de Sábado',
-    briefingDesc: 'Curadoria semanal com as fontes oficiais que orientam a pauta do Aether Geek.',
+    briefingDesc: 'Curadoria semanal com as fontes oficiais que orientam a pauta do Éter Geek.',
     calendarTitle: 'Política de datas',
     calendarDesc: 'Diferenciamos publicado, atualizado e revisitado. Nada volta para a capa disfarçado de novo.',
     transparencyTitle: 'Compromisso de fontes',
@@ -414,7 +414,7 @@ const ptBR: Dictionary = {
     learnMore: 'Ler Política de Cookies',
     modalTitle: 'Preferências de Cookies',
     modalSubtitle:
-      'Escolha como o Aether Geek pode usar cookies e tecnologias semelhantes (Google Consent Mode v2 + LGPD). Você pode alterar sua escolha a qualquer momento pelo rodapé.',
+      'Escolha como o Éter Geek pode usar cookies e tecnologias semelhantes (Google Consent Mode v2 + LGPD). Você pode alterar sua escolha a qualquer momento pelo rodapé.',
     essentialTitle: 'Essenciais (sempre ativos)',
     essentialDesc:
       'Armazena tema claro/escuro, idioma da interface, pausa do ticker e sua lista de matérias salvas localmente.',
@@ -430,7 +430,7 @@ const ptBR: Dictionary = {
       'Carrega players incorporados de vídeo sem solicitar confirmação individual em cada matéria.',
     savePreferences: 'Salvar preferências',
     consentSavedToast: 'Preferências de cookies salvas.',
-    acceptedAllToast: 'Cookies aceitos. Obrigado por apoiar o Aether Geek.',
+    acceptedAllToast: 'Cookies aceitos. Obrigado por apoiar o Éter Geek.',
     rejectedNonEssentialToast: 'Apenas cookies essenciais mantidos ativos.',
   },
   search: {
@@ -452,7 +452,7 @@ const ptBR: Dictionary = {
     submit: 'Assinar grátis',
     sending: 'Enviando...',
     consentPrefix:
-      'Aceito receber a newsletter do Aether Geek (double opt-in, cancelamento em 1 clique), conforme a',
+      'Aceito receber a newsletter do Éter Geek (double opt-in, cancelamento em 1 clique), conforme a',
     privacyLink: 'Política de Privacidade (LGPD)',
     confirmedFallback: 'Inscrição confirmada.',
     confirmedSuffix: 'Verifique sua caixa de entrada para confirmar a assinatura (double opt-in).',
@@ -461,7 +461,7 @@ const ptBR: Dictionary = {
   },
   footer: {
     sectionsTitle: 'Editorias',
-    aboutTitle: 'O Aether Geek',
+    aboutTitle: 'O Éter Geek',
     legalTitle: 'Legal e conformidade',
     followTitle: 'Seguir',
     aboutPolicy: 'Sobre e política editorial',
@@ -476,7 +476,7 @@ const ptBR: Dictionary = {
     sitemapLink: 'Mapa do site',
     rssLink: 'Feed RSS',
     newsletterLink: 'Newsletter',
-    copyright: '© 2026 Aether Geek — Jornalismo de cultura pop e tecnologia.',
+    copyright: '© 2026 Éter Geek — Jornalismo de cultura pop e tecnologia.',
     scheduleNote: 'Edições semanais com fontes primárias e política de correções aberta.',
   },
   preferences: {
@@ -550,7 +550,7 @@ const en: Dictionary = {
     saved: 'Saved',
     savedAria: 'Open saved stories list',
     quickNavAria: 'Quick navigation',
-    homeAria: 'Aether Geek — front page',
+    homeAria: 'Éter Geek — front page',
     closeNotice: 'Dismiss notice',
   },
   nav: {
@@ -612,7 +612,7 @@ const en: Dictionary = {
       lean: 'Compact edition',
     },
     briefingTitle: 'Saturday Briefing',
-    briefingDesc: 'Weekly curation grounded in official primary sources that guide Aether Geek coverage.',
+    briefingDesc: 'Weekly curation grounded in official primary sources that guide Éter Geek coverage.',
     calendarTitle: 'Dating policy',
     calendarDesc: 'We distinguish published, updated, and revisited dates. No old piece returns disguised as new.',
     transparencyTitle: 'Primary sources pledge',
@@ -688,7 +688,7 @@ const en: Dictionary = {
     learnMore: 'Read Cookie Policy',
     modalTitle: 'Cookie Preferences',
     modalSubtitle:
-      'Choose how Aether Geek uses cookies and similar technologies (Google Consent Mode v2 + LGPD). You can change your choice anytime from the footer.',
+      'Choose how Éter Geek uses cookies and similar technologies (Google Consent Mode v2 + LGPD). You can change your choice anytime from the footer.',
     essentialTitle: 'Essential (always active)',
     essentialDesc:
       'Stores light/dark theme, interface language, ticker pause, and your locally saved reading list.',
@@ -704,7 +704,7 @@ const en: Dictionary = {
       'Loads embedded video players without asking for click-to-load consent on each article.',
     savePreferences: 'Save preferences',
     consentSavedToast: 'Cookie preferences saved.',
-    acceptedAllToast: 'All cookies accepted. Thank you for supporting Aether Geek.',
+    acceptedAllToast: 'All cookies accepted. Thank you for supporting Éter Geek.',
     rejectedNonEssentialToast: 'Only essential cookies remain active.',
   },
   search: {
@@ -726,7 +726,7 @@ const en: Dictionary = {
     submit: 'Subscribe free',
     sending: 'Sending...',
     consentPrefix:
-      'I agree to receive the Aether Geek newsletter (double opt-in, 1-click unsubscribe), under the',
+      'I agree to receive the Éter Geek newsletter (double opt-in, 1-click unsubscribe), under the',
     privacyLink: 'Privacy Policy (LGPD)',
     confirmedFallback: 'Subscription confirmed.',
     confirmedSuffix: 'Check your inbox to confirm your subscription (double opt-in).',
@@ -735,7 +735,7 @@ const en: Dictionary = {
   },
   footer: {
     sectionsTitle: 'Sections',
-    aboutTitle: 'Aether Geek',
+    aboutTitle: 'Éter Geek',
     legalTitle: 'Legal & compliance',
     followTitle: 'Follow',
     aboutPolicy: 'About & editorial policy',
@@ -750,7 +750,7 @@ const en: Dictionary = {
     sitemapLink: 'Sitemap',
     rssLink: 'RSS Feed',
     newsletterLink: 'Newsletter',
-    copyright: '© 2026 Aether Geek — Pop culture and technology journalism.',
+    copyright: '© 2026 Éter Geek — Pop culture and technology journalism.',
     scheduleNote: 'Weekly editions backed by primary sources and an open corrections policy.',
   },
   preferences: {
@@ -824,7 +824,7 @@ const es: Dictionary = {
     saved: 'Guardados',
     savedAria: 'Abrir lista de artículos guardados',
     quickNavAria: 'Navegación rápida',
-    homeAria: 'Aether Geek — portada',
+    homeAria: 'Éter Geek — portada',
     closeNotice: 'Cerrar aviso',
   },
   nav: {
@@ -886,7 +886,7 @@ const es: Dictionary = {
       lean: 'Edición concisa',
     },
     briefingTitle: 'Briefing del Sábado',
-    briefingDesc: 'Curaduría semanal con fuentes oficiales que guían la agenda de Aether Geek.',
+    briefingDesc: 'Curaduría semanal con fuentes oficiales que guían la agenda de Éter Geek.',
     calendarTitle: 'Política de fechas',
     calendarDesc: 'Distinguimos publicado, actualizado y revisado. Ningún texto antiguo vuelve disfrazado de nuevo.',
     transparencyTitle: 'Compromiso de fuentes',
@@ -962,7 +962,7 @@ const es: Dictionary = {
     learnMore: 'Leer Política de Cookies',
     modalTitle: 'Preferencias de Cookies',
     modalSubtitle:
-      'Elige cómo Aether Geek utiliza cookies y tecnologías similares (Google Consent Mode v2 + LGPD). Puedes cambiarlo en cualquier momento desde el pie de página.',
+      'Elige cómo Éter Geek utiliza cookies y tecnologías similares (Google Consent Mode v2 + LGPD). Puedes cambiarlo en cualquier momento desde el pie de página.',
     essentialTitle: 'Esenciales (siempre activas)',
     essentialDesc:
       'Guarda el tema claro/oscuro, el idioma de la interfaz, la pausa del ticker y tus artículos guardados localmente.',
@@ -978,7 +978,7 @@ const es: Dictionary = {
       'Carga reproductores de video incrustados sin pedir confirmación individual en cada artículo.',
     savePreferences: 'Guardar preferencias',
     consentSavedToast: 'Preferencias de cookies guardadas.',
-    acceptedAllToast: 'Cookies aceptadas. Gracias por apoyar a Aether Geek.',
+    acceptedAllToast: 'Cookies aceptadas. Gracias por apoyar a Éter Geek.',
     rejectedNonEssentialToast: 'Solo se mantienen activas las cookies esenciales.',
   },
   search: {
@@ -1000,7 +1000,7 @@ const es: Dictionary = {
     submit: 'Suscribirse gratis',
     sending: 'Enviando...',
     consentPrefix:
-      'Acepto recibir el boletín de Aether Geek (doble confirmación, baja en 1 clic), según la',
+      'Acepto recibir el boletín de Éter Geek (doble confirmación, baja en 1 clic), según la',
     privacyLink: 'Política de Privacidad (LGPD)',
     confirmedFallback: 'Suscripción confirmada.',
     confirmedSuffix: 'Revisa tu bandeja de entrada para confirmar tu suscripción (double opt-in).',
@@ -1009,7 +1009,7 @@ const es: Dictionary = {
   },
   footer: {
     sectionsTitle: 'Secciones',
-    aboutTitle: 'Aether Geek',
+    aboutTitle: 'Éter Geek',
     legalTitle: 'Legal y cumplimiento',
     followTitle: 'Seguir',
     aboutPolicy: 'Sobre y política editorial',
@@ -1024,7 +1024,7 @@ const es: Dictionary = {
     sitemapLink: 'Mapa del sitio',
     rssLink: 'Feed RSS',
     newsletterLink: 'Boletín',
-    copyright: '© 2026 Aether Geek — Periodismo de cultura pop y tecnología.',
+    copyright: '© 2026 Éter Geek — Periodismo de cultura pop y tecnología.',
     scheduleNote: 'Ediciones semanales con fuentes primarias y registro abierto de correcciones.',
   },
   preferences: {

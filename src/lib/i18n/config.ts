@@ -1,5 +1,5 @@
 /**
- * Configuração de internacionalização (i18n) do Aether Geek (Bloco A.1).
+ * Configuração de internacionalização (i18n) do Éter Geek (Bloco A.1).
  * Idioma padrão inicial: pt-BR (conteúdo editorial em português),
  * com opção explícita para EN, ES ou detecção automática do sistema nas preferências.
  */

@@ -1,68 +1,46 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
+import React, { useEffect, useState } from 'react';
 import { BRAND } from '@/lib/brand';
 import { isMotionReduced } from '@/lib/motion';
 
-const SESSION_KEY = 'aether-nameplate-seen';
+const TypeGardenCanvas = dynamic(
+  () => import('@/components/fx/TypeGardenCanvas').then((m) => m.TypeGardenCanvas),
+  { ssr: false },
+);
 
 /**
- * C01 — Nameplate composto (Momento Assinatura A):
- * Wordmark em serifa display grande (Newsreader, caixa-alta, tracking aberto).
- * Entra como composição em chumbo (GSAP SplitText em steps) APENAS na 1ª visita
- * da sessão em desktop (>= 768px) e nunca bloqueia LCP ou leitores de tela.
+ * C01 — Nameplate composto (Momento Assinatura do Éter Geek):
+ * - SSR / mobile (< 768px) / Movimento Reduzido: wordmark puro em Newsreader display caixa-alta (0ms LCP).
+ * - Desktop (>= 768px, pointer fine, movimento normal): jardim tipográfico em 2 camadas
+ *   (hastes e folhas em `--moss` e rosas em `--accent-editorial` entrelaçadas ao redor de `ÉTER GEEK`),
+ *   com inclinação suave ao cursor e borboletas ao clique.
  */
 export function MastheadBrand({ compact = false }: { compact?: boolean }) {
-  const titleRef = useRef<HTMLSpanElement>(null);
+  const [gardenActive, setGardenActive] = useState(false);
+  const [gardenPainted, setGardenPainted] = useState(false);
 
   useEffect(() => {
-    if (compact || isMotionReduced()) return;
-    if (window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches) return;
-    const el = titleRef.current;
-    if (!el) return;
+    if (compact) return;
 
-    try {
-      if (window.sessionStorage.getItem(SESSION_KEY) === '1') return;
-      window.sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      return;
-    }
+    const evaluate = () => {
+      const fineDesktop =
+        window.innerWidth >= 768 && !window.matchMedia('(pointer: coarse)').matches;
+      const canAnimate = fineDesktop && !isMotionReduced();
+      setGardenActive(canAnimate);
+      if (!canAnimate) setGardenPainted(false);
+    };
 
-    let reverted = false;
-    let splitInstance: { revert: () => void; chars: Element[] } | null = null;
-
-    void (async () => {
-      try {
-        const [{ gsap }, { SplitText }] = await Promise.all([
-          import('gsap'),
-          import('gsap/SplitText'),
-        ]);
-        gsap.registerPlugin(SplitText);
-        if (reverted || !el || isMotionReduced()) return;
-        splitInstance = SplitText.create(el, { type: 'chars', mask: 'chars' });
-        gsap.fromTo(
-          splitInstance.chars,
-          { yPercent: 100, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.28,
-            stagger: 0.016,
-            ease: 'steps(6)',
-            clearProps: 'transform,opacity',
-            onComplete: () => {
-              if (!reverted) splitInstance?.revert();
-            },
-          },
-        );
-      } catch {
-        // Fallback estático silencioso
-      }
-    })();
-
+    evaluate();
+    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    window.addEventListener('resize', evaluate, { passive: true });
+    mqMotion.addEventListener('change', evaluate);
+    window.addEventListener('aether-motion-change', evaluate);
     return () => {
-      reverted = true;
-      splitInstance?.revert();
+      window.removeEventListener('resize', evaluate);
+      mqMotion.removeEventListener('change', evaluate);
+      window.removeEventListener('aether-motion-change', evaluate);
     };
   }, [compact]);
 
@@ -75,13 +53,34 @@ export function MastheadBrand({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <span className="block">
+    <span className="relative block">
       <span className="sr-only">{BRAND.name}</span>
+
+      {gardenActive ? (
+        <span className="block h-[124px] w-[min(740px,88vw)]">
+          <TypeGardenCanvas
+            text={BRAND.uppercaseName}
+            density={0.58}
+            seed={19}
+            fontHeightRatio={0.48}
+            trackingEm={0.09}
+            transparentBg
+            className="h-full w-full"
+            onReady={() => setGardenPainted(true)}
+          />
+        </span>
+      ) : null}
+
       <span
-        ref={titleRef}
         aria-hidden="true"
         data-nameplate="true"
-        className="block font-display text-[length:var(--text-masthead)] font-bold uppercase leading-[0.98] tracking-[0.1em] text-[var(--ink)]"
+        className={`font-display text-[length:var(--text-masthead)] font-bold uppercase leading-[0.98] tracking-[0.1em] text-[var(--ink)] ${
+          gardenActive && gardenPainted
+            ? 'invisible pointer-events-none absolute inset-0 flex items-center justify-center'
+            : gardenActive
+              ? 'pointer-events-none absolute inset-0 flex items-center justify-center'
+              : 'block'
+        }`}
       >
         {BRAND.uppercaseName}
       </span>

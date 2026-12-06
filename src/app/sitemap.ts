@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacidade',
     '/cookies',
     '/termos',
+    '/jardim',
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date(),

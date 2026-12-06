@@ -1,5 +1,5 @@
 /**
- * Aether Geek DS — Tokens em TypeScript (espelho tipado de tokens.css).
+ * Éter Geek DS — Tokens em TypeScript (espelho tipado de tokens.css).
  * Redesign "Edição Diária": Jornal Puro (#F9F7F2 / #101014) + Alma de Cartucho.
  */
 

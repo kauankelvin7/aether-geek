@@ -9,6 +9,7 @@ import { Rule } from '@/design-system/ui/Rule';
 import { SectionErrorBoundary } from '@/design-system/ui/ErrorState';
 import { StoryCard } from '../editorial/StoryCard';
 import { RevealBelowFold } from '../editorial/RevealBelowFold';
+import { SplitHeadline } from '../text/SplitHeadline';
 import ReviewSpotlight from '../ReviewSpotlight';
 import LatestGrid from '../LatestGrid';
 import NewsletterForm from '../NewsletterForm';
@@ -108,12 +109,13 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
           <section aria-labelledby="destaques-titulo">
             <Rule variant="double" />
             <div className="mt-4 mb-6 flex items-baseline justify-between gap-2">
-              <h2
+              <SplitHeadline
+                as="h2"
                 id="destaques-titulo"
                 className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
               >
                 ▸ Destaques
-              </h2>
+              </SplitHeadline>
               <span className="font-mono text-[11px] text-[var(--ink-3)]">
                 Curadoria da redação
               </span>
@@ -152,12 +154,13 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
       <RevealBelowFold delayMs={60}>
         <section aria-labelledby="ultimas-titulo" className="border-t-2 border-[var(--ink)] pt-5">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2
+            <SplitHeadline
+              as="h2"
               id="ultimas-titulo"
               className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
             >
               ▸ Últimas Matérias
-            </h2>
+            </SplitHeadline>
             <p className="font-mono text-xs text-[var(--ink-3)]">
               {totalPublished} matérias · {shownAboveCount} já exibidas acima
             </p>
@@ -183,12 +186,13 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--newsletter-accent)]">
               [ NEWSLETTER ]
             </span>
-            <h2
+            <SplitHeadline
+              as="h2"
               id="newsletter-titulo"
               className="mt-2 font-display text-[length:var(--text-h2)] font-bold leading-[1.1] tracking-[-0.02em]"
             >
               O resumo geek da semana, sem ruído
-            </h2>
+            </SplitHeadline>
             <p className="mt-2.5 font-serif text-base leading-relaxed opacity-85">
               Todo sábado, as matérias essenciais com contexto, fontes primárias e zero clickbait
               direto na sua caixa de entrada.

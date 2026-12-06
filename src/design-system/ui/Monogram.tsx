@@ -8,8 +8,9 @@ export interface MonogramProps {
 }
 
 /**
- * Monograma geométrico "A" do Aether Geek (ADENDO-01 D1 / D2):
- * traço limpo editorial em `currentColor` + barra transversal em `--accent-editorial`.
+ * Monograma geométrico autoral "É" do Éter Geek:
+ * - Acento agudo prismático em `--accent-editorial` (folha/prisma estilizado)
+ * - Corpo geométrico "E" de corte editorial limpo em `currentColor`, legível de 16px a 96px
  */
 export function Monogram({ size = 32, className = '', decorative = false }: MonogramProps) {
   return (
@@ -23,11 +24,13 @@ export function Monogram({ size = 32, className = '', decorative = false }: Mono
       aria-hidden={decorative ? true : undefined}
       className={`inline-block shrink-0 ${className}`}
     >
+      {/* Acento agudo / pétala prismática em brasa editorial */}
+      <polygon points="33,5 49,5 40,15 28,15" fill="var(--accent-editorial)" />
+      {/* Corpo geométrico do É com terminais chanfrados */}
       <path
         fill="currentColor"
-        d="M28 10h8l16 44h-8.5l-3.4-10H23.9l-3.4 10H12L28 10zm-1.6 27h11.2L32 20.5 26.4 37z"
+        d="M14 20h36l-4 7H22v7h22l-3.5 6.5H22v8.5h28l-4 7H14V20z"
       />
-      <rect x="26" y="37" width="12" height="5" fill="var(--accent-editorial)" />
     </svg>
   );
 }

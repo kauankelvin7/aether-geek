@@ -119,7 +119,7 @@ export function CommandSearch({ index, open, onOpenChange }: CommandSearchProps)
         data-lenis-prevent
         className="modal-surface-enter w-full max-w-2xl border-2 border-[var(--ink)] bg-[var(--surface-paper)]"
       >
-        <Command label="Buscar no Aether Geek" className="flex flex-col">
+        <Command label="Buscar no Éter Geek" className="flex flex-col">
           <div className="flex items-center gap-3 border-b border-[var(--rule)] px-4 py-3">
             <Search size={18} aria-hidden="true" className="shrink-0 text-[var(--ink-3)]" />
             <Command.Input
@@ -249,6 +249,14 @@ export function CommandSearch({ index, open, onOpenChange }: CommandSearchProps)
               >
                 <Bookmark size={15} aria-hidden="true" />
                 Abrir matérias salvas
+              </Command.Item>
+              <Command.Item
+                value="acao jardim tipografico type garden rosas experimento"
+                onSelect={() => navigateTo('/jardim')}
+                className="flex cursor-pointer items-center gap-2.5 px-3 py-2 font-sans text-sm text-[var(--ink)] aria-selected:bg-[var(--paper-alt)]"
+              >
+                <Sparkles size={15} aria-hidden="true" />
+                Abrir Jardim Tipográfico (Type Garden)
               </Command.Item>
               <Command.Item
                 value="acao alternar movimento reduzido animacoes"

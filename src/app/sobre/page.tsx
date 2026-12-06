@@ -2,29 +2,37 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { Rule } from '@/design-system/ui/Rule';
+import { SplitHeadline } from '@/components/text/SplitHeadline';
+import { TextHighlighter } from '@/components/text/TextHighlighter';
 
 export const metadata: Metadata = {
   title: 'Sobre e Política Editorial',
   description:
-    'Como o Aether Geek trabalha: curadoria humana com apoio de IA, fontes primárias, política de datas e zero clickbait.',
+    'Como o Éter Geek trabalha: curadoria humana com apoio de IA, fontes primárias, política de datas e zero clickbait.',
 };
 
 export default function SobrePage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
       <Kicker>O JORNAL</Kicker>
-      <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
-        Sobre o Aether Geek
-      </h1>
+      <SplitHeadline
+        as="h1"
+        className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]"
+      >
+        Sobre o Éter Geek
+      </SplitHeadline>
       <p className="mt-3 font-serif text-lg leading-relaxed text-[var(--ink-2)]">
-        Jornalismo digital de games, cinema, séries e tecnologia com contexto, fontes primárias e
-        zero clickbait.
+        Jornalismo digital de games, cinema, séries e tecnologia com{' '}
+        <TextHighlighter className="text-[var(--ink)]">
+          contexto, fontes primárias e zero clickbait
+        </TextHighlighter>
+        .
       </p>
       <Rule variant="thin" className="mt-5" />
 
       <div className="article-body mt-7">
         <p>
-          O Aether Geek nasceu para fazer o contrário do que a imprensa apressada de entretenimento
+          O Éter Geek nasceu para fazer o contrário do que a imprensa apressada de entretenimento
           virou: em vez de perseguir o clique fácil, corremos atrás do contexto, da documentação
           original e do texto que respeita o tempo de quem lê.
         </p>
@@ -65,7 +73,7 @@ export default function SobrePage() {
           Errou, corrige — sem apagar a história. Todas as correções factuais ficam registradas no
           corpo da matéria afetada e no índice público de <Link href="/correcoes">Correções</Link>.
           Para reportar um erro, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>.
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>.
         </p>
       </div>
     </article>

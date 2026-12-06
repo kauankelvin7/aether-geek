@@ -13,6 +13,7 @@ import {
 } from '@/lib/motion';
 import { useConsent } from './privacy/ConsentProvider';
 import { useLenis } from './layout/SmoothScroll';
+import { TextHighlighter } from './text/TextHighlighter';
 
 /**
  * C13 — Rodapé editorial ("Edição Diária"):
@@ -64,7 +65,9 @@ export default function Footer() {
             <pre aria-hidden="true" className="ascii-sig text-[var(--ink)]">
               {BRAND.asciiWordmark}
             </pre>
-            <p className="mt-3 font-serif text-sm italic text-[var(--ink-2)]">{BRAND.tagline}</p>
+            <p className="mt-3 font-serif text-sm italic text-[var(--ink-2)]">
+              <TextHighlighter>{BRAND.tagline}</TextHighlighter>
+            </p>
           </div>
 
           <button
@@ -121,6 +124,11 @@ export default function Footer() {
             <li>
               <Link href="/contato" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
                 Contato ({BRAND.email})
+              </Link>
+            </li>
+            <li>
+              <Link href="/jardim" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                Jardim Tipográfico (Lab)
               </Link>
             </li>
           </ul>

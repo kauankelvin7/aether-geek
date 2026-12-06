@@ -6,7 +6,7 @@ export interface PixelIconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 /**
- * Wrapper base da iconografia Aether DS (Seção 4.3):
+ * Wrapper base da iconografia Éter DS (Seção 4.3):
  * grade 24×24, traço de 2px alinhado à grade, sem subpixel, currentColor.
  */
 export function PixelIconBase({

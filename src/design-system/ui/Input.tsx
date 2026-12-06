@@ -2,7 +2,7 @@ import React from 'react';
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
 
-/** Campo de texto editorial Aether DS: cantos retos, filete 1px, foco brasa 2px. */
+/** Campo de texto editorial Éter DS: cantos retos, filete 1px, foco brasa 2px. */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
   { className = '', ...rest },
   ref,

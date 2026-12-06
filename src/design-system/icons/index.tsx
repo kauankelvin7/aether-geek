@@ -2,7 +2,7 @@ import React from 'react';
 import { PixelIconBase, type PixelIconProps } from './PixelIcon';
 
 /**
- * Set próprio de ícones pixel-art Aether DS (Seção 4.3):
+ * Set próprio de ícones pixel-art Éter DS (Seção 4.3):
  * grade 24×24, traço de 2px alinhado à grade, sem subpixel, currentColor.
  * 5 editorias + mídia + navegação + editorial + preferências.
  */

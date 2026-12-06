@@ -1,4 +1,5 @@
 import React from 'react';
+import { DecryptedText } from '@/components/text/DecryptedText';
 
 export interface KickerProps {
   children: React.ReactNode;
@@ -9,9 +10,10 @@ export interface KickerProps {
 }
 
 /**
- * Kicker editorial no vocabulário Aether Geek (PROMPT Seção 5.2 / 5.6):
+ * Kicker editorial no vocabulário Éter Geek (PROMPT Seção 5.2 / 5.6):
  * `[ GAMES ]` — Geist Mono 11–12px, caixa-alta, colchetes em `--accent-editorial`.
- * No hover/foco do card pai (`.group`), o cursor `█` pisca 2× (`steps(1)`) e some.
+ * No hover em desktop, executa micro-decodificação monoespaçada (DecryptedText)
+ * e pisca o cursor `█` 2× (`steps(1)`).
  */
 export function Kicker({
   children,
@@ -30,6 +32,9 @@ export function Kicker({
   const bracketColor =
     accent === 'muted' ? 'text-[var(--ink-3)]' : 'text-[var(--accent-editorial)]';
 
+  const content =
+    typeof children === 'string' ? <DecryptedText text={children} /> : <span>{children}</span>;
+
   return (
     <span
       data-kicker="true"
@@ -42,7 +47,7 @@ export function Kicker({
           <span aria-hidden="true" className={bracketColor}>
             [
           </span>
-          <span>{children}</span>
+          {content}
           <span aria-hidden="true" className="kicker-cursor">
             █
           </span>
@@ -51,7 +56,7 @@ export function Kicker({
           </span>
         </>
       ) : (
-        <span>{children}</span>
+        content
       )}
     </span>
   );

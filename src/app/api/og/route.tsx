@@ -4,8 +4,8 @@ import { BRAND } from '@/lib/brand';
 export const runtime = 'edge';
 
 /**
- * OG dinâmico por matéria (PROMPT Seção 10):
- * [ KICKER ] + manchete display + barra de 20 blocos (para reviews) + monograma A + paleta Papel/Tinta/Brasa.
+ * OG dinâmico do Éter Geek:
+ * Monograma geométrico "É" + [ KICKER ] + manchete display + barra de 20 blocos (reviews).
  */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
           fontFamily: 'Georgia, serif',
         }}
       >
-        {/* Topo: Monograma A + Wordmark + Nota */}
+        {/* Topo: Monograma É + Wordmark + Nota */}
         <div
           style={{
             display: 'flex',
@@ -46,11 +46,11 @@ export async function GET(request: Request) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
             <svg width="48" height="48" viewBox="0 0 64 64">
+              <polygon points="33,5 49,5 40,15 28,15" fill="#B3361A" />
               <path
                 fill="#14141A"
-                d="M28 10h8l16 44h-8.5l-3.4-10H23.9l-3.4 10H12L28 10zm-1.6 27h11.2L32 20.5 26.4 37z"
+                d="M14 20h36l-4 7H22v7h22l-3.5 6.5H22v8.5h28l-4 7H14V20z"
               />
-              <rect x="26" y="37" width="12" height="5" fill="#B3361A" />
             </svg>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '34px', fontWeight: 700, letterSpacing: '0.08em' }}>

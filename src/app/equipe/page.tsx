@@ -7,7 +7,7 @@ import { Rule } from '@/design-system/ui/Rule';
 export const metadata: Metadata = {
   title: 'Equipe e Autoria',
   description:
-    'Quem faz o Aether Geek: responsabilidade editorial humana, papel do assistente Atlas (Muse) e critérios de autoria.',
+    'Quem faz o Éter Geek: responsabilidade editorial humana, papel do assistente Atlas (Muse) e critérios de autoria.',
 };
 
 export default function EquipePage() {

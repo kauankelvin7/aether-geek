@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Biblioteca de sprites 2D pixel-art Aether DS (Seção 4.4 / inspirada em fluxo SpriteKiln):
+ * Biblioteca de sprites 2D pixel-art Éter DS (Seção 4.4 / inspirada em fluxo SpriteKiln):
  * Grade 16×16 e 32×32, múltiplos inteiros, shape-rendering="crispEdges",
  * paleta restrita ao sistema (tinta, papel, filete e brasa).
  * Uso estrito: estados vazios, 404 sóbrio, erro e confirmação da newsletter.

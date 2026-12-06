@@ -9,6 +9,8 @@ import { Kicker } from '@/design-system/ui/Kicker';
 import { Rule } from '@/design-system/ui/Rule';
 import { Monogram } from '@/design-system/ui/Monogram';
 import { Skeleton } from '@/design-system/ui/Skeleton';
+import { TypeGardenCanvas } from '@/components/fx/TypeGardenCanvas';
+import { TextHighlighter } from '@/components/text/TextHighlighter';
 import { useLenis } from '@/components/layout/SmoothScroll';
 import { isMotionReduced } from '@/lib/motion';
 
@@ -428,6 +430,44 @@ export function DesignSystemLab() {
                 />
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Demo F: Type Garden + Efeitos de Texto (React Bits & Magic UI) */}
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-3 border border-[var(--rule)] bg-[var(--paper-raised)] p-5">
+            <div className="flex items-center justify-between">
+              <Kicker interactive>DEMO F · TYPE GARDEN</Kicker>
+              <a
+                href="/jardim"
+                className="border border-[var(--ink)] px-3 py-1 font-mono text-xs uppercase hover:bg-[var(--ink)] hover:text-[var(--on-ink)]"
+              >
+                Abrir Lab →
+              </a>
+            </div>
+            <TypeGardenCanvas
+              text={BRAND.uppercaseName}
+              interactive
+              density={0.7}
+              seed={19}
+              fontHeightRatio={0.48}
+              className="h-28 w-full border border-[var(--rule-hairline)] bg-[var(--paper)]"
+            />
+            <p className="font-mono text-[11px] text-[var(--ink-3)]">
+              Clique e digite no quadro acima · hastes em --moss · rosas em --accent-editorial
+            </p>
+          </div>
+
+          <div className="space-y-3 border border-[var(--rule)] bg-[var(--paper-raised)] p-5">
+            <Kicker interactive>DEMO G · MICRO-TIPOGRAFIA</Kicker>
+            <p className="font-serif text-base leading-relaxed text-[var(--ink-2)]">
+              Passe o cursor sobre qualquer kicker <Kicker interactive>GAMES</Kicker> para acionar a
+              decodificação monoespaçada (React Bits) e observe o marca-texto editorial{' '}
+              <TextHighlighter className="text-[var(--ink)]">
+                contexto, fontes primárias e zero clickbait
+              </TextHighlighter>{' '}
+              varrer ao entrar na tela (Magic UI).
+            </p>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@
 import React, { useId, useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { FactSheetData, SourceItem } from '@/lib/domain';
+import { TextHighlighter } from '@/components/text/TextHighlighter';
 
 /**
  * <Fonte n={1} source={...} /> (PROMPT Seção 9.2):
@@ -84,7 +85,7 @@ export function Contexto({
     <details className="my-7 border-y border-[var(--ink)] bg-[var(--paper-raised)]">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2">
-          <span className="context-highlight text-[var(--ink)]">ENTENDA O CONTEXTO</span>
+          <TextHighlighter className="text-[var(--ink)]">ENTENDA O CONTEXTO</TextHighlighter>
           <span className="font-sans text-sm font-semibold normal-case tracking-normal text-[var(--ink)]">
             {title}
           </span>

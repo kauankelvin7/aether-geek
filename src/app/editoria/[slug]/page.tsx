@@ -27,7 +27,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${editoria.name} — Aether Geek`,
+      title: `${editoria.name} — Éter Geek`,
       description: editoria.description,
       url: `${SITE_URL}/editoria/${editoria.slug}`,
       type: 'website',

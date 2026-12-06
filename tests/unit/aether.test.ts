@@ -52,7 +52,7 @@ function makeArticle(index: number, overrides: Partial<Article> = {}): Article {
   };
 }
 
-describe('Aether DS — Contraste WCAG 2.2 AA (Papel, Papel Alt & CRT)', () => {
+describe('Éter DS — Contraste WCAG 2.2 AA (Papel, Papel Alt & CRT)', () => {
   it('tema claro (Papel e Papel Alt) atinge >= 4.5:1 para todos os textos e acentos', () => {
     const p = SEMANTIC_PALETTE.light;
     for (const bg of [p.paper, p.paperAlt]) {

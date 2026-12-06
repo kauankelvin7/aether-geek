@@ -10,7 +10,6 @@
     }
   </style>
   <rect class="bg" width="64" height="64" />
-  <rect class="ink" x="2" y="2" width="60" height="60" fill="none" stroke="currentColor" stroke-width="0" />
-  <path class="ink" d="M28 10h8l16 44h-8.5l-3.4-10H23.9l-3.4 10H12L28 10zm-1.6 27h11.2L32 20.5 26.4 37z" />
-  <rect class="accent" x="26" y="37" width="12" height="5" />
+  <polygon class="accent" points="33,5 49,5 40,15 28,15" />
+  <path class="ink" d="M14 20h36l-4 7H22v7h22l-3.5 6.5H22v8.5h28l-4 7H14V20z" />
 </svg>

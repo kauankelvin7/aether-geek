@@ -1,6 +1,6 @@
-# Aether Geek — Portal Editorial (Direção A v1.0)
+# Éter Geek — Portal Editorial (Direção A v1.0)
 
-Jornal digital de cultura pop e tecnologia — **contexto, fontes primárias e zero clickbait**. Implementado em **Next.js 15 (App Router) + React 19 + TypeScript estrito + Aether DS + Tailwind CSS**, pronto para deploy na Vercel.
+Jornal digital de cultura pop e tecnologia — **contexto, fontes primárias e zero clickbait**. Implementado em **Next.js 15 (App Router) + React 19 + TypeScript estrito + Éter DS + Tailwind CSS**, pronto para deploy na Vercel.
 
 Produção: https://aether-geek.vercel.app
 
@@ -43,6 +43,6 @@ npm run test:e2e     # Playwright + axe-core WCAG 2.2 AA (1440px, 768px, 390px, 
 
 ## Documentação complementar
 
-- [`DESIGN.md`](DESIGN.md) e [`design-tokens.json`](design-tokens.json) — governança do Aether DS (Direção A v1.0).
+- [`DESIGN.md`](DESIGN.md) e [`design-tokens.json`](design-tokens.json) — governança do Éter DS (Direção A v1.0).
 - [`MUSE_RULES.md`](MUSE_RULES.md) e [`MUSE_SPEC.md`](MUSE_SPEC.md) — operação editorial do Atlas (Muse).
 - [`docs/RELATORIO_IMPLEMENTACAO_DIRECAO_A.md`](docs/RELATORIO_IMPLEMENTACAO_DIRECAO_A.md) — relatório completo da implementação.

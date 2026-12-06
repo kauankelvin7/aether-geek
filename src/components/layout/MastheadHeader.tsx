@@ -105,7 +105,7 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
           </div>
         </div>
 
-        {/* Nameplate centralizado (mobile < 768px: menu | AETHER GEEK | busca) */}
+        {/* Nameplate centralizado (mobile < 768px: menu | ÉTER GEEK | busca) */}
         <div className="wrap py-3.5 min-[768px]:py-7">
           <div className="grid grid-cols-[44px_1fr_44px] items-center gap-2 min-[768px]:flex min-[768px]:flex-col min-[768px]:items-center min-[768px]:justify-center">
             <button
@@ -123,7 +123,8 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
                 href="/"
                 className="inline-block py-1"
               >
-                <span className="min-[768px]:hidden">
+                <span className="inline-flex items-center gap-2 min-[768px]:hidden">
+                  <Monogram size={20} decorative />
                   <MastheadBrand compact />
                 </span>
                 <span className="hidden min-[768px]:block">

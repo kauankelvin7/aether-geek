@@ -1,8 +1,8 @@
 {
-  "name": "aether-geek",
+  "name": "eter-geek",
   "version": "2.0.0",
   "private": true,
-  "description": "Aether Geek — Jornal digital de cultura pop e tecnologia (Direção A: jornal puro, pixel só nos acentos). Next.js App Router + TypeScript + Aether DS.",
+  "description": "Éter Geek — Jornal digital de cultura pop e tecnologia (Direção A: jornal puro, pixel só nos acentos). Next.js App Router + TypeScript + Éter DS.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

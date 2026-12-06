@@ -26,7 +26,7 @@ export interface SkeletonProps {
 }
 
 /**
- * Bloco de skeleton Aether DS (Seção 8):
+ * Bloco de skeleton Éter DS (Seção 8):
  * cor tinta a 8% sobre papel (--skeleton-bg) com brilho em passos (steps(8))
  * varrendo em 1,4s. Estático em prefers-reduced-motion.
  */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AETHER GEEK DS — Edição Diária (Jornal Puro + Alma de Cartucho)
+   ÉTER GEEK DS — Edição Diária (Jornal Puro + Alma de Cartucho)
    Tokens preservados do repositório (Regra 4 / Seção 5.1) + lacunas da Seção 5.
    ========================================================================== */
 
@@ -51,7 +51,7 @@
   --rule-hairline: var(--raw-hairline-light);
   --glass-blur: blur(12px) saturate(125%);
 
-  /* Aliases semânticos diretos (PROMPT 5.3 + retrocompatibilidade Aether DS) */
+  /* Aliases semânticos diretos (PROMPT 5.3 + retrocompatibilidade Éter DS) */
   --paper: var(--surface-paper);
   --paper-raised: var(--surface-raised);
   --paper-alt: var(--surface-elevated);

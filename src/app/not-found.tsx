@@ -2,15 +2,34 @@ import Link from 'next/link';
 import React from 'react';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { Rule } from '@/design-system/ui/Rule';
+import { TypeGardenCanvas } from '@/components/fx/TypeGardenCanvas';
 import { EDITORIAS_LIST } from '@/lib/editorias';
 
 /**
- * C18 — Página 404 editorial:
- * `[ 404 ] Matéria não encontrada` com texto sóbrio, humor leve e atalho de busca.
+ * C18 — Página 404 editorial com Jardim Tipográfico interativo:
+ * `[ 404 ] Matéria não encontrada` com canvas botânico vivo e atalho de busca.
  */
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-2xl py-16 sm:py-24">
+    <section className="mx-auto max-w-2xl py-12 sm:py-20">
+      <div className="mb-8 border border-[var(--rule)] bg-[var(--paper-raised)] p-3">
+        <TypeGardenCanvas
+          text="404"
+          interactive
+          density={0.85}
+          seed={404}
+          fontHeightRatio={0.48}
+          trackingEm={0.08}
+          className="h-[190px] w-full sm:h-[220px]"
+        />
+        <p className="mt-2 border-t border-[var(--rule-hairline)] pt-2 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-3)]">
+          Clique acima e digite para cultivar letras · espaço corta · backspace murcha ·{' '}
+          <Link href="/jardim" className="underline underline-offset-4 hover:text-[var(--ink)]">
+            abrir Jardim completo →
+          </Link>
+        </p>
+      </div>
+
       <Kicker>404</Kicker>
       <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-bold leading-[1.08] tracking-[-0.02em] text-[var(--ink)]">
         Matéria não encontrada

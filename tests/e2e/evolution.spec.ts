@@ -15,7 +15,7 @@ function watchPage(page: Page) {
   return { consoleErrors, badResponses };
 }
 
-test.describe('Aether Geek — Edição Diária: contratos visuais, acessibilidade e conformidade', () => {
+test.describe('Éter Geek — Edição Diária: contratos visuais, acessibilidade e conformidade', () => {
   test('Overflow horizontal zero em Home, Artigo, Editoria, /cookies e /salvos', async ({ page }) => {
     const audit = watchPage(page);
     const width = page.viewportSize()?.width ?? 0;
@@ -207,5 +207,52 @@ test.describe('Aether Geek — Edição Diária: contratos visuais, acessibilida
     await expect(page.locator('table')).toBeVisible();
     await expect(page.locator('a[href="https://adssettings.google.com"]')).toBeVisible();
     await expect(page.locator('a[href="https://www.aboutads.info/choices/"]')).toBeVisible();
+  });
+
+  test('Type Garden standalone (/type-garden.html) e rota /jardim funcionam sem erros', async ({
+    page,
+  }) => {
+    const audit = watchPage(page);
+
+    await page.goto('/type-garden.html?tgtest=1');
+    await expect(page.locator('#tg-cv')).toBeVisible();
+
+    await page.keyboard.type('eter geek');
+    const stateAfterType = await page.evaluate(() => {
+      const tg = (window as unknown as { __tg?: { liveText: () => string; letters: { cut?: number | null }[] } }).__tg;
+      return {
+        text: tg?.liveText() ?? '',
+        hasCutOnSpace: !!tg?.letters.some((l) => l.cut != null),
+      };
+    });
+    expect(stateAfterType.text).toBe('eter geek');
+    expect(stateAfterType.hasCutOnSpace).toBe(true);
+
+    // Backspace murcha a última letra, Enter limpa
+    await page.keyboard.press('Backspace');
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { __tg?: { liveText: () => string } }).__tg?.liveText() ?? '',
+      ),
+    ).toBe('eter gee');
+
+    await page.keyboard.press('Enter');
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { __tg?: { liveText: () => string } }).__tg?.liveText() ?? '',
+      ),
+    ).toBe('');
+
+    // Modo Poster 1080x1080
+    await page.getByRole('button', { name: 'Poster' }).click();
+    await expect(page.locator('#tg-pcv')).toBeVisible();
+
+    // Rota /jardim integrada ao Éter Geek
+    await page.goto('/jardim');
+    await expect(page.locator('h1')).toContainText('Type Garden');
+    await expect(page.locator('iframe[src="/type-garden.html"]')).toBeVisible();
+
+    expect(audit.consoleErrors).toEqual([]);
+    expect(audit.badResponses).toEqual([]);
   });
 });

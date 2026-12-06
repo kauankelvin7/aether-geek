@@ -1,7 +1,7 @@
 import type { EditoriaSlug } from './editorias';
 
 /**
- * Modelo de domínio editorial do Aether Geek ("Edição Diária").
+ * Modelo de domínio editorial do Éter Geek ("Edição Diária").
  * A UI fala exclusivamente com estes tipos, isolando o armazenamento de conteúdo.
  */
 

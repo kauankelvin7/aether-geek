@@ -2,7 +2,7 @@
  * Decisão pura do modo de renderização do logo no Masthead (Bloco C).
  * - Mobile (< 768px) ou prefers-reduced-motion: versão vetorial estática leve.
  * - Desktop com asset do Form (public/brand/logo-form.webm): vídeo transparente em loop.
- * - Desktop com WebGL2: ReactDrops Glass Slab Logo com o monograma SVG do Aether Geek.
+ * - Desktop com WebGL2: ReactDrops Glass Slab Logo com o monograma SVG do Éter Geek.
  * - Sem WebGL2: fallback automático para o SVG vetorial estático.
  */
 
