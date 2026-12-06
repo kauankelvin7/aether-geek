@@ -17,7 +17,7 @@
  ],
  "author": "Kauan Kelvin",
  "publishedAt": "2026-12-06T11:52:00-03:00",
- "updatedAt": "2026-12-06T11:52:00-03:00",
+ "updatedAt": "2026-12-06T15:53:12.821-03:00",
  "readTimeMinutes": 6,
  "cover": {
   "src": "/images/posts/headset-gamer-blackshark-v3-pro-2026.webp",
@@ -42,14 +42,14 @@
   "platform": "PC / PS5 / Xbox",
   "verdict": "Vale para quem joga competitivo a sério e quer o sem fio mais rápido da Razer com ANC e microfone limpo. Não vale para uso casual ou orçamento apertado — o V3 e o V3 X HyperSpeed entregam o essencial por bem menos.",
   "pros": [
-   "Latência sem fio a partir de 10 ms com HyperSpeed Wireless Gen-2",
-   "ANC híbrido com 4 níveis e modo ambiente",
-   "Microfone HyperClear Full Band de 12 mm, limpo para calls de time",
-   "Até 70 horas de bateria, com carga rápida de 15 minutos",
-   "Áudio simultâneo sem fio e Bluetooth"
+   "A latência sem fio começa em 10 ms com o HyperSpeed Wireless Gen-2.",
+   "O ANC híbrido tem 4 níveis e modo ambiente.",
+   "O microfone HyperClear Full Band de 12 mm sai limpo nas calls de time.",
+   "A bateria dura até 70 horas, com carga rápida de 15 minutos.",
+   "O áudio simultâneo funciona no sem fio e no Bluetooth ao mesmo tempo."
   ],
   "cons": [
-   "THX Spatial Audio 7.1.4 só no Windows 11 23H2 ou superior",
+   "O THX Spatial Audio 7.1.4 só funciona no Windows 11 23H2 ou superior.",
    "Preço de US$ 249,99 é alto para uso casual",
    "Preço e disponibilidade no Brasil variam e devem ser conferidos"
   ],

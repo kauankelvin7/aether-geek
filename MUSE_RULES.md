@@ -148,3 +148,11 @@ Resumo das regras do `.agent/skills/humanizer-br/SKILL.md` aplicadas ao Aether G
 3. Texto no guia de estilo acima, fontes primárias no schema.
 4. `review` + `npm run build` + `npm run test:e2e` — tudo verde antes de publicar.
 5. `publish`, `revalidate` e registro do que foi ao ar.
+
+## 7. Revisão final antes de publicar (obrigatória)
+
+1. Ler a página renderizada antes de publicar — o texto que o leitor vê é a autoridade, não o rascunho.
+2. Nada de tom de anotação interna: nenhum trecho pode soar como lembrete, rascunho ou observação de processo.
+3. Nada de ênfase em CAIXA ALTA, exceto a grafia oficial de uma marca.
+4. Todo item de lista (prós, contras, destaques) é uma frase editorial completa, com sujeito e contexto — nunca fragmento telegráfico.
+5. Links de afiliado conferidos um a um, com a URL exata fornecida pelo dono — nunca trocar por link genérico do perfil nem presumir a URL do produto.
