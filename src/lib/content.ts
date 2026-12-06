@@ -52,6 +52,7 @@ export const AffiliateLinkSchema = z.object({
     .refine((u) => u.startsWith('https://'), 'Links de afiliado devem usar https://'),
   store: z.string().min(2),
   priceHint: z.string().min(1).optional(),
+  verifiedAt: z.string().min(1).optional(),
 });
 
 export const ReviewSchema = z.object({

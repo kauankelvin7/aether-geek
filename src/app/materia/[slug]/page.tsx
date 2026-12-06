@@ -284,6 +284,16 @@ export default async function MateriaPage({
             </section>
           ) : null}
 
+          {/* Guias e matérias sem review: seção própria de afiliados */}
+          {!post.review && post.affiliateLinks && post.affiliateLinks.length > 0 ? (
+            <section
+              aria-labelledby="onde-encontrar"
+              className="mt-12 border-2 border-[var(--ink)] bg-[var(--paper-sunk)] p-6"
+            >
+              <AffiliateLinksRow links={post.affiliateLinks} />
+            </section>
+          ) : null}
+
           {/* Bloco de Fontes verificáveis */}
           <div className="mt-12">
             <SourcesBox post={post} />

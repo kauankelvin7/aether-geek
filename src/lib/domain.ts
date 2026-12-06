@@ -57,6 +57,7 @@ export interface AffiliateLink {
   url: string;
   store: string;
   priceHint?: string;
+  verifiedAt?: string;
 }
 
 export interface ReviewData {
