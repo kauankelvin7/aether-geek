@@ -2,66 +2,73 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import type { Article } from '@/lib/domain';
-import { IconSource } from '@/design-system/icons';
-import { useI18n } from '@/lib/i18n/I18nProvider';
+import { BRAND } from '@/lib/brand';
+import { formatDate } from '@/lib/format';
 
 /**
- * Caixa de fontes verificáveis (Seção 1 / 5.4 / 9.1):
- * torna visível na interface a promessa "contexto, fontes primárias e zero clickbait".
+ * Bloco "Fontes" ao final da matéria (PROMPT Seção 9.2):
+ * Lista com selo [ PRIMÁRIA ] ou [ SECUNDÁRIA ], URL e data de acesso.
  */
 export function SourcesBox({ post }: { post: Article }) {
-  const { t } = useI18n();
+  const defaultAccess = formatDate(post.updatedAt ?? post.publishedAt, 'pt-BR');
 
   return (
     <aside
       aria-labelledby="fontes-primarias-titulo"
-      className="border-y-2 border-[var(--ink)] bg-[var(--paper-alt)] p-5 sm:p-6"
+      className="border-y-2 border-[var(--ink)] bg-[var(--paper-sunk)] p-5 sm:p-6"
     >
-      <div className="flex items-center gap-2">
-        <IconSource size={20} className="text-[var(--ember)]" />
-        <h2
-          id="fontes-primarias-titulo"
-          className="font-pixel text-[0.8125rem] uppercase tracking-[0.06em] text-[var(--ink)]"
-        >
-          {t.article.primarySources}
-        </h2>
-      </div>
+      <h2
+        id="fontes-primarias-titulo"
+        className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+      >
+        ▸ Fontes verificáveis ({post.sources.length})
+      </h2>
 
-      <p className="mt-2.5 font-sans text-sm leading-relaxed text-[var(--ink-2)]">
-        {t.home.byAuthor}{' '}
+      <p className="mt-2 font-sans text-sm leading-relaxed text-[var(--ink-2)]">
+        Reportagem por{' '}
         <Link
           href="/equipe"
-          className="font-semibold text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--ember)]"
+          className="font-semibold text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--accent-editorial)]"
         >
           {post.author}
         </Link>{' '}
-        — Éter Geek. {t.article.sourcesNote}
+        no {BRAND.name}. Todo dado técnico ou anúncio desta página aponta para sua origem direta.
       </p>
 
-      <ul className="mt-4 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-        {post.sources.map((s) => (
-          <li key={s.url} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
-            <a
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-sans text-sm font-medium text-[var(--ink)] underline decoration-[var(--ember)] underline-offset-4 hover:text-[var(--ember)]"
-            >
-              {s.name}
-            </a>
-            <span className="font-pixel text-[0.6875rem] uppercase tracking-[0.05em] text-[var(--ink-3)]">
-              {s.type === 'secondary' ? t.article.secondaryBadge : t.article.primaryBadge}
+      <ol className="mt-4 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+        {post.sources.map((s, idx) => (
+          <li key={s.url} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+            <div className="min-w-0">
+              <span className="mr-2 font-mono text-xs text-[var(--ink-3)]">
+                [{idx + 1}]
+              </span>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[var(--ink)] underline decoration-[var(--accent-editorial)] underline-offset-4 hover:text-[var(--accent-editorial)]"
+              >
+                <span>{s.name}</span>
+                <ExternalLink size={12} aria-hidden="true" className="shrink-0" />
+              </a>
+              <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--ink-3)]">
+                {s.url} · Acesso em {s.accessedAt ?? defaultAccess}
+              </p>
+            </div>
+            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--accent-editorial)]">
+              [ {s.type === 'secondary' ? 'SECUNDÁRIA' : 'PRIMÁRIA'} ]
             </span>
           </li>
         ))}
-      </ul>
+      </ol>
 
       <p className="mt-3.5 font-mono text-xs text-[var(--ink-3)]">
-        {t.article.coverPhoto}: {post.cover.credit}
+        Crédito de capa: {post.cover.credit}
         {post.cover.license ? ` (${post.cover.license})` : ''}.{' '}
         <Link href="/sobre" className="text-[var(--ink)] underline underline-offset-4">
-          {t.article.howWeWork}
+          Como trabalhamos →
         </Link>
       </p>
     </aside>

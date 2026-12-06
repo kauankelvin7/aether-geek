@@ -7,14 +7,14 @@ import { Rule } from '@/design-system/ui/Rule';
 export const metadata: Metadata = {
   title: 'Equipe e Autoria',
   description:
-    'Quem faz o Éter Geek: responsabilidade editorial humana, papel do assistente Atlas (Muse) e critérios de autoria.',
+    'Quem faz o Aether Geek: responsabilidade editorial humana, papel do assistente Atlas (Muse) e critérios de autoria.',
 };
 
 export default function EquipePage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
       <Kicker>TRANSPARÊNCIA EDITORIAL</Kicker>
-      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+      <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
         Equipe e Autoria
       </h1>
       <p className="mt-3 font-serif text-lg leading-relaxed text-[var(--ink-2)]">

@@ -1,26 +1,61 @@
 'use client';
 
 import Image from 'next/image';
-import React from 'react';
+import React, { useState } from 'react';
 import type { BodyBlock } from '@/lib/domain';
+import { resolveSafeEmbed } from '@/lib/sanitize';
 import { VideoPlayer } from '../media/VideoPlayer';
+import { HeroVideoDialog } from '../media/HeroVideoDialog';
 import { LoopClip } from '../media/LoopClip';
 import { Gallery } from '../media/Gallery';
 import { EmbedFacade } from '../media/EmbedFacade';
+import { ImageComparator } from '../media/ImageComparator';
+import { EditorialTimeline } from '../media/EditorialTimeline';
+import { Contexto, Ficha } from './CredibilityBlocks';
 import { ReviewScore } from './ReviewScore';
 import { ProsCons } from './ProsCons';
 import { AffiliateLinksRow } from './AffiliateLinksRow';
 
+function SpoilerReveal({ warning, content }: { warning: string; content: string }) {
+  const [revealed, setRevealed] = useState(false);
+
+  return (
+    <div className="my-7 border border-[var(--accent-editorial)] bg-[var(--paper-sunk)] p-4 font-sans">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-editorial)]">
+          [ SPOILER ] {warning}
+        </span>
+        <button
+          type="button"
+          aria-expanded={revealed}
+          onClick={() => setRevealed((v) => !v)}
+          className="border border-[var(--ink)] bg-[var(--paper)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--on-ink)]"
+        >
+          {revealed ? 'Ocultar spoiler' : 'Revelar spoiler'}
+        </button>
+      </div>
+      <p
+        onClick={() => !revealed && setRevealed(true)}
+        className={`mt-3 mb-0 font-serif text-base leading-relaxed text-[var(--ink)] transition-[filter] duration-[var(--dur-2)] ${
+          revealed ? 'blur-0' : 'cursor-pointer select-none blur-sm'
+        }`}
+      >
+        {content}
+      </p>
+    </div>
+  );
+}
+
 /**
- * Renderizador de blocos estruturados do corpo da matéria (Seção 9.2):
- * parágrafo, intertítulo, imagem, vídeo, clipe em loop (GIF), galeria,
- * citação, fontes, review, embed com facade, lista, tabela e aviso de spoiler.
+ * Renderizador completo de blocos estruturados de matéria (PROMPT Seção 9.2 e 9.3):
+ * Figure (com quebra wide/full), Gallery (lightbox), Video (YouTube facade ou HTML5),
+ * HeroVideo, GifLoop, Embed, PullQuote, Comparador, Spoiler, Timeline, Contexto, Ficha, Review, Sources.
  */
 export function BodyBlocks({ blocks }: { blocks?: BodyBlock[] }) {
   if (!blocks || blocks.length === 0) return null;
 
   return (
-    <div className="article-body mx-auto mt-8 max-w-reading space-y-6">
+    <div className="article-body mt-8 space-y-6">
       {blocks.map((block, index) => {
         switch (block.type) {
           case 'paragraph':
@@ -31,26 +66,71 @@ export function BodyBlocks({ blocks }: { blocks?: BodyBlock[] }) {
             ) : (
               <h3 key={index}>{block.text}</h3>
             );
-          case 'image':
+          case 'image': {
+            const aspect =
+              block.asset.aspectRatio === '4/3'
+                ? 'aspect-[4/3]'
+                : block.asset.aspectRatio === '3/2'
+                  ? 'aspect-[3/2]'
+                  : block.asset.aspectRatio === '1/1'
+                    ? 'aspect-square'
+                    : 'aspect-video';
+            const widthClass =
+              block.asset.width === 'full'
+                ? 'lg:-mx-20'
+                : block.asset.width === 'wide'
+                  ? 'lg:-mx-10'
+                  : '';
             return (
-              <figure key={index} className="my-6 border border-[var(--rule)]">
-                <div className="dither-lqip relative aspect-video w-full overflow-hidden">
+              <figure key={index} className={`my-8 border border-[var(--rule)] ${widthClass}`}>
+                <div className={`dither-lqip relative w-full overflow-hidden ${aspect}`}>
                   <Image
                     src={block.asset.src}
                     alt={block.asset.alt}
                     fill
-                    sizes="(max-width: 900px) 100vw, 720px"
+                    placeholder={block.asset.blurDataURL ? 'blur' : 'empty'}
+                    blurDataURL={block.asset.blurDataURL}
+                    sizes="(max-width: 900px) 100vw, 840px"
                     className="object-cover"
                   />
+                  <div aria-hidden="true" className="dither-overlay absolute inset-0" />
                 </div>
                 <figcaption className="border-t border-[var(--rule)] px-4 py-2.5 font-sans text-xs text-[var(--ink-2)]">
-                  {block.asset.caption}{' '}
-                  <strong className="text-[var(--ink)]">{block.asset.credit}</strong>
+                  {block.asset.caption} —{' '}
+                  <strong className="font-mono text-[var(--ink)]">{block.asset.credit}</strong>
+                  {block.asset.license ? ` (${block.asset.license})` : ''}.
                 </figcaption>
               </figure>
             );
-          case 'video':
+          }
+          case 'video': {
+            // Se URL for YouTube/Vimeo, renderiza facade sem iframe imediato
+            const embed = resolveSafeEmbed(block.asset.src);
+            if (embed) {
+              return (
+                <EmbedFacade
+                  key={index}
+                  url={block.asset.src}
+                  title={block.asset.caption}
+                  credit={block.asset.credit}
+                />
+              );
+            }
             return <VideoPlayer key={index} asset={block.asset} />;
+          }
+          case 'heroVideo':
+            return (
+              <HeroVideoDialog
+                key={index}
+                title={block.title}
+                videoUrl={block.videoUrl}
+                posterUrl={block.posterUrl}
+                alt={block.alt}
+                caption={block.caption}
+                credit={block.credit}
+                durationSeconds={block.durationSeconds}
+              />
+            );
           case 'loop':
             return <LoopClip key={index} asset={block.asset} />;
           case 'gallery':
@@ -58,9 +138,9 @@ export function BodyBlocks({ blocks }: { blocks?: BodyBlock[] }) {
           case 'quote':
             return (
               <blockquote key={index}>
-                <p className="m-0">{block.text}</p>
+                <p className="m-0">&ldquo;{block.text}&rdquo;</p>
                 {block.attribution ? (
-                  <footer className="mt-2 font-sans text-xs not-italic text-[var(--ink-3)]">
+                  <footer className="mt-2 font-mono text-xs not-italic text-[var(--ink-3)]">
                     — {block.attribution}
                   </footer>
                 ) : null}
@@ -113,17 +193,27 @@ export function BodyBlocks({ blocks }: { blocks?: BodyBlock[] }) {
               </div>
             );
           case 'spoiler':
+            return <SpoilerReveal key={index} warning={block.warning} content={block.content} />;
+          case 'context':
             return (
-              <details
-                key={index}
-                className="border border-[var(--ember)] bg-[var(--paper-alt)] p-4 font-sans"
-              >
-                <summary className="cursor-pointer font-pixel text-xs uppercase tracking-[0.06em] text-[var(--ember)]">
-                  ⚠ SPOILER — {block.warning}
-                </summary>
-                <p className="mt-3 mb-0 font-serif text-base text-[var(--ink)]">{block.content}</p>
-              </details>
+              <Contexto key={index} title={block.title}>
+                {block.content}
+              </Contexto>
             );
+          case 'ficha':
+            return <Ficha key={index} ficha={block.ficha} />;
+          case 'comparator':
+            return (
+              <ImageComparator
+                key={index}
+                before={block.before}
+                after={block.after}
+                caption={block.caption}
+                credit={block.credit}
+              />
+            );
+          case 'timeline':
+            return <EditorialTimeline key={index} title={block.title} items={block.items} />;
           case 'sources':
             return (
               <aside key={index} className="border-y border-[var(--rule)] py-4 font-sans text-sm">

@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { SITE_URL, getPublishedPosts } from '@/lib/content';
 
 export const revalidate = 300;
@@ -10,7 +11,6 @@ function escapeXml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Sitemap de notícias (Google News Sitemap, Seção 9.3). */
 export async function GET() {
   const posts = getPublishedPosts();
   const urls = posts
@@ -19,7 +19,7 @@ export async function GET() {
     <loc>${SITE_URL}/materia/${p.slug}</loc>
     <news:news>
       <news:publication>
-        <news:name>Éter Geek</news:name>
+        <news:name>${escapeXml(BRAND.name)}</news:name>
         <news:language>pt</news:language>
       </news:publication>
       <news:publication_date>${p.publishedAt}</news:publication_date>

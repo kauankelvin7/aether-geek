@@ -2,96 +2,125 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { Copy, Share2 } from 'lucide-react';
+import { toast } from 'sonner';
 import type { Article } from '@/lib/domain';
-import { formatDate, scoreLabel } from '@/lib/format';
-import { IconShare } from '@/design-system/icons';
-import { useToast } from '@/design-system/ui/Toast';
-import { useI18n } from '@/lib/i18n/I18nProvider';
+import { BRAND } from '@/lib/brand';
+import { formatDate } from '@/lib/format';
 import SaveButton from '../SaveButton';
 
 /**
- * Byline jornalística (Seção 5.4 / 14.6 / 14.7):
- * assinatura com link para Equipe, regra de data explícita (publicado / atualizado / revisitado),
- * tempo de leitura, nota da review, botão Salvar e ShareMenu acessível.
+ * Byline editorial completa (PROMPT Seção 9.1):
+ * autor, publicado em, atualizado em (quando aplicável), tempo de leitura,
+ * compartilhar (Copiar link, Web Share API, WhatsApp, Bluesky/X) e Salvar.
  */
 export function Byline({ post }: { post: Article }) {
-  const { locale, t } = useI18n();
-  const { notify } = useToast();
+  const published = formatDate(post.publishedAt, 'pt-BR');
+  const hasUpdate = post.updatedAt && post.updatedAt !== post.publishedAt;
+  const updated = hasUpdate ? formatDate(post.updatedAt, 'pt-BR') : null;
+  const shareUrl = `${BRAND.url}/materia/${post.slug}`;
+  const shareText = `${post.title} — ${BRAND.name}`;
 
-  const hasDistinctUpdate =
-    post.updatedAt &&
-    post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
+  async function copyLink() {
+    const url = typeof window !== 'undefined' ? window.location.href : shareUrl;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Link copiado para a área de transferência');
+    } catch {
+      toast('Não foi possível copiar automaticamente');
+    }
+  }
 
-  async function handleShare() {
-    const url = window.location.href;
-    if (navigator.share) {
+  async function nativeShare() {
+    const url = typeof window !== 'undefined' ? window.location.href : shareUrl;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: post.title, text: post.subtitle, url });
         return;
       } catch {
-        // fallback para copiar link
+        // usuário cancelou ou não suportado
       }
     }
-    try {
-      await navigator.clipboard.writeText(url);
-      notify(t.article.linkCopied);
-    } catch {
-      notify(url);
-    }
+    await copyLink();
   }
 
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+  const blueskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+  const xHref = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[var(--rule)] py-3.5">
-      <div className="space-y-1 font-mono text-xs text-[var(--ink-2)]">
+    <div className="flex flex-col gap-3 border-y border-[var(--rule)] py-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="space-y-1 font-mono text-xs text-[var(--ink-3)]">
         <p>
-          {t.home.byAuthor}{' '}
+          Por{' '}
           <Link
             href="/equipe"
-            className="font-sans text-sm font-bold text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--ember)]"
+            className="font-semibold text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--accent-editorial)]"
           >
             {post.author}
-          </Link>
-          <span className="mx-2 text-[var(--rule)]">·</span>
-          <span>
-            {post.readTimeMinutes} {t.home.minRead}
-          </span>
-          {post.review ? (
-            <>
-              <span className="mx-2 text-[var(--rule)]">·</span>
-              <strong className="font-pixel text-[0.75rem] text-[var(--ember)]">
-                {scoreLabel(post.review.score, locale)}/10
-              </strong>
-            </>
-          ) : null}
+          </Link>{' '}
+          · <time dateTime={post.publishedAt}>{published}</time> · {post.readTimeMinutes} min de
+          leitura
         </p>
-        <p className="text-[var(--ink-3)]">
-          <span>
-            {post.dateRule === 'revisited' ? t.article.revisitedOn : t.article.publishedOn}{' '}
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
-          </span>
-          {hasDistinctUpdate ? (
-            <>
-              <span className="mx-2 text-[var(--rule)]">·</span>
-              <span>
-                {t.article.updatedOn}{' '}
-                <time dateTime={post.updatedAt}>{formatDate(post.updatedAt, locale)}</time>
-              </span>
-            </>
-          ) : null}
-        </p>
+        {updated ? (
+          <p className="text-[11px]">
+            Atualizado em <time dateTime={post.updatedAt}>{updated}</time>
+          </p>
+        ) : null}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
-          onClick={handleShare}
-          aria-label={t.article.share}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-3 font-sans text-xs font-semibold text-[var(--ink-2)] transition-[border-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+          onClick={copyLink}
+          aria-label="Copiar link da matéria"
+          className="inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
-          <IconShare size={16} />
-          <span className="hidden sm:inline">{t.article.share}</span>
+          <Copy size={13} aria-hidden="true" />
+          <span>Copiar</span>
         </button>
-        <SaveButton slug={post.slug} title={post.title} />
+
+        <button
+          type="button"
+          onClick={nativeShare}
+          aria-label="Compartilhar matéria"
+          className="inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+        >
+          <Share2 size={13} aria-hidden="true" />
+          <span className="hidden sm:inline">Compartilhar</span>
+        </button>
+
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Compartilhar no WhatsApp"
+          className="inline-flex min-h-[38px] items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+        >
+          WhatsApp
+        </a>
+
+        <a
+          href={blueskyHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Compartilhar no Bluesky"
+          className="inline-flex min-h-[38px] items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+        >
+          Bluesky
+        </a>
+
+        <a
+          href={xHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Compartilhar no X"
+          className="inline-flex min-h-[38px] items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+        >
+          X
+        </a>
+
+        <SaveButton slug={post.slug} title={post.title} compact={false} />
       </div>
     </div>
   );

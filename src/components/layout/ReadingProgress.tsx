@@ -1,43 +1,66 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLenis } from './SmoothScroll';
+
+const SEGMENTS = 20;
 
 /**
- * Barra de progresso de leitura de 2px em brasa no topo da matéria (Seção 7.1 item 6).
- * Usa CSS `animation-timeline: scroll()` onde há suporte nativo e fallback leve em JS.
+ * Momento Assinatura E — Barra de leitura em 20 blocos fixa no topo da matéria:
+ * Preenche em passos discretos (0..20) sincronizada ao scroll / Lenis. CLS = 0.
  */
 export function ReadingProgress() {
-  const barRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
+  const [filled, setFilled] = useState(0);
 
   useEffect(() => {
-    if (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: scroll()')) {
-      return;
-    }
+    let ticking = false;
 
-    let raf = 0;
-    const update = () => {
-      const el = document.documentElement;
-      const total = el.scrollHeight - el.clientHeight;
-      const progress = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
-      if (barRef.current) {
-        barRef.current.style.setProperty('--read-progress', progress.toFixed(4));
-      }
-      raf = 0;
+    const compute = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+      setFilled(Math.round(pct * SEGMENTS));
+      ticking = false;
     };
 
     const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
+      if (!ticking) {
+        window.requestAnimationFrame(compute);
+        ticking = true;
+      }
     };
 
-    update();
+    compute();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
+    if (lenis) lenis.on('scroll', onScroll);
 
-  return <div ref={barRef} aria-hidden="true" className="reading-progress-bar" />;
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (lenis) lenis.off('scroll', onScroll);
+    };
+  }, [lenis]);
+
+  return (
+    <div
+      role="progressbar"
+      aria-label="Progresso de leitura da matéria"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round((filled / SEGMENTS) * 100)}
+      data-reading-blocks="20"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[90] grid h-[4px] gap-[2px] bg-[var(--paper)]/90 px-[2px]"
+      style={{ gridTemplateColumns: `repeat(${SEGMENTS}, minmax(0, 1fr))` }}
+    >
+      {Array.from({ length: SEGMENTS }, (_, idx) => (
+        <span
+          key={idx}
+          aria-hidden="true"
+          className={`block h-full transition-colors duration-[var(--dur-1)] ${
+            idx < filled ? 'bg-[var(--phosphor)]' : 'bg-[var(--rule)]/45'
+          }`}
+        />
+      ))}
+    </div>
+  );
 }
