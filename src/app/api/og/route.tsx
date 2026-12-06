@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const title = (
     searchParams.get('title') ?? 'Contexto, fontes primárias e zero clickbait.'
   ).slice(0, 140);
-  const kicker = (searchParams.get('kicker') ?? 'AETHER GEEK').toUpperCase().slice(0, 32);
+  const kicker = (searchParams.get('kicker') ?? 'ÉTER GEEK').toUpperCase().slice(0, 32);
   const rawScore = searchParams.get('score');
   const parsedScore = rawScore !== null ? Number(rawScore) : NaN;
   const score =
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
             </svg>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '36px', fontWeight: 900, letterSpacing: '-0.02em' }}>
-                Aether Geek
+                Éter Geek
               </span>
               <span style={{ fontSize: '15px', color: '#6B6B72', fontFamily: 'sans-serif' }}>
                 Contexto, fontes primárias e zero clickbait
@@ -123,7 +123,7 @@ export async function GET(request: Request) {
             color: '#6B6B72',
           }}
         >
-          <span>aether-geek.vercel.app</span>
+          <span>eter-geek.vercel.app</span>
           <span>DIREÇÃO EDITORIAL · FONTES PRIMÁRIAS</span>
         </div>
       </div>
