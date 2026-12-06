@@ -2,19 +2,21 @@
   "editionNumber": 42,
   "leadSlug": "gta-vi-vice-city-nova-era",
   "columnSlugs": [
+    "intel-arc-pro-b65-super-gpu-workstation",
     "path-of-exile-2-versao-1-0-lancamento",
-    "intel-arc-pro-b65-super-gpu-workstation"
+    "free-fire-daybreak-estreia-mundial-ccxp26"
+  ],
+  "highlightsSlugs": [
+    "nintendo-switch-2-analise-hardware",
+    "duna-parte-dois-epico-ficcao-cientifica",
+    "apple-vision-pro-computacao-espacial"
   ],
   "featuredReviewSlug": "review-elden-ring-shadow-of-the-erdtree",
-  "trendingSlugs": [
-    "free-fire-daybreak-estreia-mundial-ccxp26",
-    "nintendo-switch-2-analise-hardware"
-  ],
   "tickerSlugs": [
-    "gta-vi-vice-city-nova-era",
-    "free-fire-daybreak-estreia-mundial-ccxp26",
-    "path-of-exile-2-versao-1-0-lancamento",
     "intel-arc-pro-b65-super-gpu-workstation",
+    "path-of-exile-2-versao-1-0-lancamento",
+    "free-fire-daybreak-estreia-mundial-ccxp26",
+    "gta-vi-vice-city-nova-era",
     "review-elden-ring-shadow-of-the-erdtree"
   ]
 }
