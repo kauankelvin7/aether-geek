@@ -1,4 +1,10 @@
-import type { Article, DensityMode, HomeEdition, HomeLayoutConfig } from '../domain';
+import type { Article, DensityMode, HomeEdition, HomeLayoutConfig, MostReadSource } from '../domain';
+
+/** Entrada do slot "Mais lidas": posts já resolvidos por getMostReadPosts + origem. */
+export interface MostReadInput {
+  posts: Article[];
+  source: MostReadSource;
+}
 
 /**
  * Calcula o modo de densidade da capa:
@@ -19,12 +25,14 @@ export function resolveDensityMode(count: number): DensityMode {
  * 2. Review da Semana (featuredReview — 1 item com bloco review)
  * 3. "Na edição" (column — 3 itens numerados 01–03, absorvendo o antigo "Em Alta")
  * 4. "Destaques" (highlights — 3 colunas separadas por régua vertical com thumb 4:3)
- * 5. "Últimas matérias" (latest — restante estritamente deduplicado)
+ * 5. "Mais lidas" (mostRead — 5 itens numerados 01–05 por views, ou as mais recentes em fallback)
+ * 6. "Últimas matérias" (latest — restante estritamente deduplicado)
  * O teletipo EM PAUTA é a única exceção autorizada.
  */
 export function buildHomeEdition(
   publishedPosts: readonly Article[],
   config: HomeLayoutConfig = { editionNumber: 1 },
+  mostReadInput?: MostReadInput,
 ): HomeEdition {
   const density = resolveDensityMode(publishedPosts.length);
   const usedIds = new Set<string>();
@@ -70,6 +78,44 @@ export function buildHomeEdition(
     return picked;
   };
 
+  /** Mais recentes ainda não usadas, por publishedAt desc (fallback do slot mostRead). */
+  const takeRecent = (limit: number): Article[] => {
+    const picked: Article[] = [];
+    const sorted = [...publishedPosts].sort(
+      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+    );
+    for (const post of sorted) {
+      if (picked.length >= limit) break;
+      if (usedIds.has(post.id)) continue;
+      usedIds.add(post.id);
+      picked.push(post);
+    }
+    return picked;
+  };
+
+  /**
+   * Slot "Mais lidas" (5 itens): consome o ranking já resolvido, com dedup
+   * estrita contra lead, featuredReview, column e highlights (usedIds).
+   * Sem entrada, ou se nada do ranking sobreviver à dedup, preenche com as
+   * mais recentes — nesse caso a origem vira 'recent' e a UI titula "Em alta".
+   * Com dados reais, NÃO completa com recentes: a seção mostra só o que é
+   * de fato mais lido (01–0N), sem misturar rótulos.
+   */
+  const takeMostRead = (): { posts: Article[]; source: MostReadSource } => {
+    if (mostReadInput) {
+      const picked: Article[] = [];
+      for (const post of mostReadInput.posts) {
+        if (picked.length >= 5) break;
+        if (usedIds.has(post.id)) continue;
+        if (!publishedPosts.some((p) => p.id === post.id)) continue;
+        usedIds.add(post.id);
+        picked.push(post);
+      }
+      if (picked.length > 0) return { posts: picked, source: mostReadInput.source };
+    }
+    return { posts: takeRecent(5), source: 'recent' };
+  };
+
   // 1. Capa da edição (lead)
   const lead =
     takeBySlug(config.leadSlug) ??
@@ -88,6 +134,8 @@ export function buildHomeEdition(
   let highlights: Article[] = [];
   const secondary: Article[] = [];
   let latest: Article[] = [];
+  let mostRead: Article[] = [];
+  let mostReadSource: MostReadSource = 'recent';
 
   if (density === 'lean') {
     // < 6 matérias: lead + até 2 em "Na edição" + restante em "Últimas"
@@ -95,6 +143,7 @@ export function buildHomeEdition(
     if (remaining >= 3) {
       column = takeMany(config.columnSlugs, 2);
     }
+    ({ posts: mostRead, source: mostReadSource } = takeMostRead());
     latest = publishedPosts.filter((p) => !usedIds.has(p.id));
     latest.forEach((p) => usedIds.add(p.id));
   } else {
@@ -115,6 +164,8 @@ export function buildHomeEdition(
       );
     }
 
+    // 5. "Mais lidas" — após Destaques, antes de "Últimas" (dedup estrita via usedIds)
+    ({ posts: mostRead, source: mostReadSource } = takeMostRead());
     latest = publishedPosts.filter((p) => !usedIds.has(p.id));
     latest.forEach((p) => usedIds.add(p.id));
   }
@@ -141,6 +192,8 @@ export function buildHomeEdition(
     secondary,
     featuredReview,
     trending: [],
+    mostRead,
+    mostReadSource,
     latest,
     allPublished: [...publishedPosts],
     ticker,

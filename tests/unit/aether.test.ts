@@ -100,6 +100,7 @@ describe('Capa editorial — Modos de densidade e dedupe por ID no servidor', ()
         ...edition.highlights.map((p) => p.id),
         ...edition.secondary.map((p) => p.id),
         ...(edition.featuredReview ? [edition.featuredReview.id] : []),
+        ...edition.mostRead.map((p) => p.id),
         ...edition.trending.map((p) => p.id),
         ...edition.latest.map((p) => p.id),
       ];
@@ -121,6 +122,7 @@ describe('Capa editorial — Modos de densidade e dedupe por ID no servidor', ()
       edition.featuredReview?.id,
       ...edition.column.map((p) => p.id),
       ...edition.highlights.map((p) => p.id),
+      ...edition.mostRead.map((p) => p.id),
       ...edition.trending.map((p) => p.id),
       ...edition.latest.map((p) => p.id),
     ].filter(Boolean);

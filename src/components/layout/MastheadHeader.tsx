@@ -167,6 +167,8 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
                       key={sec.slug}
                       href={href}
                       aria-current={active ? 'page' : undefined}
+                      data-track-type="nav_click"
+                      data-target={href}
                       onMouseEnter={(e) => moveIndicator(e.currentTarget)}
                       onFocus={(e) => moveIndicator(e.currentTarget)}
                       className={`inline-flex min-h-[46px] items-center px-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
@@ -259,6 +261,8 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
                   key={sec.slug}
                   href={href}
                   tabIndex={compactVisible ? 0 : -1}
+                  data-track-type="nav_click"
+                  data-target={href}
                   className={`inline-flex h-[52px] items-center border-b-2 px-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
                     active
                       ? 'border-[var(--accent-editorial)] text-[var(--ink)]'

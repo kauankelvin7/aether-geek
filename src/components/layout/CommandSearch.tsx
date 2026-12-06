@@ -11,6 +11,7 @@ import { EDITORIAS_LIST, editoriaKicker } from '@/lib/editorias';
 import { EditoriaPixelIcon } from '@/design-system/icons/EditoriaPixelIcons';
 import { useDialogAccessibility } from '@/design-system/ui/useDialogAccessibility';
 import { getSavedMotionPreference, setMotionPreference } from '@/lib/motion';
+import { trackEvent } from '@/components/analytics/Track';
 import { useLenis } from './SmoothScroll';
 
 const RECENT_KEY = 'aether-recent-searches';
@@ -87,7 +88,13 @@ export function CommandSearch({ index, open, onOpenChange }: CommandSearchProps)
   }
 
   function navigateTo(href: string, searchLabel?: string) {
-    if (searchLabel) saveRecent(searchLabel);
+    if (searchLabel) {
+      saveRecent(searchLabel);
+      // Métrica: escolha de resultado na busca. O texto digitado NÃO é
+      // enviado (pode conter dado pessoal); só o destino público e o slug.
+      const slugMatch = href.match(/^\/materia\/([a-z0-9-]+)$/);
+      trackEvent('search_submit', slugMatch?.[1], href);
+    }
     onOpenChange(false);
     setQuery('');
     router.push(href);

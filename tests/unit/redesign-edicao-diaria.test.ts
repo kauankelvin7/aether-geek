@@ -1,9 +1,21 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BRAND } from '@/lib/brand';
 import { EDITORIA_MAP, EDITORIA_SLUGS, editoriaKicker, editoriaLabel } from '@/lib/editorias';
 import { BodyBlockSchema, getHomeEdition, getPublishedPosts } from '@/lib/content';
+import {
+  clearSeededContentCache,
+  seedContentCacheFromLocalJson,
+} from './supabase-test-utils';
 
 describe('Redesign Edição Diária — Marca centralizada (D1) e Taxonomia única (D5)', () => {
+  // O conteúdo real agora vem do Supabase; nos testes o cache é aquecido
+  // com os fixtures locais (content/posts/*.json) via cliente mockado.
+  beforeAll(async () => {
+    await seedContentCacheFromLocalJson();
+  });
+  afterAll(() => {
+    clearSeededContentCache();
+  });
   it('centraliza nome, domínio, tagline e e-mail em BRAND', () => {
     expect(BRAND.name).toBe('Éter Geek');
     expect(BRAND.domain).toBe('etergeek.com.br');
@@ -39,12 +51,16 @@ describe('Redesign Edição Diária — Marca centralizada (D1) e Taxonomia úni
     expect(edition.highlights).toHaveLength(3);
     expect(edition.featuredReview).not.toBeNull();
     expect(edition.trending).toHaveLength(0);
+    // Sem métricas no ambiente de teste: mostRead cai para as mais recentes.
+    expect(edition.mostRead).toHaveLength(5);
+    expect(edition.mostReadSource).toBe('recent');
 
     const mainIds = [
       edition.lead!.id,
       ...edition.column.map((p) => p.id),
       ...edition.highlights.map((p) => p.id),
       edition.featuredReview!.id,
+      ...edition.mostRead.map((p) => p.id),
       ...edition.latest.map((p) => p.id),
     ];
     expect(new Set(mainIds).size).toBe(mainIds.length);

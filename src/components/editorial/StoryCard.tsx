@@ -36,13 +36,16 @@ export function StoryCard({
 }: StoryCardProps) {
   const Heading = headingAs;
   const href = `/materia/${post.slug}`;
+  // Métricas (delegação em <Analytics />): lead da home usa `lead_click`,
+  // demais variantes usam `card_click`. Ver src/components/analytics/Track.tsx.
+  const trackType = variant === 'lead' ? 'lead_click' : 'card_click';
   const kickerLabel = editoriaKicker(post.editorias[0]);
   const formattedDate = formatDate(post.publishedAt, 'pt-BR');
 
   if (variant === 'lead') {
     return (
       <article className="group">
-        <Link href={href} className="block">
+        <Link href={href} className="block" data-track-type={trackType} data-slug={post.slug}>
           <div className="relative aspect-video overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
             <PostCover
               src={post.cover.src}
@@ -107,7 +110,7 @@ export function StoryCard({
   if (variant === 'highlight') {
     return (
       <article className="group flex h-full flex-col justify-between gap-3">
-        <Link href={href} className="block space-y-2.5">
+        <Link href={href} className="block space-y-2.5" data-track-type={trackType} data-slug={post.slug}>
           <div className="relative aspect-[4/3] overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
             <PostCover
               src={post.cover.src}
@@ -140,7 +143,7 @@ export function StoryCard({
   if (variant === 'textOnly') {
     return (
       <article className="group py-4 first:pt-1 last:pb-1">
-        <Link href={href} className="block">
+        <Link href={href} className="block" data-track-type={trackType} data-slug={post.slug}>
           <Kicker>{kickerLabel}</Kicker>
           <Heading className="mt-1.5 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-[var(--ink)]">
             <span className="headline-link">{post.title}</span>
@@ -159,7 +162,7 @@ export function StoryCard({
   if (variant === 'compact') {
     return (
       <article className="group flex items-start gap-3 py-3.5 first:pt-1">
-        <Link href={href} className="min-w-0 flex-1">
+        <Link href={href} className="min-w-0 flex-1" data-track-type={trackType} data-slug={post.slug}>
           <Kicker>{kickerLabel}</Kicker>
           <Heading className="mt-1 font-display text-base font-bold leading-snug text-[var(--ink)]">
             <span className="headline-link">{post.title}</span>
@@ -172,6 +175,8 @@ export function StoryCard({
           href={href}
           aria-hidden="true"
           tabIndex={-1}
+          data-track-type={trackType}
+          data-slug={post.slug}
           className="relative h-16 w-20 shrink-0 overflow-hidden border border-[var(--rule)]"
         >
           <PostCover
@@ -189,7 +194,7 @@ export function StoryCard({
   // standard / secondary / media
   return (
     <article className="group flex h-full flex-col justify-between border border-[var(--rule)] bg-[var(--paper-raised)]">
-      <Link href={href} className="block">
+      <Link href={href} className="block" data-track-type={trackType} data-slug={post.slug}>
         <div className="relative aspect-video overflow-hidden border-b border-[var(--rule)] bg-[var(--paper-sunk)]">
           <PostCover
             src={post.cover.src}

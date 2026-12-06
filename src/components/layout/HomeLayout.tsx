@@ -21,14 +21,25 @@ import { SkeletonReviewScore, SkeletonStoryCard } from '../skeletons';
  * 1. Capa 8/4: Lead 16:9 com dither resolve + Fontes ▸ à esquerda | "▸ Na edição" (01–03) à direita
  * 2. ▸ Destaques: 3 colunas separadas por réguas verticais com thumb 4:3
  * 3. Review da Semana: painel --paper-sunk com placar 20 blocos e Prós/Contras
- * 4. ▸ Últimas Matérias: abas de texto + contador de dedup + cards reais + Carregar mais
- * 5. Newsletter em bloco escuro de largura total (C12)
+ * 4. ▸ Mais lidas / Em alta: índice numerado 01–05 (views do Supabase; "Em alta" em fallback por recência)
+ * 5. ▸ Últimas Matérias: abas de texto + contador de dedup + cards reais + Carregar mais
+ * 6. Newsletter em bloco escuro de largura total (C12)
  */
 export function HomeLayout({ edition }: { edition: HomeEdition }) {
-  const { density, lead, column, highlights, featuredReview, latest, allPublished, totalPublished } =
-    edition;
+  const {
+    density,
+    lead,
+    column,
+    highlights,
+    featuredReview,
+    mostRead,
+    mostReadSource,
+    latest,
+    allPublished,
+    totalPublished,
+  } = edition;
   const shownAboveCount =
-    (lead ? 1 : 0) + column.length + highlights.length + (featuredReview ? 1 : 0);
+    (lead ? 1 : 0) + column.length + highlights.length + (featuredReview ? 1 : 0) + mostRead.length;
 
   return (
     <div data-density={density} className="space-y-12 py-6 sm:space-y-14 sm:py-8">
@@ -150,7 +161,61 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
         </RevealBelowFold>
       ) : null}
 
-      {/* 4. ▸ Últimas Matérias (C10): abas de texto com contagem + dedup transparente */}
+      {/* 4. ▸ Mais lidas / Em alta: índice numerado 01–05, mesmo vocabulário de "Na edição"
+          (numeral pixel, kicker, título, autor/min). Título "Mais lidas" só com dados reais
+          de views (mostReadSource 'views'); em fallback por recência, "Em alta" — nunca
+          exibe contagens de views. Posição: após a Review, antes de "Últimas", para não
+          quebrar a sequência editorial Destaques → Review nem deslocar o AdSlot home-mid,
+          e para parear os dois blocos de descoberta (ranqueado → cronológico). */}
+      {mostRead.length > 0 ? (
+        <RevealBelowFold delayMs={50}>
+          <section aria-labelledby="mais-lidas-titulo">
+            <Rule variant="double" />
+            <div className="mt-4 mb-6 flex items-baseline justify-between gap-2">
+              <SplitHeadline
+                as="h2"
+                id="mais-lidas-titulo"
+                className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+              >
+                ▸ {mostReadSource === 'views' ? 'Mais lidas' : 'Em alta'}
+              </SplitHeadline>
+              <span className="font-mono text-[11px] text-[var(--ink-3)]">
+                01–0{mostRead.length}
+              </span>
+            </div>
+
+            <ol className="grid gap-8 md:grid-cols-5 md:gap-0 md:divide-x md:divide-[var(--rule)]">
+              {mostRead.map((post, idx) => {
+                const num = String(idx + 1).padStart(2, '0');
+                const kicker = editoriaKicker(post.editorias[0]);
+                return (
+                  <li key={post.id} className="md:px-5 md:first:pl-0 md:last:pr-0">
+                    <article className="group flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 font-pixel text-3xl font-bold leading-none text-[var(--phosphor)]"
+                      >
+                        {num}
+                      </span>
+                      <Link href={`/materia/${post.slug}`} className="min-w-0 flex-1">
+                        <Kicker>{kicker}</Kicker>
+                        <h3 className="mt-1.5 font-display text-base font-bold leading-snug tracking-[-0.015em] text-[var(--ink)]">
+                          <span className="headline-link">{post.title}</span>
+                        </h3>
+                        <p className="mt-2 font-mono text-[11px] text-[var(--ink-3)]">
+                          Por {post.author} · {post.readTimeMinutes} min
+                        </p>
+                      </Link>
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </RevealBelowFold>
+      ) : null}
+
+      {/* 5. ▸ Últimas Matérias (C10): abas de texto com contagem + dedup transparente */}
       <RevealBelowFold delayMs={60}>
         <section aria-labelledby="ultimas-titulo" className="border-t-2 border-[var(--ink)] pt-5">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
@@ -175,7 +240,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
         </section>
       </RevealBelowFold>
 
-      {/* 5. Newsletter em bloco escuro editorial (C12 — Protótipo v2) */}
+      {/* 6. Newsletter em bloco escuro editorial (C12 — Protótipo v2) */}
       <section
         id="newsletter-box"
         aria-labelledby="newsletter-titulo"

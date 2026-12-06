@@ -18,7 +18,7 @@ export default function PrivacidadePage() {
         Política de Privacidade
       </h1>
       <p className="mt-3 font-mono text-xs text-[var(--ink-3)]">
-        Última atualização: 5 de dezembro de 2026 · Controlador: Éter Geek (Redação Editorial)
+        Última atualização: 6 de dezembro de 2026 · Controlador: Éter Geek (Redação Editorial)
       </p>
       <Rule variant="thin" className="mt-5" />
 
@@ -87,7 +87,39 @@ export default function PrivacidadePage() {
           </div>
         </div>
 
-        <h2>4. Direitos do titular (Art. 18 da LGPD)</h2>
+        <h2>4. Métricas anônimas de leitura (visualizações e cliques)</h2>
+        <p>
+          Para saber quais matérias são lidas e quais partes do site são usadas, mantemos duas
+          contagens agregadas e anônimas — sem identificar quem leu o quê:
+        </p>
+        <ul>
+          <li>
+            <strong>Visualizações por matéria:</strong> um contador por matéria (quantas vezes
+            cada matéria foi aberta). O navegador conta no máximo 1 visualização por matéria por
+            sessão, usando apenas a memória temporária da sessão — nada é guardado entre visitas.
+            Essa contagem <strong>não depende de consentimento</strong>, porque não identifica
+            ninguém e não usa cookies.
+          </li>
+          <li>
+            <strong>Cliques agregados por tipo:</strong> quantos cliques cada tipo de interação
+            recebeu — clique em card de matéria, na matéria de capa, na faixa &ldquo;Em
+            Pauta&rdquo;, em link de afiliado, envio da newsletter, compartilhamento, escolha de
+            resultado na busca e navegação de editorias. Registramos só o tipo do clique, o slug
+            da matéria (quando houver) e o destino público do clique. Esses eventos{' '}
+            <strong>só acontecem se você consentir com cookies de analytics</strong> no banner
+            de cookies; sem esse consentimento, nenhum clique é enviado.
+          </li>
+        </ul>
+        <p>
+          <strong>O que NÃO coletamos nas métricas:</strong> endereço IP, cookies de
+          identificação, userAgent, fingerprint, localização, nome, e-mail ou qualquer outro dado
+          pessoal. Não usamos identificadores persistentes nem cruzamos as contagens com outros
+          dados. Você pode revogar o consentimento de analytics a qualquer momento no botão
+          &ldquo;Gerencie suas preferências&rdquo; abaixo — os eventos param imediatamente e as
+          contagens já feitas permanecem apenas como números agregados, sem vínculo com você.
+        </p>
+
+        <h2>5. Direitos do titular (Art. 18 da LGPD)</h2>
         <p>
           Você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos
           dados, correção de dados incompletos ou desatualizados, eliminação, portabilidade e
@@ -96,7 +128,7 @@ export default function PrivacidadePage() {
           até 15 dias corridos, conforme o Art. 19 da LGPD.
         </p>
 
-        <h2>5. Encarregado pelo Tratamento de Dados (DPO — Art. 41)</h2>
+        <h2>6. Encarregado pelo Tratamento de Dados (DPO — Art. 41)</h2>
         <p>
           Encarregado (DPO): <strong>Kauan Kelvin — Redação Éter Geek</strong>. Canal oficial de
           atendimento:{' '}

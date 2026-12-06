@@ -27,6 +27,7 @@ import { BodyBlocks } from '@/components/editorial/BodyBlocks';
 import { StoryCard } from '@/components/editorial/StoryCard';
 import { ArticleToc } from '@/components/editorial/ArticleToc';
 import { ArticleEndNewsletter } from '@/components/editorial/ArticleEndNewsletter';
+import { TrackView } from '@/components/analytics/Track';
 import { AdSlot } from '@/components/ads/AdSlot';
 
 export const revalidate = 3600;
@@ -148,6 +149,7 @@ export default async function MateriaPage({
 
   return (
     <article className="py-8 sm:py-12">
+      <TrackView slug={post.slug} />
       <ReadingProgress />
       <script
         type="application/ld+json"

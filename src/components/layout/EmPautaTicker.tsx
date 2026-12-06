@@ -119,6 +119,8 @@ export function EmPautaTicker({ posts }: { posts: Article[] }) {
                       <Link
                         href={`/materia/${p.slug}`}
                         tabIndex={dup === 1 ? -1 : undefined}
+                        data-track-type="ticker_click"
+                        data-slug={p.slug}
                         className="inline-flex min-h-[36px] items-center gap-2 py-1.5 font-sans text-xs text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
                       >
                         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink)]">

@@ -21,6 +21,7 @@ import { MastheadHeader } from '@/components/layout/MastheadHeader';
 import { EmPautaTicker } from '@/components/layout/EmPautaTicker';
 import { PreferencesModal } from '@/components/layout/PreferencesModal';
 import { SkipToContent } from '@/components/layout/SkipToContent';
+import { Analytics } from '@/components/analytics/Track';
 import { EasterEgg8Bit } from '@/components/EasterEgg8Bit';
 import Footer from '@/components/Footer';
 
@@ -135,6 +136,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <CookiePreferencesModal />
                   <PreferencesModal />
                   <EasterEgg8Bit />
+                  <Analytics />
                   <Toaster
                     position="bottom-left"
                     toastOptions={{

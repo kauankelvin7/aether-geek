@@ -2,7 +2,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { affectedRevalidationTargets } from '@/lib/cache';
-import { clearPostsCache } from '@/lib/content';
+import { clearPostsCache, refreshPostsFromSupabase } from '@/lib/content';
 import { safeEqual } from '@/lib/muse-auth';
 
 const RevalidateBodySchema = z.object({
@@ -68,6 +68,11 @@ export async function POST(request: Request) {
   }
 
   clearPostsCache();
+  // Repovoa o cache a partir do Supabase em background: o próximo
+  // request após a revalidação ISR já encontra o conteúdo novo.
+  // Se o Supabase falhar, o refresh mantém o último cache bom (que
+  // aqui foi limpo) e os getters retornam lista vazia com log de erro.
+  await refreshPostsFromSupabase();
   for (const t of tags) revalidateTag(t);
   for (const p of paths) revalidatePath(p);
 

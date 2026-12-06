@@ -91,7 +91,7 @@ export default function NewsletterForm({ inverted = false }: { inverted?: boolea
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-3">
+    <form onSubmit={onSubmit} noValidate className="space-y-3" data-track-type="newsletter_submit">
       {/* Honeypot anti-bot invisível */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="newsletter-company">Empresa</label>

@@ -1,11 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { z } from 'zod';
 import type { AccentName } from './accents';
 import { BRAND } from './brand';
 import { EDITORIA_SLUGS, EDITORIAS_LIST, type EditoriaSlug } from './editorias';
 import type { Article, AuthorProfile, HomeEdition, HomeLayoutConfig } from './domain';
 import { buildHomeEdition } from './cms/home-layout';
+import { fetchHomeLayoutFromSupabase, fetchPostsFromSupabase } from './supabase';
 
 export type { AccentName } from './accents';
 export { accentVar, accentForEditorias } from './accents';
@@ -151,7 +150,16 @@ export const PostSchema = z.object({
   dateRule: z.enum(['published', 'updated', 'revisited']).default('published'),
   readTimeMinutes: z.number().int().positive(),
   cover: z.object({
-    src: z.string().startsWith('/images/posts/').endsWith('.webp'),
+    // Capa local legada (/images/posts/<slug>.webp) ou URL pública do
+    // bucket `covers` no Supabase Storage (pós-migração). Nada além disso.
+    src: z
+      .string()
+      .refine(
+        (v) =>
+          /^\/images\/posts\/[a-z0-9-]+\.webp$/.test(v) ||
+          /^https:\/\/[^/]+\/storage\/v1\/object\/public\/covers\/[a-z0-9-]+\.webp$/.test(v),
+        'cover.src deve ser /images/posts/<slug>.webp ou a URL pública do bucket covers no Supabase Storage',
+      ),
     alt: z.string().min(10, 'alt da capa é obrigatório (mín. 10 caracteres)'),
     caption: z.string().min(10),
     credit: z.string().min(2),
@@ -215,43 +223,91 @@ export function postAccent(post: Post): AccentName {
 }
 
 /* ------------------------------------------------------------------ */
-/* Leitura do conteúdo (adaptador CMS -> Domínio, somente servidor)    */
+/* Leitura do conteúdo — Supabase (adaptador, somente servidor)        */
+/*                                                                     */
+/* Fonte de verdade: tabelas `posts` e `home_layout` no Supabase,     */
+/* lidas com a service role key (server-side only — nunca exposta      */
+/* ao cliente). As funções abaixo mantêm as MESMAS assinaturas         */
+/* síncronas de antes: elas leem de um cache em memória; o refresh    */
+/* é assíncrono e roda em background.                                  */
+/*                                                                     */
+/* Warm-up do cache:                                                   */
+/* - src/instrumentation.ts chama refreshPostsFromSupabase() na        */
+/*   subida do servidor;                                              */
+/* - POST /api/revalidate chama refreshPostsFromSupabase() após        */
+/*   limpar o cache;                                                   */
+/* - qualquer getter com cache vazio agenda um refresh (fire-and-     */
+/*   forget, com dedupe de refresh em andamento).                     */
+/*                                                                     */
+/* FALLBACK (a home nunca quebra em branco com 500 seco):              */
+/* - Supabase fora / erro de rede / sem credenciais → o erro é         */
+/*   logado e o ÚLTIMO cache bom é mantido; a página segue servindo   */
+/*   o conteúdo anterior até o próximo refresh.                        */
+/* - Se nunca houve uma leitura bem-sucedida, os getters retornam     */
+/*   lista vazia (com log de erro) e getHomeEdition monta uma edição  */
+/*   vazia (lead null, densidade lean) — a página renderiza o estado  */
+/*   vazio amigável, nunca 500.                                        */
+/* - Linhas inválidas na tabela são ignoradas com log (ver            */
+/*   mapPostRowToArticle em ./supabase) em vez de derrubar a home.    */
+/*                                                                     */
+/* Nota sobre o import circular com ./supabase: ele é seguro porque    */
+/* ./supabase só usa PostSchema dentro de funções (em tempo de         */
+/* chamada), nunca na avaliação do módulo.                             */
 /* ------------------------------------------------------------------ */
 
-const CONTENT_DIR = path.join(process.cwd(), 'content', 'posts');
-const HOME_LAYOUT_FILE = path.join(process.cwd(), 'content', 'home-layout.json');
-
 let cache: Article[] | null = null;
+let layoutCache: HomeLayoutConfig | null = null;
+let refreshPromise: Promise<void> | null = null;
 
 export function clearPostsCache() {
   cache = null;
+  layoutCache = null;
+}
+
+/**
+ * Atualiza o cache em memória a partir do Supabase (posts + layout).
+ * Refresh em andamento é reaproveitado (dedupe). Em caso de erro,
+ * mantém o último cache bom e registra o erro — nunca limpa o cache.
+ */
+export async function refreshPostsFromSupabase(): Promise<void> {
+  if (refreshPromise) return refreshPromise;
+  refreshPromise = (async () => {
+    try {
+      const [posts, layout] = await Promise.all([
+        fetchPostsFromSupabase(),
+        fetchHomeLayoutFromSupabase(),
+      ]);
+      cache = posts;
+      layoutCache = layout;
+    } catch (err) {
+      console.error(
+        `[content] Supabase fora do ar ou sem credenciais — mantendo o último cache bom: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+  return refreshPromise;
+}
+
+function ensureRefreshScheduled() {
+  if (cache === null || layoutCache === null) {
+    void refreshPostsFromSupabase();
+  }
 }
 
 export function loadAllPosts(): Article[] {
   if (cache) return cache;
-  const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.json'));
-  const posts: Article[] = files.map((file) => {
-    const raw = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf-8'));
-    const parsed = PostSchema.safeParse(raw);
-    if (!parsed.success) {
-      throw new Error(`Post inválido em content/posts/${file}: ${parsed.error.message}`);
-    }
-    return parsed.data;
-  });
-  posts.sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
-  cache = posts;
-  return posts;
+  ensureRefreshScheduled();
+  console.error(
+    '[content] Cache de posts vazio (Supabase ainda não respondeu ou falhou) — retornando lista vazia.',
+  );
+  return [];
 }
 
 export function loadHomeLayoutConfig(): HomeLayoutConfig {
-  try {
-    if (fs.existsSync(HOME_LAYOUT_FILE)) {
-      const raw = JSON.parse(fs.readFileSync(HOME_LAYOUT_FILE, 'utf-8')) as HomeLayoutConfig;
-      if (raw && typeof raw.editionNumber === 'number') return raw;
-    }
-  } catch {
-    // fallback seguro
-  }
+  if (layoutCache) return layoutCache;
+  ensureRefreshScheduled();
   return { editionNumber: 42 };
 }
 

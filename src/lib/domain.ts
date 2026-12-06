@@ -165,6 +165,9 @@ export interface HomeLayoutConfig {
 
 export type DensityMode = 'rich' | 'medium' | 'lean';
 
+/** Origem do slot mostRead: 'views' = ranking real por visualizações (Supabase); 'recent' = fallback por recência. */
+export type MostReadSource = 'views' | 'recent';
+
 export interface HomeEdition {
   editionNumber: number;
   density: DensityMode;
@@ -178,6 +181,10 @@ export interface HomeEdition {
   featuredReview: Article | null;
   /** Mantido vazio por D12 ("Em Alta" fundido em "Na edição") para compatibilidade de tipo. */
   trending: Article[];
+  /** "Mais lidas" — 5 itens numerados 01–05 por visualizações (ou, em fallback, as mais recentes). */
+  mostRead: Article[];
+  /** Origem do mostRead; define o título da seção ("Mais lidas" só com dados reais de views). */
+  mostReadSource: MostReadSource;
   /** Restante estritamente deduplicado exibido por padrão em "Últimas matérias". */
   latest: Article[];
   /** Todas as matérias publicadas (para contagem nas abas e filtro explícito por editoria). */

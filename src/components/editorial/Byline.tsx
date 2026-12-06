@@ -74,6 +74,9 @@ export function Byline({ post }: { post: Article }) {
           type="button"
           onClick={copyLink}
           aria-label="Copiar link da matéria"
+          data-track-type="share_click"
+          data-slug={post.slug}
+          data-target="copiar"
           className="inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
           <Copy size={13} aria-hidden="true" />
@@ -84,6 +87,9 @@ export function Byline({ post }: { post: Article }) {
           type="button"
           onClick={nativeShare}
           aria-label="Compartilhar matéria"
+          data-track-type="share_click"
+          data-slug={post.slug}
+          data-target="nativo"
           className="inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
           <Share2 size={13} aria-hidden="true" />
@@ -95,6 +101,9 @@ export function Byline({ post }: { post: Article }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Compartilhar no WhatsApp"
+          data-track-type="share_click"
+          data-slug={post.slug}
+          data-target="whatsapp"
           className="inline-flex min-h-[38px] items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
           WhatsApp
@@ -105,6 +114,9 @@ export function Byline({ post }: { post: Article }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Compartilhar no Bluesky"
+          data-track-type="share_click"
+          data-slug={post.slug}
+          data-target="bluesky"
           className="inline-flex min-h-[38px] items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
           Bluesky
@@ -115,6 +127,9 @@ export function Byline({ post }: { post: Article }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Compartilhar no X"
+          data-track-type="share_click"
+          data-slug={post.slug}
+          data-target="x"
           className="inline-flex min-h-[38px] items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
           X
