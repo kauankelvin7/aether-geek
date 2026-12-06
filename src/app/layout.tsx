@@ -1,25 +1,36 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Newsreader, Source_Serif_4 } from 'next/font/google';
+import { Geist, Geist_Mono, Newsreader, Pixelify_Sans } from 'next/font/google';
+import { Toaster } from 'sonner';
 import './globals.css';
+
+import { BRAND } from '@/lib/brand';
+import { SITE_URL, getHomeEdition, getSearchIndex } from '@/lib/content';
+import { safeJsonLd } from '@/lib/sanitize';
+import { LOCALE_INIT_SCRIPT } from '@/lib/i18n/config';
+import { CONSENT_MODE_INIT_SCRIPT } from '@/lib/consent';
+import { MOTION_INIT_SCRIPT } from '@/lib/motion';
+import { I18nProvider } from '@/lib/i18n/I18nProvider';
+import { ToastProvider } from '@/design-system/ui/Toast';
+import { ThemeProvider } from '@/components/ThemeProvider';
+import { SmoothScroll } from '@/components/layout/SmoothScroll';
+import { ConsentProvider } from '@/components/privacy/ConsentProvider';
+import { AdSenseScript } from '@/components/privacy/AdSenseScript';
+import { CookieBanner } from '@/components/privacy/CookieBanner';
+import { CookiePreferencesModal } from '@/components/privacy/CookiePreferencesModal';
+import { MastheadHeader } from '@/components/layout/MastheadHeader';
+import { EmPautaTicker } from '@/components/layout/EmPautaTicker';
+import { PreferencesModal } from '@/components/layout/PreferencesModal';
+import { SkipToContent } from '@/components/layout/SkipToContent';
+import { EasterEgg8Bit } from '@/components/EasterEgg8Bit';
+import Footer from '@/components/Footer';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: 'variable',
+  weight: ['400', '600', '700'],
   style: ['normal', 'italic'],
-  axes: ['opsz'],
   display: 'swap',
+  adjustFontFallback: true,
   variable: '--font-newsreader',
-});
-
-const sourceSerif4 = Source_Serif_4({
-  subsets: ['latin'],
-  weight: 'variable',
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  display: 'swap',
-  variable: '--font-source-serif',
 });
 
 const geist = Geist({
@@ -36,40 +47,30 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
 });
 
-import { SITE_URL, getHomeEdition, getSearchIndex } from '@/lib/content';
-import { safeJsonLd } from '@/lib/sanitize';
-import { LOCALE_INIT_SCRIPT } from '@/lib/i18n/config';
-import { CONSENT_MODE_INIT_SCRIPT } from '@/lib/consent';
-import { I18nProvider } from '@/lib/i18n/I18nProvider';
-import { ToastProvider } from '@/design-system/ui/Toast';
-import { ConsentProvider } from '@/components/privacy/ConsentProvider';
-import { AdSenseScript } from '@/components/privacy/AdSenseScript';
-import { CookieBanner } from '@/components/privacy/CookieBanner';
-import { CookiePreferencesModal } from '@/components/privacy/CookiePreferencesModal';
-import { MastheadHeader } from '@/components/layout/MastheadHeader';
-import { EmPautaTicker } from '@/components/layout/EmPautaTicker';
-import { PreferencesModal } from '@/components/layout/PreferencesModal';
-import { SkipToContent } from '@/components/layout/SkipToContent';
-import Footer from '@/components/Footer';
+const pixelifySans = Pixelify_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  preload: false,
+  display: 'swap',
+  variable: '--font-pixelify',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Éter Geek — Contexto, fontes primárias e zero clickbait',
-    template: '%s — Éter Geek',
+    default: `${BRAND.name} — ${BRAND.tagline}`,
+    template: `%s — ${BRAND.name}`,
   },
-  description:
-    'Jornal digital de games, cinema, séries, tecnologia e reviews com contexto, fontes primárias e zero clickbait.',
+  description: BRAND.description,
   icons: { icon: '/favicon.svg' },
   openGraph: {
     type: 'website',
-    siteName: 'Éter Geek',
-    locale: 'pt_BR',
+    siteName: BRAND.name,
+    locale: BRAND.ogLocale,
     url: SITE_URL,
-    title: 'Éter Geek — Contexto, fontes primárias e zero clickbait',
-    description:
-      'Jornal digital de games, cinema, séries, tecnologia e reviews com contexto, fontes primárias e zero clickbait.',
-    images: [{ url: '/api/og', width: 1200, height: 630, alt: 'Éter Geek' }],
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: BRAND.description,
+    images: [{ url: '/api/og', width: 1200, height: 630, alt: BRAND.name }],
   },
   twitter: { card: 'summary_large_image' },
   alternates: {
@@ -77,29 +78,17 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Aplica o tema salvo (localStorage 'aether-theme') ANTES da primeira pintura:
- * sem flash e sem erro de hidratação. Sem valor salvo, o CSS segue prefers-color-scheme.
- */
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('aether-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const edition = getHomeEdition();
   const searchIndex = getSearchIndex();
-  const editionIsoDate = edition.lead?.publishedAt ?? '2026-12-05T09:00:00-03:00';
-  const hasFormVideo = fs.existsSync(
-    path.join(process.cwd(), 'public', 'brand', 'logo-form.webm'),
-  );
-  const hasFormPoster = fs.existsSync(
-    path.join(process.cwd(), 'public', 'brand', 'logo-form-poster.webp'),
-  );
+  const editionIsoDate = edition.lead?.publishedAt ?? '2026-12-06T09:00:00-03:00';
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsMediaOrganization',
-    name: 'Éter Geek',
+    name: BRAND.name,
     url: SITE_URL,
-    slogan: 'Contexto, fontes primárias e zero clickbait.',
+    slogan: BRAND.tagline,
     publishingPrinciples: `${SITE_URL}/sobre`,
     correctionsPolicy: `${SITE_URL}/correcoes`,
   };
@@ -108,11 +97,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${sourceSerif4.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${newsreader.variable} ${geist.variable} ${geistMono.variable} ${pixelifySans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_MODE_INIT_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: LOCALE_INIT_SCRIPT }} />
       </head>
       <body>
@@ -120,34 +109,50 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(orgJsonLd) }}
         />
-        <I18nProvider>
-          <ToastProvider>
-            <ConsentProvider>
-              <AdSenseScript />
-              <div id="app-shell">
-                <SkipToContent />
+        <ThemeProvider>
+          <I18nProvider>
+            <ToastProvider>
+              <ConsentProvider>
+                <SmoothScroll>
+                  <AdSenseScript />
+                  <div id="app-shell">
+                    <SkipToContent />
 
-                <MastheadHeader
-                  searchIndex={searchIndex}
-                  editionNumber={edition.editionNumber}
-                  editionIsoDate={editionIsoDate}
-                  hasFormVideo={hasFormVideo}
-                  hasFormPoster={hasFormPoster}
-                />
-                <EmPautaTicker posts={edition.ticker} />
+                    {/* Protótipo v2: Faixa EM PAUTA no topo, seguida por Dateline + Nameplate + Nav */}
+                    <EmPautaTicker posts={edition.ticker} />
+                    <MastheadHeader
+                      searchIndex={searchIndex}
+                      editionIsoDate={editionIsoDate}
+                    />
 
-                <main id="conteudo" className="wrap w-full">
-                  {children}
-                </main>
+                    <main id="conteudo" className="wrap w-full">
+                      {children}
+                    </main>
 
-                <Footer />
-              </div>
-              <CookieBanner />
-              <CookiePreferencesModal />
-              <PreferencesModal />
-            </ConsentProvider>
-          </ToastProvider>
-        </I18nProvider>
+                    <Footer />
+                  </div>
+                  <CookieBanner />
+                  <CookiePreferencesModal />
+                  <PreferencesModal />
+                  <EasterEgg8Bit />
+                  <Toaster
+                    position="bottom-left"
+                    toastOptions={{
+                      style: {
+                        borderRadius: '0px',
+                        border: '1px solid var(--ink)',
+                        background: 'var(--surface-paper)',
+                        color: 'var(--ink)',
+                        fontFamily: 'var(--font-geist-mono), monospace',
+                        fontSize: '12px',
+                      },
+                    }}
+                  />
+                </SmoothScroll>
+              </ConsentProvider>
+            </ToastProvider>
+          </I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

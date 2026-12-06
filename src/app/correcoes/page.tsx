@@ -8,7 +8,7 @@ import { IconCorrection } from '@/design-system/icons';
 export const metadata: Metadata = {
   title: 'Correções',
   description:
-    'Registro público de correções editoriais do Éter Geek: transparência quando um erro factual é identificado.',
+    'Registro público de correções editoriais do Aether Geek: transparência quando um erro factual é identificado.',
 };
 
 export default function CorrecoesPage() {
@@ -20,7 +20,7 @@ export default function CorrecoesPage() {
         <IconCorrection size={16} />
         PRESTAÇÃO DE CONTAS
       </Kicker>
-      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+      <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
         Registro de Correções
       </h1>
       <p className="mt-3 font-serif text-lg leading-relaxed text-[var(--ink-2)]">
@@ -53,10 +53,10 @@ export default function CorrecoesPage() {
           <p className="mt-3 font-sans text-sm text-[var(--ink-3)]">
             Encontrou algum erro? Envie o link e a fonte de referência para{' '}
             <a
-              href="mailto:redacao@etergeek.com.br"
+              href="mailto:redacao@aethergeek.com.br"
               className="underline decoration-[var(--ember)] underline-offset-4 hover:text-[var(--ember)]"
             >
-              redacao@etergeek.com.br
+              redacao@aethergeek.com.br
             </a>
             .
           </p>

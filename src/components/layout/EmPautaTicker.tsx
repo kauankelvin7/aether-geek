@@ -1,103 +1,152 @@
 'use client';
 
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 import type { Article } from '@/lib/domain';
-import { IconPause, IconPlay } from '@/design-system/icons';
-import { useI18n } from '@/lib/i18n/I18nProvider';
-import { localizeKicker } from '@/lib/i18n/localize';
-import { TICKER_PAUSE_STORAGE_KEY } from './PreferencesModal';
+import { editoriaKicker } from '@/lib/editorias';
+import { isMotionReduced } from '@/lib/motion';
+import { useLenis } from './SmoothScroll';
+
+export const TICKER_PAUSE_STORAGE_KEY = 'aether-ticker-paused';
 
 /**
- * Ticker "Em pauta" / "ON THE WIRE" (P0.3 / P3.1):
- * curadoria manual, pausa persistente em localStorage, pausa automática com
- * prefers-reduced-motion: reduce, botão de pausa 44x44px com aria-pressed acessível.
+ * C02 — Teletipo "EM PAUTA" (Momento Assinatura C):
+ * - Posicionado no topo da página (Protótipo v2)
+ * - Itens `[ EDITORIA ] manchete ▪` usando o mapa canônico EDITORIA_MAP (D5)
+ * - Velocidade reage suavemente a `lenis.velocity` (suavizada e limitada)
+ * - Botão pausar/retomar (WCAG 2.2.2), pausa no hover/foco e estático em reduced-motion
  */
 export function EmPautaTicker({ posts }: { posts: Article[] }) {
-  const { t } = useI18n();
+  const lenis = useLenis();
+  const trackRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => setReducedMotion(mq.matches);
-    syncMotion();
-    mq.addEventListener?.('change', syncMotion);
-
-    const syncPause = () => {
-      try {
-        setPaused(window.localStorage.getItem(TICKER_PAUSE_STORAGE_KEY) === 'true');
-      } catch {
-        // ignore
-      }
-    };
-    syncPause();
-    window.addEventListener('aether-ticker-change', syncPause);
-    return () => {
-      mq.removeEventListener?.('change', syncMotion);
-      window.removeEventListener('aether-ticker-change', syncPause);
-    };
-  }, []);
-
-  function togglePause() {
-    const next = !paused;
-    setPaused(next);
     try {
-      window.localStorage.setItem(TICKER_PAUSE_STORAGE_KEY, String(next));
-      window.dispatchEvent(new CustomEvent('aether-ticker-change', { detail: next }));
+      const saved = window.localStorage.getItem(TICKER_PAUSE_STORAGE_KEY);
+      if (saved === 'true' || isMotionReduced()) {
+        setPaused(true);
+      }
     } catch {
       // ignore
     }
-  }
+  }, []);
+
+  // Momento Assinatura C: modula suavemente playbackRate via lenis.velocity
+  useEffect(() => {
+    if (!lenis || paused || isMotionReduced()) return;
+    let rafId = 0;
+    let smoothed = 1;
+
+    const onScroll = () => {
+      const target = Math.min(2.4, 1 + Math.abs(lenis.velocity) * 0.045);
+      smoothed += (target - smoothed) * 0.18;
+      const track = trackRef.current;
+      if (track && typeof track.getAnimations === 'function') {
+        for (const anim of track.getAnimations()) {
+          anim.playbackRate = smoothed;
+        }
+      }
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          if (Math.abs(lenis.velocity) < 0.05) {
+            smoothed = 1;
+            const t = trackRef.current;
+            if (t && typeof t.getAnimations === 'function') {
+              for (const anim of t.getAnimations()) {
+                anim.playbackRate = 1;
+              }
+            }
+          }
+        });
+      }
+    };
+
+    lenis.on('scroll', onScroll);
+    return () => {
+      lenis.off('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [lenis, paused]);
 
   if (posts.length === 0) return null;
 
-  const effectivelyPaused = paused || reducedMotion;
-  const items = reducedMotion ? posts : [...posts, ...posts];
+  function togglePause() {
+    setPaused((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(TICKER_PAUSE_STORAGE_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }
 
   return (
     <div
       id="on-the-wire-ticker"
-      className="border-b border-[var(--rule)] bg-[var(--surface-elevated)]"
       role="region"
-      aria-label={t.ticker.ariaLabel}
+      aria-label="Em pauta agora"
+      className="relative z-10 border-b border-[var(--rule)] bg-[var(--paper-sunk)]"
     >
-      <div className="wrap flex items-stretch gap-2">
-        <span className="flex shrink-0 items-center gap-2 border-r border-[var(--rule)] py-2 pr-3 font-pixel text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent-editorial)]">
+      <div className="wrap flex min-h-[44px] items-center gap-3">
+        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--accent-editorial)]">
           <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[var(--accent-editorial)]" />
-          {t.ticker.label}
+          EM PAUTA
         </span>
-        <div className="ticker-mask relative flex min-w-0 flex-1 items-center overflow-hidden py-1">
+
+        <div className="ticker-mask min-w-0">
           <div
-            data-paused={effectivelyPaused ? 'true' : 'false'}
-            className={`ticker-track flex w-max items-center gap-8 whitespace-nowrap ${
-              effectivelyPaused ? 'paused' : ''
+            ref={trackRef}
+            data-paused={String(paused)}
+            className={`ticker-track flex w-max items-center gap-5 whitespace-nowrap ${
+              paused ? 'paused' : ''
             }`}
           >
-            {items.map((p, i) => (
-              <Link
-                key={`${p.slug}-${i}`}
-                href={`/materia/${p.slug}`}
-                className="inline-flex min-h-[32px] items-center font-sans text-[0.8125rem] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
-                tabIndex={i >= posts.length ? -1 : 0}
-                aria-hidden={i >= posts.length}
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1 ? true : undefined}
+                className="flex items-center gap-5"
               >
-                <span className="mr-2 font-mono text-[0.72rem] font-bold uppercase text-[var(--ink)]">
-                  {localizeKicker(p.kicker, p.category, t)}
-                </span>
-                {p.title}
-              </Link>
+                {posts.map((p) => {
+                  const kicker = editoriaKicker(p.editorias[0]);
+                  return (
+                    <React.Fragment key={`${dup}-${p.id}`}>
+                      <Link
+                        href={`/materia/${p.slug}`}
+                        tabIndex={dup === 1 ? -1 : undefined}
+                        className="inline-flex min-h-[36px] items-center gap-2 py-1.5 font-sans text-xs text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                      >
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink)]">
+                          <span className="text-[var(--accent-editorial)]">[</span> {kicker}{' '}
+                          <span className="text-[var(--accent-editorial)]">]</span>
+                        </span>
+                        <span className="underline-offset-4 hover:underline">{p.title}</span>
+                      </Link>
+                      <span aria-hidden="true" className="font-mono text-[10px] text-[var(--accent-editorial)]">
+                        ▪
+                      </span>
+                    </React.Fragment>
+                  );
+                })}
+              </div>
             ))}
           </div>
         </div>
+
         <button
           type="button"
           onClick={togglePause}
-          aria-pressed={effectivelyPaused}
-          aria-label={effectivelyPaused ? t.ticker.resume : t.ticker.pause}
-          className="relative z-10 grid min-h-[44px] min-w-[44px] shrink-0 place-items-center border-l border-[var(--rule)] bg-[var(--surface-elevated)] text-[var(--ink-2)] transition-[color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:text-[var(--ink)]"
+          aria-pressed={paused}
+          aria-label={paused ? 'Retomar pauta' : 'Pausar pauta'}
+          title={paused ? 'Retomar pauta' : 'Pausar pauta'}
+          className="relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
-          {effectivelyPaused ? <IconPlay size={16} /> : <IconPause size={16} />}
+          {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
         </button>
       </div>
     </div>

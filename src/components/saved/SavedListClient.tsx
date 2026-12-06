@@ -36,7 +36,7 @@ export function SavedListClient({ posts }: { posts: Article[] }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Kicker accent="ember">{t.savedPage.kicker}</Kicker>
-          <h1 className="mt-2 font-display text-[var(--text-h1)] font-black leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
+          <h1 className="mt-2 font-display text-[length:var(--text-h1)] font-black leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
             {t.savedPage.title}
           </h1>
           <p className="mt-3 max-w-reading font-serif text-lg leading-relaxed text-[var(--ink-2)]">

@@ -2,26 +2,47 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import type { AccentName } from './accents';
+import { BRAND } from './brand';
+import { EDITORIA_SLUGS, EDITORIAS_LIST, type EditoriaSlug } from './editorias';
 import type { Article, AuthorProfile, HomeEdition, HomeLayoutConfig } from './domain';
 import { buildHomeEdition } from './cms/home-layout';
 
 export type { AccentName } from './accents';
 export { accentVar, accentForEditorias } from './accents';
+export { EDITORIA_MAP, EDITORIAS_LIST, EDITORIA_SLUGS, editoriaKicker, editoriaLabel } from './editorias';
 
 /* ------------------------------------------------------------------ */
-/* Schema editorial — validação estrita via Zod                        */
-/* Retrocompatível com todos os posts existentes em content/posts/     */
+/* Schema editorial — validação estrita via Zod (PROMPT Seção 9.3)    */
+/* Falha o build se faltar alt ou credit em qualquer mídia.            */
 /* ------------------------------------------------------------------ */
 
 export const SourceSchema = z.object({
   name: z.string().min(3),
-  url: z.string().url().refine((u) => u.startsWith('https://'), 'Fontes primárias devem usar https://'),
+  url: z
+    .string()
+    .url()
+    .refine((u) => u.startsWith('https://'), 'Fontes primárias devem usar https://'),
   type: z.enum(['primary', 'secondary']).default('primary'),
+  publisher: z.string().min(2).optional(),
+  publishedAt: z.string().optional(),
+  accessedAt: z.string().optional(),
 });
 
 export const CorrectionSchema = z.object({
   date: z.string().datetime({ offset: true }),
   note: z.string().min(10),
+});
+
+export const FactSheetSchema = z.object({
+  title: z.string().min(2).optional(),
+  items: z
+    .array(
+      z.object({
+        label: z.string().min(2),
+        value: z.string().min(1),
+      }),
+    )
+    .min(1),
 });
 
 export const AffiliateLinkSchema = z.object({
@@ -47,14 +68,17 @@ export const ReviewSchema = z.object({
 export const MediaAssetSchema = z.object({
   type: z.enum(['image', 'video', 'loop', 'embed']),
   src: z.string().min(1),
-  alt: z.string().min(4),
-  caption: z.string().min(4),
-  credit: z.string().min(2),
+  alt: z.string().min(4, 'alt obrigatório em toda mídia'),
+  caption: z.string().min(4, 'caption obrigatória em toda mídia'),
+  credit: z.string().min(2, 'credit obrigatório em toda mídia'),
   license: z.string().optional(),
+  aspectRatio: z.enum(['16/9', '4/3', '3/2', '1/1']).optional(),
+  width: z.enum(['reading', 'wide', 'full']).optional(),
   durationSeconds: z.number().positive().optional(),
   captionsVttUrl: z.string().optional(),
   transcript: z.string().optional(),
   posterUrl: z.string().optional(),
+  blurDataURL: z.string().optional(),
   lqip: z.string().optional(),
 });
 
@@ -63,15 +87,53 @@ export const BodyBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('heading'), level: z.union([z.literal(2), z.literal(3)]), text: z.string().min(1) }),
   z.object({ type: z.literal('image'), asset: MediaAssetSchema }),
   z.object({ type: z.literal('video'), asset: MediaAssetSchema }),
+  z.object({
+    type: z.literal('heroVideo'),
+    title: z.string().min(2),
+    videoUrl: z.string().url(),
+    posterUrl: z.string().min(1),
+    alt: z.string().min(4, 'alt obrigatório no HeroVideo'),
+    caption: z.string().optional(),
+    credit: z.string().min(2, 'credit obrigatório no HeroVideo'),
+    durationSeconds: z.number().positive().optional(),
+  }),
   z.object({ type: z.literal('loop'), asset: MediaAssetSchema }),
   z.object({ type: z.literal('gallery'), items: z.array(MediaAssetSchema).min(1), title: z.string().optional() }),
   z.object({ type: z.literal('quote'), text: z.string().min(4), attribution: z.string().optional() }),
   z.object({ type: z.literal('sources'), items: z.array(SourceSchema).min(1) }),
   z.object({ type: z.literal('review'), review: ReviewSchema }),
-  z.object({ type: z.literal('embed'), url: z.string().url(), title: z.string().min(2), credit: z.string().optional() }),
+  z.object({
+    type: z.literal('embed'),
+    url: z.string().url(),
+    title: z.string().min(2),
+    provider: z.string().optional(),
+    credit: z.string().min(2, 'credit obrigatório em embeds'),
+  }),
   z.object({ type: z.literal('list'), ordered: z.boolean().optional(), items: z.array(z.string().min(1)).min(1) }),
   z.object({ type: z.literal('table'), headers: z.array(z.string()), rows: z.array(z.array(z.string())) }),
   z.object({ type: z.literal('spoiler'), warning: z.string().min(3), content: z.string().min(3) }),
+  z.object({ type: z.literal('context'), title: z.string().min(3), content: z.string().min(10) }),
+  z.object({ type: z.literal('ficha'), ficha: FactSheetSchema }),
+  z.object({
+    type: z.literal('comparator'),
+    before: z.object({ src: z.string().min(1), alt: z.string().min(4), label: z.string().min(1) }),
+    after: z.object({ src: z.string().min(1), alt: z.string().min(4), label: z.string().min(1) }),
+    caption: z.string().min(4),
+    credit: z.string().min(2, 'credit obrigatório no Comparador'),
+  }),
+  z.object({
+    type: z.literal('timeline'),
+    title: z.string().optional(),
+    items: z
+      .array(
+        z.object({
+          date: z.string().min(2),
+          title: z.string().min(2),
+          description: z.string().min(4),
+        }),
+      )
+      .min(2),
+  }),
 ]);
 
 export const PostSchema = z.object({
@@ -80,8 +142,8 @@ export const PostSchema = z.object({
   kicker: z.string().min(2).max(40).optional(),
   title: z.string().min(10),
   subtitle: z.string().min(20),
-  category: z.enum(['Games', 'Cinema & Séries', 'Tech', 'Reviews']),
-  editorias: z.array(z.enum(['games', 'cinema', 'series', 'tecnologia', 'reviews'])).min(1),
+  category: z.enum(['Games', 'Cinema', 'Séries', 'Tecnologia', 'Reviews']),
+  editorias: z.array(z.enum(EDITORIA_SLUGS)).min(1).max(1),
   tags: z.array(z.string()).default([]),
   author: z.string().min(2),
   publishedAt: z.string().datetime({ offset: true }),
@@ -101,6 +163,7 @@ export const PostSchema = z.object({
   status: z.enum(['draft', 'published', 'archived']),
   sources: z.array(SourceSchema).min(1, 'Toda matéria exige ao menos 1 fonte primária'),
   corrections: z.array(CorrectionSchema).default([]),
+  ficha: FactSheetSchema.optional(),
   review: ReviewSchema.optional(),
   affiliateLinks: z.array(AffiliateLinkSchema).optional(),
   blocks: z.array(BodyBlockSchema).optional(),
@@ -115,44 +178,18 @@ export type Review = z.infer<typeof ReviewSchema>;
 /* ------------------------------------------------------------------ */
 
 export interface Editoria {
-  slug: 'games' | 'cinema' | 'series' | 'tecnologia' | 'reviews';
+  slug: EditoriaSlug;
   name: string;
   description: string;
   accent: AccentName;
 }
 
-export const EDITORIAS: Editoria[] = [
-  {
-    slug: 'games',
-    name: 'Games',
-    accent: 'ember',
-    description: 'Lançamentos, hardware de consoles e a indústria de jogos — sem hype vazio.',
-  },
-  {
-    slug: 'cinema',
-    name: 'Cinema',
-    accent: 'ember',
-    description: 'Filmes, diretores e bilheteria com contexto, direto das fontes primárias.',
-  },
-  {
-    slug: 'series',
-    name: 'Séries',
-    accent: 'ember',
-    description: 'Séries e streaming analisados como obra, não como algoritmo.',
-  },
-  {
-    slug: 'tecnologia',
-    name: 'Tecnologia',
-    accent: 'ember',
-    description: 'Hardware, computação espacial e produtos que mudam o uso real.',
-  },
-  {
-    slug: 'reviews',
-    name: 'Reviews',
-    accent: 'ember',
-    description: 'Análises com nota, prós, contras e veredito. Sem nota comprada.',
-  },
-];
+export const EDITORIAS: Editoria[] = EDITORIAS_LIST.map((e) => ({
+  slug: e.slug,
+  name: e.label,
+  accent: 'ember',
+  description: e.description,
+}));
 
 export const AUTHORS: AuthorProfile[] = [
   {
@@ -160,7 +197,7 @@ export const AUTHORS: AuthorProfile[] = [
     name: 'Kauan Kelvin',
     role: 'Editor-chefe e curadoria editorial',
     type: 'human',
-    bio: 'Define a pauta semanal, revisa todas as matérias, aprova publicações e responde pela política editorial e correções do Éter Geek.',
+    bio: `Define a pauta semanal, revisa todas as matérias, aprova publicações e responde pela política editorial e correções do ${BRAND.name}.`,
   },
   {
     id: 'atlas',
@@ -231,15 +268,15 @@ export function getPostBySlug(slug: string): Article | undefined {
 }
 
 export function getPostsByEditoria(slug: string): Article[] {
-  if (slug === 'reviews') return getPublishedPosts().filter((p) => Boolean(p.review));
-  return getPublishedPosts().filter((p) => p.editorias.includes(slug as Article['editorias'][number]));
+  if (slug === 'reviews') return getPublishedPosts().filter((p) => Boolean(p.review) || p.editorias.includes('reviews'));
+  return getPublishedPosts().filter((p) => p.editorias.includes(slug as EditoriaSlug));
 }
 
 export function getHeroPost(): Article {
   return getPublishedPosts().find((p) => p.isHero) ?? getPublishedPosts()[0];
 }
 
-export function getTrendingPosts(limit = 4): Article[] {
+export function getTrendingPosts(limit = 3): Article[] {
   const trending = getPublishedPosts().filter((p) => p.isTrending && !p.isHero);
   return (trending.length ? trending : getPublishedPosts().slice(1)).slice(0, limit);
 }
@@ -279,8 +316,9 @@ export interface SearchItem {
   title: string;
   subtitle: string;
   category: string;
-  editorias: string[];
+  editorias: EditoriaSlug[];
   publishedAt: string;
+  readTimeMinutes: number;
   reviewScore?: number;
 }
 
@@ -292,10 +330,11 @@ export function getSearchIndex(): SearchItem[] {
     category: p.category,
     editorias: p.editorias,
     publishedAt: p.publishedAt,
+    readTimeMinutes: p.readTimeMinutes,
     reviewScore: p.review?.score,
   }));
 }
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://eter-geek.vercel.app';
+export const SITE_URL = BRAND.url;
 
 export { formatDate, scoreLabel } from './format';

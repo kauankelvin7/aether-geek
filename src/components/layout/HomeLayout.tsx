@@ -1,133 +1,145 @@
 'use client';
 
+import Link from 'next/link';
 import React, { Suspense } from 'react';
 import type { HomeEdition } from '@/lib/domain';
+import { editoriaKicker } from '@/lib/editorias';
 import { Kicker } from '@/design-system/ui/Kicker';
+import { Rule } from '@/design-system/ui/Rule';
 import { SectionErrorBoundary } from '@/design-system/ui/ErrorState';
-import { useI18n } from '@/lib/i18n/I18nProvider';
 import { StoryCard } from '../editorial/StoryCard';
-import { TrendingRail } from '../editorial/TrendingRail';
-import { ServiceModules } from '../editorial/ServiceModules';
 import { RevealBelowFold } from '../editorial/RevealBelowFold';
 import ReviewSpotlight from '../ReviewSpotlight';
 import LatestGrid from '../LatestGrid';
 import NewsletterForm from '../NewsletterForm';
 import { AdSlot } from '../ads/AdSlot';
-import { NewsletterTopographicBg } from '../fx/NewsletterTopographicBg';
-import { SkeletonRail, SkeletonReviewScore, SkeletonStoryCard } from '../skeletons';
+import { SkeletonReviewScore, SkeletonStoryCard } from '../skeletons';
 
 /**
- * HomeLayout (Seção 2 / 5.6 / 8):
- * Capa de densidade variável estilo jornal (Rica >=12, Média 6–11, Enxuta <6),
- * separada por filetes finos de 1px, deduplicada por ID no servidor e
- * com boundaries independentes de Suspense + ErrorBoundary para módulos secundários.
+ * HomeLayout — Redesign "Edição Diária" (Protótipo v2 + ADENDO-01 D6 & D12):
+ * 1. Capa 8/4: Lead 16:9 com dither resolve + Fontes ▸ à esquerda | "▸ Na edição" (01–03) à direita
+ * 2. ▸ Destaques: 3 colunas separadas por réguas verticais com thumb 4:3
+ * 3. Review da Semana: painel --paper-sunk com placar 20 blocos e Prós/Contras
+ * 4. ▸ Últimas Matérias: abas de texto + contador de dedup + cards reais + Carregar mais
+ * 5. Newsletter em bloco escuro de largura total (C12)
  */
 export function HomeLayout({ edition }: { edition: HomeEdition }) {
-  const { t } = useI18n();
-  const { density, lead, column, secondary, featuredReview, trending, latest } = edition;
+  const { density, lead, column, highlights, featuredReview, latest, allPublished, totalPublished } =
+    edition;
+  const shownAboveCount =
+    (lead ? 1 : 0) + column.length + highlights.length + (featuredReview ? 1 : 0);
 
   return (
-    <div data-density={density} className="space-y-12 py-6 sm:py-8">
-      {/* Zona 1 — Abertura editorial (Hero envia imediatamente, sem atraso de animação) */}
+    <div data-density={density} className="space-y-12 py-6 sm:space-y-14 sm:py-8">
+      {/* 1. Capa 8/4 + "▸ Na edição" (numerais pixel 01–03, absorve "Em Alta" por D12) */}
       {lead ? (
-        <section id="hero-section" aria-label={t.home.leadLabel}>
-          {density === 'lean' ? (
-            /* Modo Enxuto (< 6 matérias): sem coluna lateral, lead maior */
-            <div className="mx-auto max-w-4xl">
-              <StoryCard post={lead} variant="lead" priority headingAs="h1" />
+        <section id="hero-section" aria-label="Capa da edição">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-8">
+              <StoryCard
+                post={lead}
+                variant="lead"
+                priority
+                headingAs="h1"
+                showSourcesStrip
+              />
             </div>
-          ) : density === 'rich' && secondary.length > 0 ? (
-            /* Modo Rico (>= 12 matérias): 3 colunas estilo NYT (coluna texto | lead | coluna visual) */
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="order-2 border-t border-[var(--rule)] pt-6 lg:order-1 lg:col-span-3 lg:border-r lg:border-t-0 lg:pr-6 lg:pt-0">
-                <p className="mb-3 font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink-3)]">
-                  {t.home.columnHeading}
-                </p>
-                <div className="divide-y divide-[var(--rule)]">
-                  {column.map((post) => (
-                    <StoryCard key={post.id} post={post} variant="textOnly" headingAs="h2" />
-                  ))}
-                </div>
-              </div>
 
-              <div className="order-1 lg:order-2 lg:col-span-6">
-                <StoryCard post={lead} variant="lead" priority headingAs="h1" />
-              </div>
-
-              <div className="order-3 border-t border-[var(--rule)] pt-6 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                <p className="mb-3 font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink-3)]">
-                  {t.home.secondaryHeading}
-                </p>
-                <div className="divide-y divide-[var(--rule)]">
-                  {secondary.map((post) => (
-                    <StoryCard key={post.id} post={post} variant="compact" headingAs="h2" />
-                  ))}
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Modo Médio (6 a 11 matérias): lead em 8 cols + coluna editorial em 4 cols com filete vertical */
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <StoryCard post={lead} variant="lead" priority headingAs="h1" />
-              </div>
-
+            {column.length > 0 ? (
               <aside
-                aria-label={t.home.columnHeading}
-                className="border-t border-[var(--rule)] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
+                aria-labelledby="na-edicao-titulo"
+                className="min-w-0 border-t-2 border-[var(--ink)] pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:border-[var(--rule)] lg:pl-7 lg:pt-0"
               >
-                <div className="mb-3 flex items-baseline justify-between border-b border-[var(--ink)] pb-2">
-                  <h2 className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink)]">
-                    {t.home.columnHeading}
+                <div className="mb-3 flex items-baseline justify-between border-b-2 border-[var(--ink)] pb-2">
+                  <h2
+                    id="na-edicao-titulo"
+                    className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+                  >
+                    ▸ Na edição
                   </h2>
-                  <span className="font-mono text-[0.7rem] text-[var(--ink-3)]">
-                    {t.home.densityLabel[density]}
+                  <span className="font-mono text-[11px] text-[var(--ink-3)]">
+                    01–0{column.length}
                   </span>
                 </div>
-                <SectionErrorBoundary
-                  fallbackTitle={t.states.errorTitle}
-                  fallbackDescription={t.states.errorDesc}
-                  retryLabel={t.states.retry}
-                >
-                  <Suspense fallback={<SkeletonStoryCard variant="textOnly" />}>
-                    <div className="divide-y divide-[var(--rule)]">
-                      {column.map((post) => (
-                        <StoryCard key={post.id} post={post} variant="textOnly" headingAs="h3" />
-                      ))}
-                    </div>
-                  </Suspense>
-                </SectionErrorBoundary>
+
+                {/* Mobile: trilha horizontal com scroll-snap; Desktop: lista vertical separada por réguas */}
+                <ol className="scrollbar-none flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:block lg:divide-y lg:divide-[var(--rule)] lg:overflow-visible lg:pb-0">
+                  {column.map((post, idx) => {
+                    const num = String(idx + 1).padStart(2, '0');
+                    const kicker = editoriaKicker(post.editorias[0]);
+                    return (
+                      <li
+                        key={post.id}
+                        className="w-[82vw] max-w-[300px] shrink-0 snap-start border border-[var(--rule)] p-4 lg:w-auto lg:max-w-none lg:border-0 lg:px-0 lg:py-4 lg:first:pt-2 lg:last:pb-0"
+                      >
+                        <article className="group flex items-start gap-3.5">
+                          <span
+                            aria-hidden="true"
+                            className="shrink-0 font-pixel text-3xl font-bold leading-none text-[var(--phosphor)]"
+                          >
+                            {num}
+                          </span>
+                          <Link href={`/materia/${post.slug}`} className="min-w-0 flex-1">
+                            <Kicker>{kicker}</Kicker>
+                            <h3 className="mt-1.5 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-[var(--ink)]">
+                              <span className="headline-link">{post.title}</span>
+                            </h3>
+                            <p className="mt-1.5 line-clamp-2 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
+                              {post.subtitle}
+                            </p>
+                            <p className="mt-2 font-mono text-[11px] text-[var(--ink-3)]">
+                              Por {post.author} · {post.readTimeMinutes} min
+                            </p>
+                          </Link>
+                        </article>
+                      </li>
+                    );
+                  })}
+                </ol>
               </aside>
-            </div>
-          )}
+            ) : null}
+          </div>
         </section>
       ) : null}
 
-      {/* Zona 2 — Em Alta (trilha numerada com filetes) */}
-      {trending.length > 0 ? (
+      {/* 2. ▸ Destaques (C07): 3 colunas separadas por réguas verticais com thumb 4:3 */}
+      {highlights.length > 0 ? (
         <RevealBelowFold>
-          <SectionErrorBoundary
-            fallbackTitle={t.states.errorTitle}
-            fallbackDescription={t.states.errorDesc}
-            retryLabel={t.states.retry}
-          >
-            <Suspense fallback={<SkeletonRail count={trending.length} />}>
-              <TrendingRail posts={trending} />
-            </Suspense>
-          </SectionErrorBoundary>
+          <section aria-labelledby="destaques-titulo">
+            <Rule variant="double" />
+            <div className="mt-4 mb-6 flex items-baseline justify-between gap-2">
+              <h2
+                id="destaques-titulo"
+                className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+              >
+                ▸ Destaques
+              </h2>
+              <span className="font-mono text-[11px] text-[var(--ink-3)]">
+                Curadoria da redação
+              </span>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--rule)]">
+              {highlights.map((post) => (
+                <div key={post.id} className="md:px-6 md:first:pl-0 md:last:pr-0">
+                  <StoryCard post={post} variant="highlight" headingAs="h3" />
+                </div>
+              ))}
+            </div>
+          </section>
         </RevealBelowFold>
       ) : null}
 
-      {/* Slot horizontal responsivo entre Hero/Em Alta e Review da Semana (P3.1) */}
+      {/* Slot opcional de publicidade (desligado por padrão, CLS = 0) */}
       <AdSlot placement="home-mid" />
 
-      {/* Zona 3 — Review da Semana */}
+      {/* 3. Review da Semana (C09) */}
       {featuredReview ? (
         <RevealBelowFold delayMs={40}>
           <SectionErrorBoundary
-            fallbackTitle={t.states.errorTitle}
-            fallbackDescription={t.states.errorDesc}
-            retryLabel={t.states.retry}
+            fallbackTitle="Bloco indisponível"
+            fallbackDescription="Não foi possível exibir a review da semana agora."
+            retryLabel="Tentar novamente"
           >
             <Suspense fallback={<SkeletonReviewScore />}>
               <ReviewSpotlight post={featuredReview} />
@@ -136,57 +148,55 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
         </RevealBelowFold>
       ) : null}
 
-      {/* Zona 4 — Módulos de serviço no meio da página (Seção 2 / 14.8) */}
-      <RevealBelowFold delayMs={80}>
-        <SectionErrorBoundary
-          fallbackTitle={t.states.errorTitle}
-          fallbackDescription={t.states.errorDesc}
-          retryLabel={t.states.retry}
-        >
-          <ServiceModules />
-        </SectionErrorBoundary>
+      {/* 4. ▸ Últimas Matérias (C10): abas de texto com contagem + dedup transparente */}
+      <RevealBelowFold delayMs={60}>
+        <section aria-labelledby="ultimas-titulo" className="border-t-2 border-[var(--ink)] pt-5">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h2
+              id="ultimas-titulo"
+              className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+            >
+              ▸ Últimas Matérias
+            </h2>
+            <p className="font-mono text-xs text-[var(--ink-3)]">
+              {totalPublished} matérias · {shownAboveCount} já exibidas acima
+            </p>
+          </div>
+          <Suspense fallback={<SkeletonStoryCard variant="secondary" />}>
+            <LatestGrid
+              posts={latest}
+              allPosts={allPublished}
+              inFeedSlot={<AdSlot placement="in-feed" />}
+            />
+          </Suspense>
+        </section>
       </RevealBelowFold>
 
-      {/* Zona 5 — Últimas Matérias (restante deduplicado + filtro por editoria) */}
-      {latest.length > 0 ? (
-        <RevealBelowFold delayMs={80}>
-          <section aria-labelledby="ultimas" className="border-t-2 border-[var(--ink)] pt-5">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h2
-                id="ultimas"
-                className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--ink)]"
-              >
-                {t.home.latestHeading}
-              </h2>
-              <span className="font-mono text-xs text-[var(--ink-3)]">
-                {edition.totalPublished} {t.home.editionCountSuffix}
-              </span>
-            </div>
-            <LatestGrid posts={latest} inFeedSlot={<AdSlot placement="in-feed" />} />
-          </section>
-        </RevealBelowFold>
-      ) : null}
-
-      {/* Zona 6 — Módulo de Newsletter acima do Footer (double opt-in + Topographic Flow ultra-sutil) */}
+      {/* 5. Newsletter em bloco escuro editorial (C12 — Protótipo v2) */}
       <section
         id="newsletter-box"
         aria-labelledby="newsletter-titulo"
-        className="relative overflow-hidden border-y-2 border-[var(--ink)] bg-[var(--surface-elevated)] px-5 py-8 sm:px-10 sm:py-10"
+        className="border-y-2 border-[var(--ink)] bg-[var(--newsletter-bg)] px-6 py-9 text-[var(--newsletter-fg)] sm:px-10 sm:py-12"
       >
-        <NewsletterTopographicBg />
-        <div id="newsletter" className="relative z-10 mx-auto max-w-2xl">
-          <Kicker accent="ember">{t.home.newsletterKicker}</Kicker>
-          <h2
-            id="newsletter-titulo"
-            className="mt-2 font-display text-[var(--text-h2)] font-black leading-[1.1] tracking-[-0.02em] text-[var(--ink)]"
-          >
-            {t.newsletter.title}
-          </h2>
-          <p className="mt-2.5 font-serif text-base leading-relaxed text-[var(--ink-2)]">
-            {t.newsletter.description}
-          </p>
-          <div className="mt-5">
-            <NewsletterForm />
+        <div id="newsletter" className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--newsletter-accent)]">
+              [ NEWSLETTER ]
+            </span>
+            <h2
+              id="newsletter-titulo"
+              className="mt-2 font-display text-[length:var(--text-h2)] font-bold leading-[1.1] tracking-[-0.02em]"
+            >
+              O resumo geek da semana, sem ruído
+            </h2>
+            <p className="mt-2.5 font-serif text-base leading-relaxed opacity-85">
+              Todo sábado, as matérias essenciais com contexto, fontes primárias e zero clickbait
+              direto na sua caixa de entrada.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6">
+            <NewsletterForm inverted />
           </div>
         </div>
       </section>

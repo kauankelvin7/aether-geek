@@ -1,24 +1,21 @@
 import { ImageResponse } from 'next/og';
+import { BRAND } from '@/lib/brand';
 
 export const runtime = 'edge';
 
 /**
- * Imagem OG dinâmica (Seção 9.3):
- * Monograma 7×7 em pixels + paleta Papel (#F6F2E8) + Tinta (#14141A) + Brasa (#B3361A)
- * e manchete em destaque para compartilhamento social.
+ * OG dinâmico por matéria (PROMPT Seção 10):
+ * [ KICKER ] + manchete display + barra de 20 blocos (para reviews) + monograma A + paleta Papel/Tinta/Brasa.
  */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const title = (
-    searchParams.get('title') ?? 'Contexto, fontes primárias e zero clickbait.'
-  ).slice(0, 140);
-  const kicker = (searchParams.get('kicker') ?? 'ÉTER GEEK').toUpperCase().slice(0, 32);
+  const title = (searchParams.get('title') ?? BRAND.tagline).slice(0, 140);
+  const kicker = (searchParams.get('kicker') ?? BRAND.uppercaseName).toUpperCase().slice(0, 32);
   const rawScore = searchParams.get('score');
   const parsedScore = rawScore !== null ? Number(rawScore) : NaN;
-  const score =
-    Number.isFinite(parsedScore) && parsedScore >= 0 && parsedScore <= 10
-      ? parsedScore.toFixed(1)
-      : null;
+  const hasScore = Number.isFinite(parsedScore) && parsedScore >= 0 && parsedScore <= 10;
+  const score = hasScore ? parsedScore.toFixed(1) : null;
+  const filledBlocks = hasScore ? Math.round((parsedScore / 10) * 20) : 0;
 
   return new ImageResponse(
     (
@@ -29,38 +26,38 @@ export async function GET(request: Request) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#F6F2E8',
+          backgroundColor: '#F9F7F2',
           color: '#14141A',
-          padding: '56px 64px',
+          padding: '52px 64px',
           borderTop: '12px solid #14141A',
           borderBottom: '4px solid #B3361A',
           fontFamily: 'Georgia, serif',
         }}
       >
-        {/* Topo: Monograma 7×7 + Wordmark */}
+        {/* Topo: Monograma A + Wordmark + Nota */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             borderBottom: '2px solid #B9B3A2',
-            paddingBottom: '24px',
+            paddingBottom: '22px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
             <svg width="48" height="48" viewBox="0 0 64 64">
-              <polygon points="34,5 50,5 41,15 29,15" fill="#D94E1F" />
               <path
                 fill="#14141A"
-                d="M14 20h36l-4 7H22v7h22l-3.5 6.5H22v8.5h28l-4 7H14V20z"
+                d="M28 10h8l16 44h-8.5l-3.4-10H23.9l-3.4 10H12L28 10zm-1.6 27h11.2L32 20.5 26.4 37z"
               />
+              <rect x="26" y="37" width="12" height="5" fill="#B3361A" />
             </svg>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '36px', fontWeight: 900, letterSpacing: '-0.02em' }}>
-                Éter Geek
+              <span style={{ fontSize: '34px', fontWeight: 700, letterSpacing: '0.08em' }}>
+                {BRAND.uppercaseName}
               </span>
-              <span style={{ fontSize: '15px', color: '#6B6B72', fontFamily: 'sans-serif' }}>
-                Contexto, fontes primárias e zero clickbait
+              <span style={{ fontSize: '15px', color: '#595962', fontFamily: 'sans-serif' }}>
+                {BRAND.tagline}
               </span>
             </div>
           </div>
@@ -71,8 +68,8 @@ export async function GET(request: Request) {
                 display: 'flex',
                 alignItems: 'baseline',
                 border: '3px solid #14141A',
-                padding: '10px 18px',
-                backgroundColor: '#EDE7D8',
+                padding: '8px 18px',
+                backgroundColor: '#E8E2D5',
               }}
             >
               <span style={{ fontSize: '42px', fontWeight: 900, color: '#B3361A' }}>
@@ -83,7 +80,7 @@ export async function GET(request: Request) {
           ) : null}
         </div>
 
-        {/* Manchete */}
+        {/* Manchete + barra de 20 blocos se review */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <span
             style={{
@@ -94,20 +91,36 @@ export async function GET(request: Request) {
               fontFamily: 'monospace',
             }}
           >
-            {kicker}
+            [ {kicker} ]
           </span>
           <h1
             style={{
               margin: 0,
-              fontSize: title.length > 75 ? '46px' : '58px',
+              fontSize: title.length > 75 ? '44px' : '56px',
               lineHeight: 1.08,
-              fontWeight: 900,
-              letterSpacing: '-0.025em',
+              fontWeight: 700,
+              letterSpacing: '-0.02em',
               color: '#14141A',
             }}
           >
             {title}
           </h1>
+
+          {hasScore ? (
+            <div style={{ display: 'flex', gap: '4px', marginTop: '6px' }}>
+              {Array.from({ length: 20 }, (_, i) => (
+                <div
+                  key={i}
+                  style={{
+                    width: '28px',
+                    height: '14px',
+                    border: '2px solid #14141A',
+                    backgroundColor: i < filledBlocks ? '#B3361A' : '#F9F7F2',
+                  }}
+                />
+              ))}
+            </div>
+          ) : null}
         </div>
 
         {/* Rodapé */}
@@ -120,11 +133,11 @@ export async function GET(request: Request) {
             paddingTop: '18px',
             fontFamily: 'monospace',
             fontSize: '18px',
-            color: '#6B6B72',
+            color: '#595962',
           }}
         >
-          <span>eter-geek.vercel.app</span>
-          <span>DIREÇÃO EDITORIAL · FONTES PRIMÁRIAS</span>
+          <span>{BRAND.domain}</span>
+          <span>EDIÇÃO DIÁRIA · FONTES PRIMÁRIAS</span>
         </div>
       </div>
     ),

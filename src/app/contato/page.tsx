@@ -5,14 +5,14 @@ import { Rule } from '@/design-system/ui/Rule';
 
 export const metadata: Metadata = {
   title: 'Contato',
-  description: 'Fale com a redação do Éter Geek: redacao@etergeek.com.br.',
+  description: 'Fale com a redação do Aether Geek: redacao@aethergeek.com.br.',
 };
 
 export default function ContatoPage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
       <Kicker>REDAÇÃO</Kicker>
-      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+      <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
         Contato
       </h1>
       <Rule variant="thin" className="mt-5" />
@@ -22,7 +22,7 @@ export default function ContatoPage() {
           séries e tecnologia: a redação responde pelo e-mail oficial.
         </p>
         <p className="font-mono text-base">
-          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>
+          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>
         </p>
         <h2>Antes de escrever</h2>
         <p>

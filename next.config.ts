@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2592000,
     // Capas são arquivos locais otimizados em build de conteúdo (WebP em public/).
     // Nenhum domínio remoto é permitido: zero hotlink por política editorial.
     remotePatterns: [],

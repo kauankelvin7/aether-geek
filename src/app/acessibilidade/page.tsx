@@ -6,18 +6,18 @@ import { OpenPreferencesButton } from '@/components/layout/OpenPreferencesButton
 export const metadata: Metadata = {
   title: 'Declaração de Acessibilidade',
   description:
-    'Compromisso do Éter Geek com WCAG 2.2 nível AA e a Lei Brasileira de Inclusão (LBI, Lei nº 13.146/2015).',
+    'Compromisso do Aether Geek com WCAG 2.2 nível AA e a Lei Brasileira de Inclusão (LBI, Lei nº 13.146/2015).',
 };
 
 export default function AcessibilidadePage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
       <Kicker>WCAG 2.2 AA · LBI LEI Nº 13.146/2015</Kicker>
-      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+      <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
         Declaração de Acessibilidade
       </h1>
       <p className="mt-3 font-serif text-lg leading-relaxed text-[var(--ink-2)]">
-        O Éter Geek é projetado para atender às diretrizes WCAG 2.2 nível AA e ao Art. 63 da Lei
+        O Aether Geek é projetado para atender às diretrizes WCAG 2.2 nível AA e ao Art. 63 da Lei
         Brasileira de Inclusão da Pessoa com Deficiência (Lei nº 13.146/2015).
       </p>
       <Rule variant="thin" className="mt-5" />
@@ -62,8 +62,8 @@ export default function AcessibilidadePage() {
 
         <h2>Reporte barreiras de acessibilidade</h2>
         <p>
-          Se você encontrar qualquer obstáculo ao navegar ou ler no Éter Geek, escreva para{' '}
-          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a> descrevendo a
+          Se você encontrar qualquer obstáculo ao navegar ou ler no Aether Geek, escreva para{' '}
+          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a> descrevendo a
           página e a tecnologia assistiva utilizada. Tratamos correções de acessibilidade com
           prioridade.
         </p>

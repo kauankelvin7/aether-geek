@@ -1,10 +1,10 @@
 import type { Article, DensityMode, HomeEdition, HomeLayoutConfig } from '../domain';
 
 /**
- * Calcula o modo de densidade da capa (Seção 5.6):
+ * Calcula o modo de densidade da capa:
  * - Rica: 12 ou mais matérias
- * - Média: 6 a 11 matérias
- * - Enxuta: menos de 6 matérias (sem coluna lateral, lead maior)
+ * - Média: 6 a 11 matérias (9 matérias atuais)
+ * - Enxuta: menos de 6 matérias
  */
 export function resolveDensityMode(count: number): DensityMode {
   if (count >= 12) return 'rich';
@@ -13,9 +13,14 @@ export function resolveDensityMode(count: number): DensityMode {
 }
 
 /**
- * Monta a edição da capa com curadoria por slots nomeados, fallback automático
- * e deduplicação estrita por ID no servidor (Seção 5.6 / 9.1):
- * uma matéria NUNCA aparece duas vezes na mesma capa.
+ * Monta a Edição Diária da capa com deduplicação estrita por ID (ADENDO-01 D6 + D12):
+ * Ordem de alocação:
+ * 1. Capa (lead — 1 item)
+ * 2. Review da Semana (featuredReview — 1 item com bloco review)
+ * 3. "Na edição" (column — 3 itens numerados 01–03, absorvendo o antigo "Em Alta")
+ * 4. "Destaques" (highlights — 3 colunas separadas por régua vertical com thumb 4:3)
+ * 5. "Últimas matérias" (latest — restante estritamente deduplicado)
+ * O teletipo EM PAUTA é a única exceção autorizada.
  */
 export function buildHomeEdition(
   publishedPosts: readonly Article[],
@@ -65,13 +70,13 @@ export function buildHomeEdition(
     return picked;
   };
 
-  // 1. Lead principal
+  // 1. Capa da edição (lead)
   const lead =
     takeBySlug(config.leadSlug) ??
     takeMatching((p) => p.isHero) ??
     takeMatching(() => true);
 
-  // 2. Review em destaque (somente se realmente tiver bloco review, deduplicada em relação à lead)
+  // 2. Review da semana (sempre deduplicada da capa)
   const featuredReview =
     (config.featuredReviewSlug
       ? takeMatching((p) => p.slug === config.featuredReviewSlug && Boolean(p.review))
@@ -80,35 +85,41 @@ export function buildHomeEdition(
     takeMatching((p) => Boolean(p.review));
 
   let column: Article[] = [];
-  let secondary: Article[] = [];
-  let trending: Article[] = [];
+  let highlights: Article[] = [];
+  const secondary: Article[] = [];
   let latest: Article[] = [];
 
   if (density === 'lean') {
-    // Menos de 6 matérias: sem coluna lateral, lead maior e lista enxuta abaixo
-    latest = publishedPosts.filter((p) => !usedIds.has(p.id));
-    latest.forEach((p) => usedIds.add(p.id));
-  } else if (density === 'medium') {
-    // 6 a 11 matérias: lead + coluna de texto (2) + em alta (2–3 se sobrar espaço) + últimas
-    column = takeMany(config.columnSlugs, 2);
-    const remainingCount = publishedPosts.length - usedIds.size;
-    if (remainingCount >= 5) {
-      trending = takeMany(config.trendingSlugs, Math.min(3, remainingCount - 3), (p) => p.isTrending);
-    } else if (remainingCount >= 4) {
-      trending = takeMany(config.trendingSlugs, 2, (p) => p.isTrending);
+    // < 6 matérias: lead + até 2 em "Na edição" + restante em "Últimas"
+    const remaining = publishedPosts.length - usedIds.size;
+    if (remaining >= 3) {
+      column = takeMany(config.columnSlugs, 2);
     }
     latest = publishedPosts.filter((p) => !usedIds.has(p.id));
     latest.forEach((p) => usedIds.add(p.id));
   } else {
-    // 12 ou mais matérias: capa rica de 3 zonas (lead + coluna só texto + coluna mídia)
-    column = takeMany(config.columnSlugs, 3);
-    secondary = takeMany(config.secondarySlugs, 2);
-    trending = takeMany(config.trendingSlugs, 4, (p) => p.isTrending);
+    // Protótipo v2 + D12: 3 itens numerados 01–03 em "Na edição" + 3 colunas em "Destaques"
+    const preferredInEdition = [
+      ...(config.columnSlugs ?? []),
+      ...(config.trendingSlugs ?? []),
+    ];
+    column = takeMany(preferredInEdition, 3, (p) => p.isTrending);
+
+    const remainingBeforeHighlights = publishedPosts.length - usedIds.size;
+    if (remainingBeforeHighlights >= 4) {
+      highlights = takeMany(config.highlightsSlugs ?? config.secondarySlugs, 3);
+    } else if (remainingBeforeHighlights >= 2) {
+      highlights = takeMany(
+        config.highlightsSlugs ?? config.secondarySlugs,
+        Math.min(3, remainingBeforeHighlights - 1),
+      );
+    }
+
     latest = publishedPosts.filter((p) => !usedIds.has(p.id));
     latest.forEach((p) => usedIds.add(p.id));
   }
 
-  // Ticker "Em pauta" (curadoria manual ou 5 mais recentes)
+  // Ticker EM PAUTA (única exceção à regra de dedup global — D6)
   const ticker: Article[] = [];
   if (config.tickerSlugs && config.tickerSlugs.length > 0) {
     for (const slug of config.tickerSlugs) {
@@ -126,10 +137,12 @@ export function buildHomeEdition(
     totalPublished: publishedPosts.length,
     lead,
     column,
+    highlights,
     secondary,
     featuredReview,
-    trending,
+    trending: [],
     latest,
+    allPublished: [...publishedPosts],
     ticker,
   };
 }

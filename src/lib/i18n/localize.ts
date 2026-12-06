@@ -1,36 +1,35 @@
 import type { Dictionary } from './dictionaries';
-
-const CATEGORY_MAP: Record<string, keyof Dictionary['categories']> = {
-  games: 'Games',
-  'cinema & séries': 'Cinema & Séries',
-  'cinema & series': 'Cinema & Séries',
-  cinema: 'Cinema & Séries',
-  séries: 'Cinema & Séries',
-  series: 'Cinema & Séries',
-  tech: 'Tech',
-  tecnologia: 'Tech',
-  reviews: 'Reviews',
-  review: 'Reviews',
-};
+import { EDITORIA_MAP, isEditoriaSlug, normalizeToEditoriaSlug, type EditoriaSlug } from '../editorias';
 
 /**
- * Localiza o rótulo de categoria/editoria de interface (ex.: "Cinema & Séries" -> "Cinema & Series")
- * sem alterar nenhum texto editorial armazenado em content/posts/.
+ * Localiza o rótulo de editoria a partir do slug canônico ou rótulo de categoria (ADENDO-01 D5).
+ * Nunca retorna "Cinema & Séries" nem "Tech".
  */
-export function localizeCategory(category: string, t: Dictionary): string {
-  const key = CATEGORY_MAP[category.trim().toLowerCase()];
-  if (key) return t.categories[key];
-  return category;
+export function localizeEditoria(slug: EditoriaSlug, t?: Dictionary): string {
+  if (!t) return EDITORIA_MAP[slug].label;
+  return t.nav[slug] ?? EDITORIA_MAP[slug].label;
+}
+
+export function localizeCategory(category: string, t?: Dictionary): string {
+  const slug = normalizeToEditoriaSlug(category);
+  return localizeEditoria(slug, t);
 }
 
 export function localizeKicker(
   kicker: string | undefined,
-  category: string,
-  t: Dictionary,
+  categoryOrSlug: string,
+  t?: Dictionary,
 ): string {
   const raw = kicker?.trim();
-  if (!raw) return localizeCategory(category, t);
-  const mapped = CATEGORY_MAP[raw.toLowerCase()];
-  if (mapped) return t.categories[mapped];
-  return raw;
+  if (raw) {
+    const lower = raw.toLowerCase();
+    if (isEditoriaSlug(lower)) return localizeEditoria(lower, t);
+    if (lower === 'tech' || lower === 'tecnologia') return localizeEditoria('tecnologia', t);
+    if (lower === 'séries' || lower === 'series') return localizeEditoria('series', t);
+    if (lower === 'cinema') return localizeEditoria('cinema', t);
+    if (lower === 'games') return localizeEditoria('games', t);
+    if (lower === 'reviews' || lower === 'review') return localizeEditoria('reviews', t);
+    return raw;
+  }
+  return localizeCategory(categoryOrSlug, t);
 }

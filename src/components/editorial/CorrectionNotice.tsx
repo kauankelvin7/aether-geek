@@ -2,40 +2,65 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { CorrectionItem } from '@/lib/domain';
 import { formatDate } from '@/lib/format';
-import { IconCorrection } from '@/design-system/icons';
-import { useI18n } from '@/lib/i18n/I18nProvider';
 
-/** Aviso transparente de correções registradas na matéria (Seção 1 / 5.4). */
-export function CorrectionNotice({ corrections }: { corrections: CorrectionItem[] }) {
-  const { locale, t } = useI18n();
-  if (!corrections || corrections.length === 0) return null;
+/**
+ * <Correcao> e Histórico de atualizações colapsável (PROMPT Seção 9.2):
+ * Exibe publicamente o que mudou e quando, além do registro de publicação original.
+ */
+export function CorrectionNotice({
+  corrections,
+  publishedAt,
+  updatedAt,
+}: {
+  corrections: CorrectionItem[];
+  publishedAt?: string;
+  updatedAt?: string;
+}) {
+  const hasCorrections = corrections && corrections.length > 0;
+  const hasUpdate = Boolean(updatedAt && publishedAt && updatedAt !== publishedAt);
+
+  if (!hasCorrections && !publishedAt) return null;
 
   return (
-    <aside
-      aria-label={t.article.correctionsTitle}
-      className="border-l-[3px] border-[var(--ember)] bg-[var(--paper-alt)] px-4 py-3.5"
+    <details
+      open={hasCorrections}
+      className="border border-[var(--rule)] border-l-[3px] border-l-[var(--accent-editorial)] bg-[var(--paper-raised)]"
     >
-      <p className="flex items-center gap-2 font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ember)]">
-        <IconCorrection size={16} />
-        {t.article.correctionsTitle}
-      </p>
-      <ul className="mt-2 space-y-2 font-sans text-sm leading-relaxed text-[var(--ink-2)]">
-        {corrections.map((c) => (
-          <li key={`${c.date}-${c.note.slice(0, 16)}`}>
-            <strong className="font-mono text-xs text-[var(--ink)]">
-              {formatDate(c.date, locale)}:
-            </strong>{' '}
-            {c.note}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 font-mono text-xs text-[var(--ink-3)]">
-        <Link href="/correcoes" className="underline underline-offset-4 hover:text-[var(--ink)]">
-          {t.footer.correctionsLink} →
-        </Link>
-      </p>
-    </aside>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+        <span>
+          ▸ Histórico de atualizações
+          {hasCorrections ? ` (${corrections.length} correção${corrections.length > 1 ? 'ões' : ''})` : ''}
+        </span>
+        <ChevronDown size={15} aria-hidden="true" className="text-[var(--ink-3)]" />
+      </summary>
+
+      <div className="space-y-3 border-t border-[var(--rule)] px-4 py-3.5 font-sans text-sm text-[var(--ink-2)]">
+        {hasCorrections ? (
+          <ul className="space-y-2">
+            {corrections.map((c) => (
+              <li key={`${c.date}-${c.note.slice(0, 16)}`}>
+                <span className="font-mono text-xs font-semibold text-[var(--accent-editorial)]">
+                  [ CORREÇÃO · {formatDate(c.date, 'pt-BR')} ]
+                </span>{' '}
+                {c.note}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {publishedAt ? (
+          <p className="font-mono text-xs text-[var(--ink-3)]">
+            Publicado originalmente em {formatDate(publishedAt, 'pt-BR')}
+            {hasUpdate && updatedAt ? ` · Última revisão em ${formatDate(updatedAt, 'pt-BR')}` : ''}.{' '}
+            <Link href="/correcoes" className="text-[var(--ink)] underline underline-offset-4">
+              Política e registro geral de correções →
+            </Link>
+          </p>
+        ) : null}
+      </div>
+    </details>
   );
 }
