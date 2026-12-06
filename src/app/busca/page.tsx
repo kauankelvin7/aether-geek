@@ -6,7 +6,7 @@ import { SearchPageClient } from './SearchPageClient';
 
 export const metadata: Metadata = {
   title: 'Busca',
-  description: 'Pesquise matérias, reviews e análises no arquivo do Aether Geek agrupadas por editoria.',
+  description: 'Pesquise matérias, reviews e análises no arquivo do Éter Geek agrupadas por editoria.',
 };
 
 export default async function BuscaPage({
@@ -21,7 +21,7 @@ export default async function BuscaPage({
     <section className="py-8 sm:py-12">
       <Kicker accent="ember">ARQUIVO EDITORIAL</Kicker>
       <h1 className="mt-2 font-display text-[var(--text-h1)] font-black leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
-        Buscar no Aether Geek
+        Buscar no Éter Geek
       </h1>
       <Rule variant="double" className="mt-5" />
       <SearchPageClient index={index} initialQuery={q ?? ''} />
