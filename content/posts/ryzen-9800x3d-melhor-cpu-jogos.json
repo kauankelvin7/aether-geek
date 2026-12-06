@@ -16,14 +16,14 @@
   "hardware"
  ],
  "author": "Kauan Kelvin",
- "publishedAt": "2026-12-06T11:52:00-03:00",
- "updatedAt": "2026-12-06T11:52:00-03:00",
+ "publishedAt": "2026-12-06T12:15:00-03:00",
+ "updatedAt": "2026-12-06T12:15:00-03:00",
  "readTimeMinutes": 6,
  "cover": {
   "src": "/images/posts/ryzen-9800x3d-melhor-cpu-jogos.webp",
-  "alt": "Capa tipográfica do Éter Geek com o monograma É em brasa sobre fundo papel e o título da matéria sobre o Ryzen 7 9800X3D.",
-  "caption": "Ryzen 7 9800X3D: 8 núcleos Zen 5 com 3D V-Cache de segunda geração, segundo a AMD.",
-  "credit": "Éter Geek"
+  "alt": "Render oficial do processador AMD Ryzen 9000 Series sobre fundo escuro com luz laranja.",
+  "caption": "Chip AMD Ryzen 9000 Series, arte oficial do lançamento do Ryzen 7 9800X3D.",
+  "credit": "AMD"
  },
  "isHero": false,
  "isTrending": false,

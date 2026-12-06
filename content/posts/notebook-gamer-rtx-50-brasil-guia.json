@@ -10,9 +10,9 @@
  "category": "Tecnologia",
  "contentHtml": "<p>Comprar notebook gamer pelo nome da placa é o erro mais comum da categoria. Duas máquinas com a mesma “RTX 5080” podem entregar desempenhos bem diferentes, porque em notebook a placa é limitada pela potência que o chassi consegue entregar — e é isso que decide o jogo. Antes de olhar preço ou marca, vale entender quatro itens: a potência real da GPU, a tela, a memória e a refrigeração. A referência deste guia é a linha Legion Pro 7 Gen 10 da Lenovo, que concentra tudo o que importa num notebook gamer de 2026.</p><h2>TGP: o número que decide o desempenho</h2><p>TGP é a potência gráfica total que o notebook entrega para a GPU, em watts. É o número que separa uma RTX 5080 de verdade de uma RTX 5080 capada. No Legion Pro 7 Gen 10, a RTX 5080 roda a 175 W e a RTX 5070 Ti a 140 W — e essa diferença de potência pesa mais que o nome da placa. Um notebook fino com RTX 5080 limitada a 100 W pode perder para um modelo mais parrudo com RTX 5070 Ti a 140 W. A regra é simples: na ficha técnica, procure o TGP da GPU antes de comparar qualquer modelo. Se a loja não informa o TGP, desconfie — é o dado que as fichas ruins escondem.</p><h2>A tela: OLED 240 Hz ou IPS 165 Hz</h2><p>A tela é onde o notebook gamer mais evoluiu. O Legion Pro 7 Gen 10 usa um painel OLED de 16 polegadas com resolução de 2560 x 1600, 240 Hz de taxa de atualização, 1 ms de resposta, 100% da gama DCI-P3, 500 nits de brilho e suporte a Dolby Vision e G-Sync. Na prática, OLED significa preto de verdade e contraste que IPS não alcança — em jogo escuro, a diferença aparece na hora. O IPS de 165 Hz continua válido para quem joga de tudo e quer gastar menos: ele não tem risco de burn-in, costuma ser mais barato e já entrega fluidez de sobra para a maioria dos jogos. A escolha é entre imagem (OLED 240 Hz) e custo (IPS 165 Hz). O que não vale é pagar por 240 Hz numa tela com tempo de resposta alto: taxa alta sem resposta rápida vira borrão.</p><h2>O resto do pacote: memória, armazenamento e refrigeração</h2><p>Memória RAM de 16 GB já é o mínimo para um notebook gamer em 2026 — e 32 GB é o patamar confortável para jogar com navegador, Discord e gravação abertos ao mesmo tempo. O Legion Pro 7 Gen 10 aceita até 64 GB de DDR5 a 6400 MHz, em dois slots, e traz dois slots M.2 com SSD PCIe 5.0 — ou seja, dá para ampliar depois sem trocar a máquina. A refrigeração é o outro item que decide a vida útil do desempenho: o Pro 7 usa o sistema Coldfront Vapor, com câmara de vapor, para sustentar até 175 W de GPU sem derrubar o clock depois de meia hora de jogo. Bateria de 99,9 Wh completa o pacote — é o limite permitido em avião — mas não se iluda: jogando, qualquer notebook gamer pede a tomada. A bateria serve para o uso leve fora dela.</p><h2>O Legion Pro 7 Gen 10 como referência</h2><p>Na configuração AMD, o Pro 7 Gen 10 usa Ryzen 9 9955HX ou 9955HX3D, com RTX 5070 Ti ou RTX 5080. A RTX 5090 de notebook, de 175 W, só existe na versão Intel do mesmo chassi — detalhe que mostra como a linha é montada por configuração, não por nome. Todas as configurações trazem DLSS 4 e pesam por volta de 2,57 kg, no chassi de alumínio de 16 polegadas. É um notebook de mesa que pode viajar, não um ultraportátil: 2,57 kg mais o carregador de 400 W pesam na mochila. Se a prioridade for levar o notebook todo dia, a linha Legion 5i, um degrau abaixo, troca parte da potência por menos peso e menos preço.</p><h2>Veredito</h2><p>Antes de comprar, confira nesta ordem: o TGP da GPU na ficha técnica, a tela (OLED 240 Hz se o orçamento permitir, IPS 165 Hz se não), 16 GB de RAM no mínimo e dois slots de SSD para ampliar depois. O Legion Pro 7 Gen 10 é a referência de topo porque acerta os quatro itens — mas o acerto vale para qualquer marca: o checklist é o mesmo. Modelos e preços variam por loja no Brasil, então não feche compra por um valor visto numa única vitrine. Ofertas de notebooks gamer com RTX 50 estão no perfil de afiliado do Éter Geek no Mercado Livre.</p><blockquote>Em notebook gamer, o nome da placa é propaganda. O TGP, a tela e a refrigeração é que dizem o que a máquina entrega de verdade.</blockquote>",
  "cover": {
-  "alt": "Capa tipográfica do Éter Geek com o monograma É em brasa sobre fundo papel: notebook gamer com RTX 50.",
-  "caption": "Guia de compra de notebook gamer com RTX 50: TGP, tela, memória e refrigeração.",
-  "credit": "Éter Geek",
+  "alt": "Notebook gamer Razer Blade 16 com GeForce RTX 50, tela com wallpaper colorido e teclado RGB.",
+  "caption": "Razer Blade 16 com GeForce RTX 50, do press kit oficial da NVIDIA.",
+  "credit": "NVIDIA",
   "src": "/images/posts/notebook-gamer-rtx-50-brasil-guia.webp"
  },
  "editorias": [
@@ -22,7 +22,7 @@
  "isFeaturedReview": false,
  "isHero": false,
  "isTrending": false,
- "publishedAt": "2026-12-06T11:52:00-03:00",
+ "publishedAt": "2026-12-06T12:15:00-03:00",
  "readTimeMinutes": 7,
  "slug": "notebook-gamer-rtx-50-brasil-guia",
  "sources": [
@@ -55,5 +55,5 @@
   "guia-de-compra"
  ],
  "title": "Notebook gamer com RTX 50 no Brasil: o que olhar antes de comprar",
- "updatedAt": "2026-12-06T11:52:00-03:00"
+ "updatedAt": "2026-12-06T12:15:00-03:00"
 }
