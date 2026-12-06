@@ -8,9 +8,9 @@ import { useI18n } from '@/lib/i18n/I18nProvider';
 import { TICKER_PAUSE_STORAGE_KEY } from './PreferencesModal';
 
 /**
- * Ticker "Em pauta" (Seção 6.1 / 7.1 item 10):
- * curadoria manual, pausa persistente em localStorage, pausa no hover/foco
- * e lista estática (sem duplicação visual) quando prefers-reduced-motion está ativo.
+ * Ticker "Em pauta" / "ON THE WIRE" (P0.3 / P3.1):
+ * curadoria manual, pausa persistente em localStorage, pausa automática com
+ * prefers-reduced-motion: reduce, botão de pausa 44x44px com aria-pressed acessível.
  */
 export function EmPautaTicker({ posts }: { posts: Article[] }) {
   const { t } = useI18n();
@@ -51,30 +51,33 @@ export function EmPautaTicker({ posts }: { posts: Article[] }) {
 
   if (posts.length === 0) return null;
 
+  const effectivelyPaused = paused || reducedMotion;
   const items = reducedMotion ? posts : [...posts, ...posts];
 
   return (
     <div
-      className="border-b border-[var(--rule)] bg-[var(--paper-alt)]"
+      id="on-the-wire-ticker"
+      className="border-b border-[var(--rule)] bg-[var(--surface-elevated)]"
       role="region"
       aria-label={t.ticker.ariaLabel}
     >
       <div className="wrap flex items-stretch gap-2">
-        <span className="flex shrink-0 items-center gap-2 border-r border-[var(--rule)] py-2 pr-3 font-pixel text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[var(--ember)]">
-          <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[var(--ember)]" />
+        <span className="flex shrink-0 items-center gap-2 border-r border-[var(--rule)] py-2 pr-3 font-pixel text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent-editorial)]">
+          <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[var(--accent-editorial)]" />
           {t.ticker.label}
         </span>
         <div className="ticker-mask relative flex min-w-0 flex-1 items-center overflow-hidden py-1">
           <div
+            data-paused={effectivelyPaused ? 'true' : 'false'}
             className={`ticker-track flex w-max items-center gap-8 whitespace-nowrap ${
-              paused || reducedMotion ? 'paused' : ''
+              effectivelyPaused ? 'paused' : ''
             }`}
           >
             {items.map((p, i) => (
               <Link
                 key={`${p.slug}-${i}`}
                 href={`/materia/${p.slug}`}
-                className="inline-flex min-h-[28px] items-center font-sans text-[0.8125rem] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                className="inline-flex min-h-[32px] items-center font-sans text-[0.8125rem] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
                 tabIndex={i >= posts.length ? -1 : 0}
                 aria-hidden={i >= posts.length}
               >
@@ -89,11 +92,11 @@ export function EmPautaTicker({ posts }: { posts: Article[] }) {
         <button
           type="button"
           onClick={togglePause}
-          aria-pressed={paused}
-          aria-label={paused ? t.ticker.resume : t.ticker.pause}
-          className="relative z-10 grid min-h-[36px] min-w-[40px] shrink-0 place-items-center border-l border-[var(--rule)] bg-[var(--paper-alt)] pl-2 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+          aria-pressed={effectivelyPaused}
+          aria-label={effectivelyPaused ? t.ticker.resume : t.ticker.pause}
+          className="relative z-10 grid min-h-[44px] min-w-[44px] shrink-0 place-items-center border-l border-[var(--rule)] bg-[var(--surface-elevated)] text-[var(--ink-2)] transition-[color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:text-[var(--ink)]"
         >
-          {paused ? <IconPlay size={16} /> : <IconPause size={16} />}
+          {effectivelyPaused ? <IconPlay size={16} /> : <IconPause size={16} />}
         </button>
       </div>
     </div>

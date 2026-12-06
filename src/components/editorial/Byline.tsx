@@ -86,7 +86,7 @@ export function Byline({ post }: { post: Article }) {
           type="button"
           onClick={handleShare}
           aria-label={t.article.share}
-          className="inline-flex h-9 items-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-3 font-sans text-xs font-semibold text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 border border-[var(--rule)] bg-[var(--paper)] px-3 font-sans text-xs font-semibold text-[var(--ink-2)] transition-[border-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:border-[var(--ink)] hover:text-[var(--ink)]"
         >
           <IconShare size={16} />
           <span className="hidden sm:inline">{t.article.share}</span>

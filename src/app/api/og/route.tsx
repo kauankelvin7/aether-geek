@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const title = (
     searchParams.get('title') ?? 'Contexto, fontes primárias e zero clickbait.'
   ).slice(0, 140);
-  const kicker = (searchParams.get('kicker') ?? 'AETHER GEEK').toUpperCase().slice(0, 32);
+  const kicker = (searchParams.get('kicker') ?? 'ÉTER GEEK').toUpperCase().slice(0, 32);
   const rawScore = searchParams.get('score');
   const parsedScore = rawScore !== null ? Number(rawScore) : NaN;
   const score =
@@ -51,13 +51,13 @@ export async function GET(request: Request) {
             <svg width="48" height="48" viewBox="0 0 7 7" shapeRendering="crispEdges">
               <path
                 fill="#14141A"
-                d="M2 0h3v1H2zM1 1h2v1H1zM4 1h2v1H4zM0 2h2v1H0zM5 2h2v1H5zM0 3h7v1H0zM0 4h2v3H0zM5 4h2v3H5z"
+                d="M0 2h6v1H0zM0 3h2v1H0zM0 4h5v1H0zM0 5h2v1H0zM0 6h6v1H0z"
               />
-              <rect x="6" y="0" width="1" height="1" fill="#B3361A" />
+              <rect x="4" y="0" width="2" height="1" fill="#B3361A" />
             </svg>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '36px', fontWeight: 900, letterSpacing: '-0.02em' }}>
-                Aether Geek
+                Éter Geek
               </span>
               <span style={{ fontSize: '15px', color: '#6B6B72', fontFamily: 'sans-serif' }}>
                 Contexto, fontes primárias e zero clickbait

@@ -12,6 +12,7 @@ import { RevealBelowFold } from '../editorial/RevealBelowFold';
 import ReviewSpotlight from '../ReviewSpotlight';
 import LatestGrid from '../LatestGrid';
 import NewsletterForm from '../NewsletterForm';
+import { AdSlot } from '../ads/AdSlot';
 import { SkeletonRail, SkeletonReviewScore, SkeletonStoryCard } from '../skeletons';
 
 /**
@@ -28,7 +29,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
     <div data-density={density} className="space-y-12 py-6 sm:py-8">
       {/* Zona 1 — Abertura editorial (Hero envia imediatamente, sem atraso de animação) */}
       {lead ? (
-        <section aria-label={t.home.leadLabel}>
+        <section id="hero-section" aria-label={t.home.leadLabel}>
           {density === 'lean' ? (
             /* Modo Enxuto (< 6 matérias): sem coluna lateral, lead maior */
             <div className="mx-auto max-w-4xl">
@@ -116,6 +117,9 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
         </RevealBelowFold>
       ) : null}
 
+      {/* Slot horizontal responsivo entre Hero/Em Alta e Review da Semana (P3.1) */}
+      <AdSlot placement="home-mid" />
+
       {/* Zona 3 — Review da Semana */}
       {featuredReview ? (
         <RevealBelowFold delayMs={40}>
@@ -157,19 +161,19 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
                 {edition.totalPublished} {t.home.editionCountSuffix}
               </span>
             </div>
-            <LatestGrid posts={latest} />
+            <LatestGrid posts={latest} inFeedSlot={<AdSlot placement="in-feed" />} />
           </section>
         </RevealBelowFold>
       ) : null}
 
-      {/* Zona 6 — Módulo de Newsletter acima do Footer (double opt-in, Seção 6.2) */}
+      {/* Zona 6 — Módulo de Newsletter acima do Footer (double opt-in, âncora estável Auto Ads) */}
       <section
-        id="newsletter"
+        id="newsletter-box"
         aria-labelledby="newsletter-titulo"
-        className="border-y-2 border-[var(--ink)] bg-[var(--paper-alt)] px-5 py-8 sm:px-10 sm:py-10"
+        className="border-y-2 border-[var(--ink)] bg-[var(--surface-elevated)] px-5 py-8 sm:px-10 sm:py-10"
       >
-        <div className="mx-auto max-w-2xl">
-          <Kicker accent="ember">BRIEFING DE SÁBADO</Kicker>
+        <div id="newsletter" className="mx-auto max-w-2xl">
+          <Kicker accent="ember">{t.home.newsletterKicker}</Kicker>
           <h2
             id="newsletter-titulo"
             className="mt-2 font-display text-[var(--text-h2)] font-black leading-[1.1] tracking-[-0.02em] text-[var(--ink)]"

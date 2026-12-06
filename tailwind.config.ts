@@ -20,6 +20,14 @@ const config: Config = {
     },
     extend: {
       colors: {
+        surfacePaper: 'var(--surface-paper)',
+        surfaceElevated: 'var(--surface-elevated)',
+        surfaceGlass: 'var(--surface-glass)',
+        inkPrimary: 'var(--ink-primary)',
+        inkMuted: 'var(--ink-muted)',
+        accentEditorial: 'var(--accent-editorial)',
+        ruleHairline: 'var(--rule-hairline)',
+
         paper: 'var(--paper)',
         paperAlt: 'var(--paper-alt)',
         ink: 'var(--ink)',
@@ -59,11 +67,13 @@ const config: Config = {
       transitionDuration: {
         fast: 'var(--dur-fast)',
         base: 'var(--dur-base)',
+        micro: 'var(--dur-micro)',
         slow: 'var(--dur-slow)',
         xslow: 'var(--dur-xslow)',
       },
       transitionTimingFunction: {
         editorial: 'var(--ease-out)',
+        organic: 'var(--ease-organic)',
         stepped: 'var(--ease-step)',
       },
     },

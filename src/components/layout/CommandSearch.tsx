@@ -121,7 +121,7 @@ export function CommandSearch({ index, open, onOpenChange }: CommandSearchProps)
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-2xl border border-[var(--ink)] bg-[var(--paper)]"
+        className="surface-glass modal-surface-enter w-full max-w-2xl border border-[var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-[var(--rule)] px-4 py-3">
@@ -147,7 +147,7 @@ export function CommandSearch({ index, open, onOpenChange }: CommandSearchProps)
             type="button"
             onClick={close}
             aria-label={t.utility.closeMenu}
-            className="grid h-9 w-9 shrink-0 place-items-center border border-[var(--rule)] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+            className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--rule)] text-[var(--ink-2)] transition-[border-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:border-[var(--ink)] hover:text-[var(--ink)]"
           >
             <IconClose size={16} />
           </button>

@@ -8,7 +8,7 @@ import { IconCorrection } from '@/design-system/icons';
 export const metadata: Metadata = {
   title: 'Correções',
   description:
-    'Registro público de correções editoriais do Aether Geek: transparência quando um erro factual é identificado.',
+    'Registro público de correções editoriais do Éter Geek: transparência quando um erro factual é identificado.',
 };
 
 export default function CorrecoesPage() {

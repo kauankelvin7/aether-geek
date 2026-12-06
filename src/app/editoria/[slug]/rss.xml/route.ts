@@ -38,7 +38,7 @@ export async function GET(
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aether Geek — ${escapeXml(editoria.name)}</title>
+    <title>Éter Geek — ${escapeXml(editoria.name)}</title>
     <link>${SITE_URL}/editoria/${editoria.slug}</link>
     <description>${escapeXml(editoria.description)}</description>
     <language>pt-BR</language>

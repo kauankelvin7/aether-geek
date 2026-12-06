@@ -148,7 +148,7 @@ export const AUTHORS: AuthorProfile[] = [
     name: 'Kauan Kelvin',
     role: 'Editor-chefe e curadoria editorial',
     type: 'human',
-    bio: 'Define a pauta semanal, revisa todas as matérias, aprova publicações e responde pela política editorial e correções do Aether Geek.',
+    bio: 'Define a pauta semanal, revisa todas as matérias, aprova publicações e responde pela política editorial e correções do Éter Geek.',
   },
   {
     id: 'atlas',

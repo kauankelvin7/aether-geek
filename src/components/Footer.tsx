@@ -6,19 +6,20 @@ import { BrandLogo } from '@/design-system/ui/Monogram';
 import { Rule } from '@/design-system/ui/Rule';
 import { IconRss } from '@/design-system/icons';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { useConsent } from './privacy/ConsentProvider';
 
 const ASCII_SIG = String.raw`
-   ▄▀█ █▀▀ ▀█▀ █ █ █▀▀ █▀█   █▀▀ █▀▀ █▀▀ █▄▀
-   █▀█ ██▄  █  █▀█ ██▄ █▀▄   █▄█ ██▄ ██▄ █ █`.trim();
+   █▀▀ ▀█▀ █▀▀ █▀█   █▀▀ █▀▀ █▀▀ █▄▀
+   ██▄  █  ██▄ █▀▄   █▄█ ██▄ ██▄ █ █`.trim();
 
 /**
- * Rodapé editorial em 4 colunas (Seção 6.2):
- * Linha 1: monograma + frase editorial;
- * Colunas: Editorias, O Aether Geek, Legal (LGPD + preferências de cookies) e Seguir;
- * Linha final: copyright, acessibilidade, mapa do site e ASCII art easter egg discreto.
+ * Rodapé editorial em 4 colunas (P3.1 / P3.2):
+ * Âncora estável #site-footer, links legais (/privacidade, /cookies, /termos) e
+ * botão fixo "Preferências de Cookies" para revogação a qualquer momento (LGPD Art. 8º, § 5º).
  */
 export default function Footer() {
-  const { t, setPreferencesOpen } = useI18n();
+  const { t } = useI18n();
+  const { setCookieModalOpen } = useConsent();
 
   const sections = [
     { slug: 'games', label: t.nav.games },
@@ -29,7 +30,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-20 bg-[var(--paper)]">
+    <footer id="site-footer" className="mt-20 bg-[var(--surface-paper)]">
       <div className="wrap">
         <Rule variant="double" />
       </div>
@@ -37,7 +38,7 @@ export default function Footer() {
       {/* Linha 1: Monograma + frase editorial */}
       <div className="wrap border-b border-[var(--rule)] py-7">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <Link href="/" aria-label="Aether Geek">
+          <Link href="/" aria-label="Éter Geek">
             <BrandLogo monogramSize={32} wordmarkClassName="text-2xl" />
           </Link>
           <p className="max-w-md font-serif text-sm italic text-[var(--ink-2)] sm:text-right">
@@ -105,6 +106,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/cookies" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.cookiesLink}
+              </Link>
+            </li>
+            <li>
               <Link href="/termos" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
                 {t.footer.termsLink}
               </Link>
@@ -112,7 +118,7 @@ export default function Footer() {
             <li>
               <button
                 type="button"
-                onClick={() => setPreferencesOpen(true)}
+                onClick={() => setCookieModalOpen(true)}
                 className="text-left text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:text-[var(--ink)] hover:decoration-[var(--ember)]"
               >
                 {t.footer.cookiePreferences}

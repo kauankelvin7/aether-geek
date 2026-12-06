@@ -15,7 +15,7 @@ export function ServiceModules() {
   const modules = [
     {
       icon: IconNewsletter,
-      kicker: 'EDIÇÃO SEMANAL',
+      kicker: t.home.serviceWeeklyKicker,
       title: t.home.briefingTitle,
       description: t.home.briefingDesc,
       href: '/#newsletter',
@@ -23,7 +23,7 @@ export function ServiceModules() {
     },
     {
       icon: IconSource,
-      kicker: 'METODOLOGIA',
+      kicker: t.home.serviceMethodologyKicker,
       title: t.home.transparencyTitle,
       description: t.home.transparencyDesc,
       href: '/sobre',
@@ -31,7 +31,7 @@ export function ServiceModules() {
     },
     {
       icon: IconCorrection,
-      kicker: 'TRANSPARÊNCIA',
+      kicker: t.home.serviceTransparencyKicker,
       title: t.home.calendarTitle,
       description: t.home.calendarDesc,
       href: '/correcoes',

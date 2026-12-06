@@ -12,6 +12,7 @@ import {
   type LocalePreference,
 } from '@/lib/i18n/config';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { useConsent } from '../privacy/ConsentProvider';
 
 type ThemePref = 'auto' | 'light' | 'dark';
 
@@ -28,6 +29,7 @@ export function PreferencesModal() {
     setPreferencesOpen,
   } = useI18n();
   const { notify } = useToast();
+  const { setCookieModalOpen } = useConsent();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -117,7 +119,7 @@ export function PreferencesModal() {
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-xl border border-[var(--ink)] bg-[var(--paper)] p-5 sm:p-6"
+        className="surface-glass modal-surface-enter w-full max-w-xl border border-[var(--ink)] p-5 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--rule)] pb-4">
@@ -139,7 +141,7 @@ export function PreferencesModal() {
             type="button"
             onClick={() => setPreferencesOpen(false)}
             aria-label={t.utility.closeMenu}
-            className="grid h-10 w-10 shrink-0 place-items-center border border-[var(--rule)] text-[var(--ink)] hover:border-[var(--ink)]"
+            className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--rule)] text-[var(--ink)] transition-[border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:border-[var(--ink)]"
           >
             <IconClose size={20} />
           </button>
@@ -285,6 +287,19 @@ export function PreferencesModal() {
               <p className="font-mono text-xs text-[var(--ink-3)]">
                 {t.preferences.trackingStatus}
               </p>
+
+              <div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setPreferencesOpen(false);
+                    setCookieModalOpen(true);
+                  }}
+                >
+                  {t.preferences.manageCookiesCta}
+                </Button>
+              </div>
             </div>
           </div>
         </div>

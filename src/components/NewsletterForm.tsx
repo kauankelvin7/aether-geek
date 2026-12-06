@@ -36,7 +36,7 @@ export default function NewsletterForm() {
       const data = (await res.json()) as { message?: string; error?: string };
       if (!res.ok) throw new Error(data.error ?? t.newsletter.errorFallback);
       setState('done');
-      setMessage(data.message ?? 'Inscrição confirmada.');
+      setMessage(data.message ?? t.newsletter.confirmedFallback);
     } catch (err) {
       setState('error');
       setMessage(err instanceof Error ? err.message : t.newsletter.errorFallback);

@@ -1,17 +1,19 @@
 /* ==========================================================================
-   AETHER DS — Direção A: Jornal Puro, Pixel só nos Acentos (v1.0)
+   AETHER DS — Direção A: Jornal Puro + Acabamento Funcional Apple HIG (v2.0)
    Camada 1: Primitivos · Camada 2: Semânticos · Camada 3: Componentes
    Fonte única de verdade em CSS custom properties.
    ========================================================================== */
 
 :root {
   /* ---- Camada 1: Primitivos ---- */
-  --raw-paper-light: #f6f2e8;
-  --raw-paper-light-alt: #ede7d8;
+  --raw-paper-light: #f9f7f2;
+  --raw-paper-light-alt: #efece4;
   --raw-ink-light: #14141a;
   --raw-ink-light-2: #3a3a40;
   --raw-ink-light-3: #595962;
   --raw-rule-light: #b9b3a2;
+  --raw-hairline-light: rgba(0, 0, 0, 0.08);
+  --raw-glass-light: rgba(249, 247, 242, 0.82);
   --raw-ember-light: #b3361a;
   --raw-moss-light: #1f6b4b;
 
@@ -21,35 +23,48 @@
   --raw-ink-dark-2: #c9c4b8;
   --raw-ink-dark-3: #9c978d;
   --raw-rule-dark: #3a3a42;
+  --raw-hairline-dark: rgba(255, 255, 255, 0.12);
+  --raw-glass-dark: rgba(16, 16, 20, 0.82);
   --raw-ember-dark: #e8683f;
   --raw-moss-dark: #5cc999;
 
-  /* ---- Camada 2: Semânticos (Tema Claro = Papel) ---- */
-  --paper: var(--raw-paper-light);
-  --paper-alt: var(--raw-paper-light-alt);
-  --ink: var(--raw-ink-light);
-  --ink-2: var(--raw-ink-light-2);
-  --ink-3: var(--raw-ink-light-3);
-  --rule: var(--raw-rule-light);
-  --rule-strong: var(--raw-ink-light);
-  --ember: var(--raw-ember-light);
-  --moss: var(--raw-moss-light);
-  --on-ember: #f6f2e8;
-  --on-ink: #f6f2e8;
+  /* ---- Camada 2: Semânticos consolidados (Tema Claro = Papel #F9F7F2) ---- */
+  --surface-paper: var(--raw-paper-light);
+  --surface-elevated: var(--raw-paper-light-alt);
+  --surface-glass: var(--raw-glass-light);
+  --ink-primary: var(--raw-ink-light);
+  --ink-muted: var(--raw-ink-light-2);
+  --ink-subtle: var(--raw-ink-light-3);
+  --accent-editorial: var(--raw-ember-light);
+  --rule-hairline: var(--raw-hairline-light);
+  --glass-blur: blur(16px) saturate(140%);
 
-  /* Aliases semânticos de compatibilidade */
-  --bg-void: var(--paper);
-  --bg-panel: var(--paper);
-  --bg-panel-alt: var(--paper-alt);
+  /* Aliases legados Aether DS v1.0 (mantidos para retrocompatibilidade total) */
+  --paper: var(--surface-paper);
+  --paper-alt: var(--surface-elevated);
+  --ink: var(--ink-primary);
+  --ink-2: var(--ink-muted);
+  --ink-3: var(--ink-subtle);
+  --rule: var(--raw-rule-light);
+  --rule-strong: var(--ink-primary);
+  --ember: var(--accent-editorial);
+  --moss: var(--raw-moss-light);
+  --on-ember: #f9f7f2;
+  --on-ink: #f9f7f2;
+
+  /* Aliases semânticos adicionais */
+  --bg-void: var(--surface-paper);
+  --bg-panel: var(--surface-paper);
+  --bg-panel-alt: var(--surface-elevated);
   --border-rule: var(--rule);
-  --text-ink: var(--ink);
-  --text-muted: var(--ink-2);
-  --text-subtle: var(--ink-3);
+  --text-ink: var(--ink-primary);
+  --text-muted: var(--ink-muted);
+  --text-subtle: var(--ink-subtle);
   --text-on-accent: var(--on-ember);
-  --accent-ember: var(--ember);
-  --accent-ether: var(--ember);
-  --accent-gilt: var(--ember);
-  --accent-sky: var(--ember);
+  --accent-ember: var(--accent-editorial);
+  --accent-ether: var(--accent-editorial);
+  --accent-gilt: var(--accent-editorial);
+  --accent-sky: var(--accent-editorial);
   --accent-mint: var(--moss);
 
   /* ---- Camada 3: Tokens de Componente, Espaço, Escala e Movimento ---- */
@@ -75,7 +90,11 @@
   --container-max: 1248px;
   --gutter: 24px;
   --measure: 66ch;
+
+  /* Raios de borda — editorial puro com corte reto */
   --radius: 0px;
+  --radius-none: 0px;
+  --radius-control: 0px;
 
   /* Escala tipográfica fluida (12, 14, 18, 22, 28, 36, 48, 64px) */
   --text-xs: 0.75rem;                              /* 12px */
@@ -88,12 +107,14 @@
   --text-h1: clamp(2rem, 1.45rem + 2.4vw, 3rem);           /* 48px */
   --text-masthead: clamp(2.15rem, 1.4rem + 3.4vw, 4rem);   /* 64px */
 
-  /* Movimento — família suave (editorial) e em passos (assinatura pixel) */
+  /* Movimento — família suave (editorial), orgânica (Apple HIG < 250ms) e em passos (pixel) */
   --dur-fast: 120ms;
   --dur-base: 200ms;
+  --dur-micro: 220ms;
   --dur-slow: 320ms;
   --dur-xslow: 560ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-step: steps(8, end);
 
   color-scheme: light;
@@ -102,14 +123,16 @@
 /* Modo noite "CRT" — automático via sistema quando usuário não forçou claro */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: var(--raw-paper-dark);
-    --paper-alt: var(--raw-paper-dark-alt);
-    --ink: var(--raw-ink-dark);
-    --ink-2: var(--raw-ink-dark-2);
-    --ink-3: var(--raw-ink-dark-3);
+    --surface-paper: var(--raw-paper-dark);
+    --surface-elevated: var(--raw-paper-dark-alt);
+    --surface-glass: var(--raw-glass-dark);
+    --ink-primary: var(--raw-ink-dark);
+    --ink-muted: var(--raw-ink-dark-2);
+    --ink-subtle: var(--raw-ink-dark-3);
+    --accent-editorial: var(--raw-ember-dark);
+    --rule-hairline: var(--raw-hairline-dark);
+
     --rule: var(--raw-rule-dark);
-    --rule-strong: var(--raw-ink-dark);
-    --ember: var(--raw-ember-dark);
     --moss: var(--raw-moss-dark);
     --on-ember: #101014;
     --on-ink: #101014;
@@ -121,14 +144,16 @@
 
 /* Modo noite "CRT" — explícito via preferência salva */
 :root[data-theme='dark'] {
-  --paper: var(--raw-paper-dark);
-  --paper-alt: var(--raw-paper-dark-alt);
-  --ink: var(--raw-ink-dark);
-  --ink-2: var(--raw-ink-dark-2);
-  --ink-3: var(--raw-ink-dark-3);
+  --surface-paper: var(--raw-paper-dark);
+  --surface-elevated: var(--raw-paper-dark-alt);
+  --surface-glass: var(--raw-glass-dark);
+  --ink-primary: var(--raw-ink-dark);
+  --ink-muted: var(--raw-ink-dark-2);
+  --ink-subtle: var(--raw-ink-dark-3);
+  --accent-editorial: var(--raw-ember-dark);
+  --rule-hairline: var(--raw-hairline-dark);
+
   --rule: var(--raw-rule-dark);
-  --rule-strong: var(--raw-ink-dark);
-  --ember: var(--raw-ember-dark);
   --moss: var(--raw-moss-dark);
   --on-ember: #101014;
   --on-ink: #101014;
@@ -137,11 +162,22 @@
   color-scheme: dark;
 }
 
+/* Fallback opaco obrigatório para prefers-reduced-transparency (Apple HIG / WCAG) */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme='dark'] {
+    --surface-glass: var(--surface-paper);
+    --glass-blur: none;
+    --rule-hairline: var(--rule);
+  }
+}
+
 /* Redução de movimento: reduz durações para 1ms */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur-fast: 1ms;
     --dur-base: 1ms;
+    --dur-micro: 1ms;
     --dur-slow: 1ms;
     --dur-xslow: 1ms;
   }

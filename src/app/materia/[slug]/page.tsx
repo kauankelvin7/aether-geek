@@ -8,6 +8,8 @@ import {
   getRelatedPosts,
 } from '@/lib/content';
 import { safeJsonLd, sanitizeEditorialHtml } from '@/lib/sanitize';
+import { extractTocAndInjectIds } from '@/lib/toc';
+import { splitArticleHtmlForAds } from '@/lib/article-slots';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { Rule } from '@/design-system/ui/Rule';
 import PostCover from '@/components/PostCover';
@@ -19,6 +21,10 @@ import { SourcesBox } from '@/components/editorial/SourcesBox';
 import { CorrectionNotice } from '@/components/editorial/CorrectionNotice';
 import { BodyBlocks } from '@/components/editorial/BodyBlocks';
 import { StoryCard } from '@/components/editorial/StoryCard';
+import { ArticleUiText } from '@/components/editorial/ArticleUiText';
+import { ArticleToc } from '@/components/editorial/ArticleToc';
+import { ArticleEndNewsletter } from '@/components/editorial/ArticleEndNewsletter';
+import { AdSlot } from '@/components/ads/AdSlot';
 
 export const revalidate = 3600;
 
@@ -79,6 +85,8 @@ export default async function MateriaPage({
 
   const related = getRelatedPosts(post, 3);
   const safeHtml = sanitizeEditorialHtml(post.contentHtml);
+  const toc = extractTocAndInjectIds(safeHtml, 3);
+  const bodySplit = splitArticleHtmlForAds(toc.html);
 
   const reviewedType = post.editorias.includes('cinema')
     ? 'Movie'
@@ -99,7 +107,7 @@ export default async function MateriaPage({
     author: { '@type': 'Person', name: post.author, url: `${SITE_URL}/equipe` },
     publisher: {
       '@type': 'NewsMediaOrganization',
-      name: 'Aether Geek',
+      name: 'Éter Geek',
       url: SITE_URL,
     },
     mainEntityOfPage: `${SITE_URL}/materia/${post.slug}`,
@@ -161,10 +169,10 @@ export default async function MateriaPage({
             sizes="(max-width: 1024px) 100vw, 896px"
           />
         </div>
-        <figcaption className="mt-2.5 border-b border-[var(--rule)] pb-2.5 font-sans text-xs leading-relaxed text-[var(--ink-2)]">
+        <figcaption className="editorial-caption">
           {post.cover.caption}{' '}
-          <span className="font-semibold text-[var(--ink)]">
-            Crédito: {post.cover.credit}
+          <span className="editorial-credit">
+            <ArticleUiText textKey="coverPhoto" />: {post.cover.credit}
             {post.cover.license ? ` (${post.cover.license})` : ''}.
           </span>
         </figcaption>
@@ -177,50 +185,93 @@ export default async function MateriaPage({
         </div>
       ) : null}
 
-      {/* Corpo editorial sanitizado */}
+      {/* Sumário colapsável para mobile/tablet (< 1280px) quando >= 3 subtítulos H2 */}
+      {toc.showToc ? <ArticleToc headings={toc.headings} variant="inline" /> : null}
+
+      {/* Layout editorial: coluna central de leitura (680-720px) + rail lateral no desktop >= 1280px */}
       <div
-        className="article-body mx-auto mt-10 max-w-reading"
-        dangerouslySetInnerHTML={{ __html: safeHtml }}
-      />
+        className={`mt-10 ${
+          toc.showToc
+            ? 'xl:grid xl:grid-cols-[minmax(160px,1fr)_minmax(0,680px)_300px] xl:items-start xl:gap-6'
+            : 'xl:grid xl:grid-cols-[minmax(0,700px)_300px] xl:items-start xl:justify-center xl:gap-10'
+        }`}
+      >
+        {toc.showToc ? (
+          <div className="hidden xl:block">
+            <ArticleToc headings={toc.headings} variant="rail" />
+          </div>
+        ) : null}
 
-      {/* Blocos estruturados opcionais (vídeo, loop/GIF, galeria, embed, tabela, spoiler) */}
-      <BodyBlocks blocks={post.blocks} />
+        <div className="mx-auto w-full max-w-reading xl:mx-0 xl:max-w-none">
+          {/* Corpo editorial sanitizado com slots In-Article estratégicos (P3.1) */}
+          {bodySplit.chunks.map((chunk, idx) => (
+            <div key={idx}>
+              <div
+                className="article-body"
+                dangerouslySetInnerHTML={{ __html: chunk }}
+              />
+              {idx < bodySplit.chunks.length - 1 ? (
+                <AdSlot placement="in-article" className="my-8" />
+              ) : null}
+            </div>
+          ))}
 
-      {/* Bloco de Review (Veredito + Medidor de 10 segmentos + Prós e Contras) */}
-      {post.review ? (
-        <section
-          aria-labelledby="veredito"
-          className="mx-auto mt-12 max-w-reading space-y-5 bg-[var(--paper-alt)] p-6 border border-[var(--ink)]"
-        >
-          <h2 id="veredito" className="sr-only">
-            Veredito da Review
-          </h2>
-          <ReviewScore
-            score={post.review.score}
-            subject={post.review.subject}
-            platform={post.review.platform}
-          />
-          <p className="font-serif text-lg leading-relaxed text-[var(--ink)]">
-            {post.review.verdict}
-          </p>
-          <ProsCons pros={post.review.pros} cons={post.review.cons} />
-        </section>
-      ) : null}
+          {/* Blocos estruturados opcionais */}
+          <BodyBlocks blocks={post.blocks} />
 
-      {/* Caixa de fontes primárias verificáveis */}
-      <div className="mx-auto mt-12 max-w-reading">
-        <SourcesBox post={post} />
+          {/* Bloco de Review (Veredito + Medidor de 10 segmentos + Prós e Contras) */}
+          {post.review ? (
+            <section
+              id="review-verdict"
+              aria-labelledby="veredito"
+              className="mt-12 space-y-5 border border-[var(--ink)] bg-[var(--surface-elevated)] p-6"
+            >
+              <h2 id="veredito" className="sr-only">
+                <ArticleUiText textKey="reviewVerdictHeading" />
+              </h2>
+              <ReviewScore
+                score={post.review.score}
+                subject={post.review.subject}
+                platform={post.review.platform}
+              />
+              <p className="font-serif text-lg leading-relaxed text-[var(--ink)]">
+                {post.review.verdict}
+              </p>
+              <ProsCons pros={post.review.pros} cons={post.review.cons} />
+            </section>
+          ) : null}
+
+          {/* Caixa de fontes primárias verificáveis */}
+          <div className="mt-12">
+            <SourcesBox post={post} />
+          </div>
+        </div>
+
+        {/* Sticky Sidebar / Rail Desktop (>= 1280px) fora da coluna central de leitura (P3.1) */}
+        <div className="hidden xl:block">
+          <div className="sticky top-20">
+            <AdSlot placement="sidebar" />
+          </div>
+        </div>
       </div>
 
-      {/* Matérias relacionadas */}
+      {/* CTA editorial compacto da newsletter ao fim da matéria (P2.2) */}
+      <ArticleEndNewsletter />
+
+      {/* Slot Fim do Artigo entre o encerramento da matéria e "Continue lendo" (P3.1) */}
+      <div className="mx-auto mt-10 max-w-4xl">
+        <AdSlot placement="article-end" />
+      </div>
+
+      {/* Matérias relacionadas — "Continue lendo" (P2.2) */}
       {related.length > 0 ? (
-        <section aria-labelledby="relacionadas" className="mt-16">
+        <section aria-labelledby="relacionadas" className="mt-14">
           <Rule variant="strong" />
           <h2
             id="relacionadas"
             className="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--ink)]"
           >
-            Leia também
+            <ArticleUiText textKey="continueReading" />
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (

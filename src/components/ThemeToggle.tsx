@@ -8,7 +8,8 @@ type Theme = 'light' | 'dark';
 
 /**
  * Alternância de tema Papel (claro) / CRT (noite).
- * Persiste em localStorage ('aether-theme') e aplica data-theme no <html>.
+ * Persiste em localStorage ('aether-theme'), aplica data-theme no <html>
+ * e respeita área mínima de toque 44x44px (Lei de Fitts).
  */
 export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
@@ -53,8 +54,8 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
       onClick={toggle}
       aria-label={t.utility.themeAria}
       title={theme === 'dark' ? t.preferences.themeLight : t.preferences.themeDark}
-      className={`inline-flex items-center justify-center border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:border-[var(--ink)] hover:text-[var(--ink)] ${
-        compact ? 'h-8 w-8' : 'h-9 w-9'
+      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] transition-[border-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-organic)] active:scale-[0.97] hover:border-[var(--ink)] hover:text-[var(--ink)] ${
+        compact ? 'h-11 w-11' : 'h-11 w-11'
       }`}
     >
       {theme === 'dark' ? <IconSun size={16} /> : <IconMoon size={16} />}

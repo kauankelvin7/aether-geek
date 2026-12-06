@@ -36,7 +36,7 @@ export function SourcesBox({ post }: { post: Article }) {
         >
           {post.author}
         </Link>{' '}
-        — Aether Geek. {t.article.sourcesNote}
+        — Éter Geek. {t.article.sourcesNote}
       </p>
 
       <ul className="mt-4 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">

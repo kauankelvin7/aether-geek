@@ -157,6 +157,10 @@ test.describe('Aether Geek — Direção A: auditoria editorial, SEO e acessibil
 
     // Newsletter com double opt-in e sprite de moeda
     await page.goto('/#newsletter');
+    const rejectCookiesBtn = page.getByRole('button', { name: 'Recusar não essenciais' });
+    if (await rejectCookiesBtn.isVisible()) {
+      await rejectCookiesBtn.click();
+    }
     await page.getByLabel('Seu e-mail').fill('leitor@exemplo.com');
     await page.getByLabel(/Aceito receber a newsletter/i).check();
     await page.getByRole('button', { name: 'Assinar grátis' }).click();
@@ -168,6 +172,8 @@ test.describe('Aether Geek — Direção A: auditoria editorial, SEO e acessibil
       ['/equipe', 'Equipe'],
       ['/correcoes', 'Correções'],
       ['/privacidade', 'Privacidade'],
+      ['/cookies', 'Política de Cookies'],
+      ['/salvos', 'Matérias salvas'],
       ['/termos', 'Termos'],
       ['/acessibilidade', 'Acessibilidade'],
       ['/busca', 'Buscar'],
@@ -193,7 +199,20 @@ test.describe('Aether Geek — Preferências: idioma inteligente, tema Papel/CRT
     await expect(enPage.getByText('ON THE WIRE')).toBeVisible();
 
     // 2. Alternar manualmente nas preferências para Español e confirmar persistência
-    await enPage.getByRole('button', { name: /Preferences/i }).first().click();
+    const enMenu = enPage.getByRole('button', { name: /Open menu/i });
+    if (await enMenu.isVisible()) {
+      await enMenu.click();
+      await enPage
+        .getByRole('dialog', { name: /Open menu/i })
+        .getByRole('button', { name: /Preferences/i })
+        .click();
+    } else {
+      await enPage
+        .locator('#site-header')
+        .getByRole('button', { name: /Preferences/i })
+        .first()
+        .click();
+    }
     const dialog = enPage.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await dialog.getByRole('button', { name: /Español/i }).click();
@@ -209,6 +228,10 @@ test.describe('Aether Geek — Preferências: idioma inteligente, tema Papel/CRT
   test('tema Papel/CRT: alternância manual persiste após reload', async ({ page }) => {
     const audit = watch(page);
     await page.goto('/');
+    const menuBtn = page.getByRole('button', { name: 'Abrir menu' });
+    if (await menuBtn.isVisible()) {
+      await menuBtn.click();
+    }
     const toggle = page.getByRole('button', { name: 'Alternar tema claro/escuro' }).first();
     await expect(toggle).toBeVisible();
     const themeOf = () => page.evaluate(() => document.documentElement.dataset.theme ?? null);

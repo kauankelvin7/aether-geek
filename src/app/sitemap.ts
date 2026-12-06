@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/acessibilidade',
     '/contato',
     '/privacidade',
+    '/cookies',
     '/termos',
   ].map((route) => ({
     url: `${SITE_URL}${route}`,

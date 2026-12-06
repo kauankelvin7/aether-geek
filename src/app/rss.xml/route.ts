@@ -28,7 +28,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aether Geek</title>
+    <title>Éter Geek</title>
     <link>${SITE_URL}</link>
     <description>Cultura pop em alta definição — games, cinema, séries, tecnologia e reviews.</description>
     <language>pt-BR</language>

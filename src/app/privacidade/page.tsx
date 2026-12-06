@@ -7,7 +7,7 @@ import { OpenPreferencesButton } from '@/components/layout/OpenPreferencesButton
 export const metadata: Metadata = {
   title: 'Política de Privacidade (LGPD)',
   description:
-    'Como o Aether Geek trata dados pessoais em conformidade com a LGPD (Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).',
+    'Como o Éter Geek trata dados pessoais em conformidade com a LGPD (Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).',
 };
 
 export default function PrivacidadePage() {
@@ -18,13 +18,13 @@ export default function PrivacidadePage() {
         Política de Privacidade
       </h1>
       <p className="mt-3 font-mono text-xs text-[var(--ink-3)]">
-        Última atualização: 5 de dezembro de 2026 · Controlador: Aether Geek (Redação Editorial)
+        Última atualização: 5 de dezembro de 2026 · Controlador: Éter Geek (Redação Editorial)
       </p>
       <Rule variant="thin" className="mt-5" />
 
       <div className="article-body mt-7">
         <p>
-          Esta política explica de forma direta quais dados o Aether Geek coleta, com qual base
+          Esta política explica de forma direta quais dados o Éter Geek coleta, com qual base
           legal e como você exerce seus direitos — em conformidade com a Lei Geral de Proteção de
           Dados Pessoais (LGPD, Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).
         </p>
@@ -56,27 +56,34 @@ export default function PrivacidadePage() {
           </li>
         </ul>
 
-        <h2>3. Cookies, armazenamento local e terceiros</h2>
+        <h2>3. Cookies, Google Consent Mode v2 e Google AdSense</h2>
         <p>
-          O Aether Geek adota privacidade por padrão (<em>privacy by design</em>): não carregamos
-          scripts de publicidade comportamental, pixels de rastreamento ou fontes hospedadas em
-          servidores de terceiros em tempo de execução. Todas as fontes tipográficas são servidas
-          diretamente pelo próprio site.
+          O Éter Geek adota privacidade por padrão (<em>privacy by design</em>) integrada ao{' '}
+          <strong>Google Consent Mode v2</strong>: por padrão, todos os cookies de métricas e
+          publicidade (<code>ad_storage</code>, <code>ad_user_data</code>,{' '}
+          <code>ad_personalization</code> e <code>analytics_storage</code>) iniciam negados (
+          <code>denied</code>) e nenhuma publicidade personalizada é ativada sem o seu
+          consentimento explícito. Todas as fontes tipográficas são hospedadas diretamente pelo
+          próprio site.
         </p>
         <p>
-          Utilizamos exclusivamente armazenamento local estritamente necessário no seu navegador para
-          lembrar suas escolhas de idioma, tema (Papel/CRT), pausa do ticker e matérias salvas.
-          Vídeos incorporados de plataformas externas (como YouTube via domínio{' '}
+          Utilizamos armazenamento local estritamente necessário no seu navegador para lembrar suas
+          escolhas de idioma, tema (Papel/CRT), pausa do ticker e matérias salvas. Quando você
+          autoriza cookies de publicidade, o <strong>Google AdSense</strong> e fornecedores
+          terceiros podem utilizar cookies e <em>web beacons</em> para veicular anúncios com base em
+          visitas anteriores a este e outros sites. Consulte a tabela completa e os links de{' '}
+          <em>opt-out</em> na nossa <Link href="/cookies">Política de Cookies</Link>. Vídeos
+          incorporados de plataformas externas (como YouTube via domínio{' '}
           <code>youtube-nocookie.com</code>) ficam bloqueados atrás de uma fachada e só carregam
-          após o seu clique explícito.
+          após o seu clique explícito ou consentimento.
         </p>
 
-        <div className="my-6 border border-[var(--rule)] bg-[var(--paper-alt)] p-4 font-sans">
+        <div className="my-6 border border-[var(--rule)] bg-[var(--surface-elevated)] p-4 font-sans">
           <p className="m-0 text-sm font-semibold text-[var(--ink)]">
             Gerencie suas preferências de privacidade e cookies agora:
           </p>
-          <div className="mt-3">
-            <OpenPreferencesButton />
+          <div className="mt-3 flex flex-wrap gap-2">
+            <OpenPreferencesButton target="cookies" />
           </div>
         </div>
 
@@ -91,7 +98,7 @@ export default function PrivacidadePage() {
 
         <h2>5. Encarregado pelo Tratamento de Dados (DPO — Art. 41)</h2>
         <p>
-          Encarregado (DPO): <strong>Kauan Kelvin — Redação Aether Geek</strong>. Canal oficial de
+          Encarregado (DPO): <strong>Kauan Kelvin — Redação Éter Geek</strong>. Canal oficial de
           atendimento:{' '}
           <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Veja também os{' '}
           <Link href="/termos">Termos de Uso</Link> e a nossa{' '}

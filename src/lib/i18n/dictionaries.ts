@@ -14,6 +14,11 @@ export interface Dictionary {
     language: string;
     menu: string;
     closeMenu: string;
+    saved: string;
+    savedAria: string;
+    quickNavAria: string;
+    homeAria: string;
+    closeNotice: string;
   };
   nav: {
     home: string;
@@ -30,6 +35,8 @@ export interface Dictionary {
     searchPage: string;
     contact: string;
     rss: string;
+    saved: string;
+    cookies: string;
   };
   ticker: {
     label: string;
@@ -44,11 +51,18 @@ export interface Dictionary {
     trendingHeading: string;
     reviewHeading: string;
     latestHeading: string;
+    briefsHeading: string;
     serviceHeading: string;
+    serviceWeeklyKicker: string;
+    serviceMethodologyKicker: string;
+    serviceTransparencyKicker: string;
+    newsletterKicker: string;
     allSections: string;
     readFullReview: string;
     noStoriesInSection: string;
     minRead: string;
+    minShort: string;
+    videoBadge: string;
     byAuthor: string;
     updatedLabel: string;
     revisitedLabel: string;
@@ -70,9 +84,11 @@ export interface Dictionary {
     coverPhoto: string;
     correctionsTitle: string;
     verdictTitle: string;
+    reviewVerdictHeading: string;
     pros: string;
     cons: string;
     related: string;
+    continueReading: string;
     share: string;
     linkCopied: string;
     scoreOutOfTen: string;
@@ -84,6 +100,59 @@ export interface Dictionary {
     updatedOn: string;
     revisitedOn: string;
     editorialNote: string;
+    tocTitle: string;
+    tocToggleOpen: string;
+    tocToggleClose: string;
+    endNewsletterKicker: string;
+    endNewsletterTitle: string;
+    endNewsletterDesc: string;
+  };
+  section: {
+    kicker: string;
+    storySingular: string;
+    storyPlural: string;
+    emptyTitlePrefix: string;
+  };
+  savedPage: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    openStory: string;
+    removeStory: string;
+    clearAll: string;
+    countSingular: string;
+    countPlural: string;
+    localNote: string;
+  };
+  ads: {
+    label: string;
+    regionAria: string;
+  };
+  cookies: {
+    policyLink: string;
+    bannerTitle: string;
+    bannerDesc: string;
+    acceptAll: string;
+    rejectNonEssential: string;
+    configurePreferences: string;
+    learnMore: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    essentialTitle: string;
+    essentialDesc: string;
+    alwaysOn: string;
+    analyticsTitle: string;
+    analyticsDesc: string;
+    adsTitle: string;
+    adsDesc: string;
+    embedsTitle: string;
+    embedsDesc: string;
+    savePreferences: string;
+    consentSavedToast: string;
+    acceptedAllToast: string;
+    rejectedNonEssentialToast: string;
   };
   search: {
     dialogLabel: string;
@@ -104,6 +173,7 @@ export interface Dictionary {
     sending: string;
     consentPrefix: string;
     privacyLink: string;
+    confirmedFallback: string;
     confirmedSuffix: string;
     errorFallback: string;
     doubleOptInNote: string;
@@ -118,6 +188,7 @@ export interface Dictionary {
     correctionsLink: string;
     contactLink: string;
     privacyLink: string;
+    cookiesLink: string;
     termsLink: string;
     cookiePreferences: string;
     accessibilityLink: string;
@@ -148,6 +219,7 @@ export interface Dictionary {
     embedsConsentTitle: string;
     embedsConsentDesc: string;
     trackingStatus: string;
+    manageCookiesCta: string;
     saveClose: string;
     savedNotice: string;
   };
@@ -172,6 +244,7 @@ export interface Dictionary {
     notFoundTitle: string;
     notFoundDesc: string;
     backHome: string;
+    searchArchive: string;
     errorTitle: string;
     errorDesc: string;
     retry: string;
@@ -192,6 +265,11 @@ const ptBR: Dictionary = {
     language: 'Idioma',
     menu: 'Abrir menu',
     closeMenu: 'Fechar menu',
+    saved: 'Salvos',
+    savedAria: 'Abrir lista de matérias salvas',
+    quickNavAria: 'Navegação rápida',
+    homeAria: 'Éter Geek — capa',
+    closeNotice: 'Fechar aviso',
   },
   nav: {
     home: 'Capa',
@@ -208,6 +286,8 @@ const ptBR: Dictionary = {
     searchPage: 'Busca completa',
     contact: 'Contato',
     rss: 'Feed RSS',
+    saved: 'Minha lista (Salvos)',
+    cookies: 'Política de Cookies',
   },
   ticker: {
     label: 'EM PAUTA',
@@ -222,11 +302,18 @@ const ptBR: Dictionary = {
     trendingHeading: 'Em alta',
     reviewHeading: 'Review da semana',
     latestHeading: 'Últimas matérias',
+    briefsHeading: 'Notas rápidas',
     serviceHeading: 'Serviço editorial',
+    serviceWeeklyKicker: 'EDIÇÃO SEMANAL',
+    serviceMethodologyKicker: 'METODOLOGIA',
+    serviceTransparencyKicker: 'TRANSPARÊNCIA',
+    newsletterKicker: 'BRIEFING DE SÁBADO',
     allSections: 'Todas',
     readFullReview: 'Ler a review completa',
     noStoriesInSection: 'Ainda não há matérias nesta editoria. As próximas entram na curadoria da semana.',
     minRead: 'min de leitura',
+    minShort: 'min',
+    videoBadge: 'VÍDEO',
     byAuthor: 'Por',
     updatedLabel: 'Atualizado',
     revisitedLabel: 'Revisitado',
@@ -237,7 +324,7 @@ const ptBR: Dictionary = {
       lean: 'Edição enxuta',
     },
     briefingTitle: 'Briefing de Sábado',
-    briefingDesc: 'Curadoria semanal com as fontes oficiais que orientam a pauta do Aether Geek.',
+    briefingDesc: 'Curadoria semanal com as fontes oficiais que orientam a pauta do Éter Geek.',
     calendarTitle: 'Política de datas',
     calendarDesc: 'Diferenciamos publicado, atualizado e revisitado. Nada volta para a capa disfarçado de novo.',
     transparencyTitle: 'Compromisso de fontes',
@@ -252,20 +339,82 @@ const ptBR: Dictionary = {
     coverPhoto: 'Crédito',
     correctionsTitle: 'Registro de correções',
     verdictTitle: 'Veredito',
+    reviewVerdictHeading: 'Veredito da review',
     pros: 'Prós',
     cons: 'Contras',
     related: 'Leia também',
+    continueReading: 'Continue lendo',
     share: 'Compartilhar',
     linkCopied: 'Link copiado para a área de transferência.',
     scoreOutOfTen: 'de 10',
     saveStory: 'Salvar matéria',
     removeSaved: 'Remover dos salvos',
-    savedToast: 'Matéria salva para ler depois.',
-    removedToast: 'Matéria removida dos salvos.',
+    savedToast: 'Salvo na sua lista',
+    removedToast: 'Removido da sua lista',
     publishedOn: 'Publicado em',
     updatedOn: 'Atualizado em',
     revisitedOn: 'Revisitado em',
     editorialNote: 'Nota editorial',
+    tocTitle: 'Neste artigo',
+    tocToggleOpen: 'Mostrar sumário',
+    tocToggleClose: 'Ocultar sumário',
+    endNewsletterKicker: 'BRIEFING DE SÁBADO',
+    endNewsletterTitle: 'Gostou da leitura? Receba o resumo da semana.',
+    endNewsletterDesc:
+      'Uma curadoria editorial por semana com fontes primárias em games, cinema, séries e tecnologia. Sem spam.',
+  },
+  section: {
+    kicker: 'EDITORIA',
+    storySingular: 'matéria publicada nesta editoria',
+    storyPlural: 'matérias publicadas nesta editoria',
+    emptyTitlePrefix: 'Nenhuma matéria em',
+  },
+  savedPage: {
+    kicker: 'MINHA LISTA',
+    title: 'Matérias salvas',
+    subtitle: 'Sua lista de leitura fica guardada apenas no seu navegador, sem precisar de conta.',
+    emptyTitle: 'Sua lista ainda está vazia',
+    emptyDesc: 'Toque no ícone de salvar em qualquer matéria ou review para ler com calma depois.',
+    openStory: 'Ler matéria',
+    removeStory: 'Remover',
+    clearAll: 'Limpar lista',
+    countSingular: 'matéria salva',
+    countPlural: 'matérias salvas',
+    localNote: 'Armazenamento local (LGPD): dados mantidos apenas neste dispositivo.',
+  },
+  ads: {
+    label: 'PUBLICIDADE',
+    regionAria: 'Espaço publicitário',
+  },
+  cookies: {
+    policyLink: 'Política de Cookies',
+    bannerTitle: 'Privacidade e Cookies (LGPD)',
+    bannerDesc:
+      'Usamos armazenamento essencial para tema, idioma e sua lista de salvos. Cookies de métricas e publicidade (Google AdSense) só são ativados com o seu consentimento.',
+    acceptAll: 'Aceitar todos',
+    rejectNonEssential: 'Recusar não essenciais',
+    configurePreferences: 'Configurar preferências',
+    learnMore: 'Ler Política de Cookies',
+    modalTitle: 'Preferências de Cookies',
+    modalSubtitle:
+      'Escolha como o Éter Geek pode usar cookies e tecnologias semelhantes (Google Consent Mode v2 + LGPD). Você pode alterar sua escolha a qualquer momento pelo rodapé.',
+    essentialTitle: 'Essenciais (sempre ativos)',
+    essentialDesc:
+      'Armazena tema claro/escuro, idioma da interface, pausa do ticker e sua lista de matérias salvas localmente.',
+    alwaysOn: 'Sempre ativo',
+    analyticsTitle: 'Desempenho e Métricas',
+    analyticsDesc:
+      'Medição anônima de audiência e desempenho editorial para melhorar o carregamento e a pauta (analytics_storage).',
+    adsTitle: 'Publicidade e Google AdSense',
+    adsDesc:
+      'Permite exibir anúncios que financiam o jornalismo independente e personalizar a veiculação (ad_storage, ad_user_data, ad_personalization).',
+    embedsTitle: 'Embeds externos (YouTube / Vimeo)',
+    embedsDesc:
+      'Carrega players incorporados de vídeo sem solicitar confirmação individual em cada matéria.',
+    savePreferences: 'Salvar preferências',
+    consentSavedToast: 'Preferências de cookies salvas.',
+    acceptedAllToast: 'Cookies aceitos. Obrigado por apoiar o Éter Geek.',
+    rejectedNonEssentialToast: 'Apenas cookies essenciais mantidos ativos.',
   },
   search: {
     dialogLabel: 'Buscar matérias',
@@ -286,15 +435,16 @@ const ptBR: Dictionary = {
     submit: 'Assinar grátis',
     sending: 'Enviando...',
     consentPrefix:
-      'Aceito receber a newsletter do Aether Geek (double opt-in, cancelamento em 1 clique), conforme a',
+      'Aceito receber a newsletter do Éter Geek (double opt-in, cancelamento em 1 clique), conforme a',
     privacyLink: 'Política de Privacidade (LGPD)',
+    confirmedFallback: 'Inscrição confirmada.',
     confirmedSuffix: 'Verifique sua caixa de entrada para confirmar a assinatura (double opt-in).',
     errorFallback: 'Não foi possível concluir agora.',
     doubleOptInNote: 'Base legal: consentimento explícito (LGPD, Art. 7º, I). Zero spam.',
   },
   footer: {
     sectionsTitle: 'Editorias',
-    aboutTitle: 'O Aether Geek',
+    aboutTitle: 'O Éter Geek',
     legalTitle: 'Legal e conformidade',
     followTitle: 'Seguir',
     aboutPolicy: 'Sobre e política editorial',
@@ -302,13 +452,14 @@ const ptBR: Dictionary = {
     correctionsLink: 'Correções',
     contactLink: 'Contato',
     privacyLink: 'Privacidade (LGPD)',
+    cookiesLink: 'Política de Cookies',
     termsLink: 'Termos de Uso',
-    cookiePreferences: 'Preferências de cookies',
+    cookiePreferences: 'Preferências de Cookies',
     accessibilityLink: 'Acessibilidade (WCAG 2.2 AA)',
     sitemapLink: 'Mapa do site',
     rssLink: 'Feed RSS',
     newsletterLink: 'Newsletter',
-    copyright: '© 2026 Aether Geek — Jornalismo de cultura pop e tecnologia.',
+    copyright: '© 2026 Éter Geek — Jornalismo de cultura pop e tecnologia.',
     scheduleNote: 'Edições semanais com fontes primárias e política de correções aberta.',
   },
   preferences: {
@@ -331,7 +482,8 @@ const ptBR: Dictionary = {
     alwaysOn: 'Sempre ativo',
     embedsConsentTitle: 'Embeds externos sob demanda (YouTube / Vimeo)',
     embedsConsentDesc: 'Por padrão, iframes de terceiros só carregam quando você clicar. Ative para lembrar.',
-    trackingStatus: 'Cookies de rastreamento / anúncios: desativados (0 rastreadores de terceiros).',
+    trackingStatus: 'Consent Mode v2 ativo: cookies não essenciais bloqueados até sua escolha.',
+    manageCookiesCta: 'Abrir preferências de cookies',
     saveClose: 'Concluir',
     savedNotice: 'Preferências atualizadas.',
   },
@@ -357,6 +509,7 @@ const ptBR: Dictionary = {
     notFoundTitle: 'Página fora de edição',
     notFoundDesc: 'O endereço procurado não existe ou foi arquivado. Volte à capa ou use a busca.',
     backHome: 'Voltar para a capa',
+    searchArchive: 'Buscar no arquivo',
     errorTitle: 'Não foi possível carregar este bloco',
     errorDesc: 'Tente novamente em instantes. O restante da edição segue disponível.',
     retry: 'Tentar de novo',
@@ -377,6 +530,11 @@ const en: Dictionary = {
     language: 'Language',
     menu: 'Open menu',
     closeMenu: 'Close menu',
+    saved: 'Saved',
+    savedAria: 'Open saved stories list',
+    quickNavAria: 'Quick navigation',
+    homeAria: 'Éter Geek — front page',
+    closeNotice: 'Dismiss notice',
   },
   nav: {
     home: 'Front Page',
@@ -393,6 +551,8 @@ const en: Dictionary = {
     searchPage: 'Full search',
     contact: 'Contact',
     rss: 'RSS Feed',
+    saved: 'My List (Saved)',
+    cookies: 'Cookie Policy',
   },
   ticker: {
     label: 'ON THE WIRE',
@@ -407,11 +567,18 @@ const en: Dictionary = {
     trendingHeading: 'Trending',
     reviewHeading: 'Review of the week',
     latestHeading: 'Latest stories',
+    briefsHeading: 'Quick briefs',
     serviceHeading: 'Editorial desk',
+    serviceWeeklyKicker: 'WEEKLY EDITION',
+    serviceMethodologyKicker: 'METHODOLOGY',
+    serviceTransparencyKicker: 'TRANSPARENCY',
+    newsletterKicker: 'SATURDAY BRIEFING',
     allSections: 'All',
     readFullReview: 'Read full review',
     noStoriesInSection: 'No stories in this section yet. New coverage joins with the weekly briefing.',
     minRead: 'min read',
+    minShort: 'min',
+    videoBadge: 'VIDEO',
     byAuthor: 'By',
     updatedLabel: 'Updated',
     revisitedLabel: 'Revisited',
@@ -422,7 +589,7 @@ const en: Dictionary = {
       lean: 'Compact edition',
     },
     briefingTitle: 'Saturday Briefing',
-    briefingDesc: 'Weekly curation grounded in official primary sources that guide Aether Geek coverage.',
+    briefingDesc: 'Weekly curation grounded in official primary sources that guide Éter Geek coverage.',
     calendarTitle: 'Dating policy',
     calendarDesc: 'We distinguish published, updated, and revisited dates. No old piece returns disguised as new.',
     transparencyTitle: 'Primary sources pledge',
@@ -437,20 +604,82 @@ const en: Dictionary = {
     coverPhoto: 'Credit',
     correctionsTitle: 'Corrections log',
     verdictTitle: 'Verdict',
+    reviewVerdictHeading: 'Review verdict',
     pros: 'Pros',
     cons: 'Cons',
     related: 'Related stories',
+    continueReading: 'Continue reading',
     share: 'Share',
     linkCopied: 'Link copied to clipboard.',
     scoreOutOfTen: 'out of 10',
     saveStory: 'Save story',
     removeSaved: 'Remove from saved',
-    savedToast: 'Story saved for later.',
-    removedToast: 'Story removed from saved.',
+    savedToast: 'Saved to your list',
+    removedToast: 'Removed from your list',
     publishedOn: 'Published',
     updatedOn: 'Updated',
     revisitedOn: 'Revisited',
     editorialNote: 'Editorial note',
+    tocTitle: 'In this article',
+    tocToggleOpen: 'Show contents',
+    tocToggleClose: 'Hide contents',
+    endNewsletterKicker: 'SATURDAY BRIEFING',
+    endNewsletterTitle: 'Enjoyed the read? Get the weekly briefing.',
+    endNewsletterDesc:
+      'One curated dispatch per week backed by primary sources in games, cinema, series, and tech. Zero spam.',
+  },
+  section: {
+    kicker: 'SECTION',
+    storySingular: 'story published in this section',
+    storyPlural: 'stories published in this section',
+    emptyTitlePrefix: 'No stories in',
+  },
+  savedPage: {
+    kicker: 'MY LIST',
+    title: 'Saved stories',
+    subtitle: 'Your reading list stays stored locally in your browser—no account required.',
+    emptyTitle: 'Your reading list is empty',
+    emptyDesc: 'Tap the bookmark icon on any story or review to save it for later.',
+    openStory: 'Read story',
+    removeStory: 'Remove',
+    clearAll: 'Clear list',
+    countSingular: 'saved story',
+    countPlural: 'saved stories',
+    localNote: 'Local storage (LGPD): kept on this device only.',
+  },
+  ads: {
+    label: 'ADVERTISEMENT',
+    regionAria: 'Advertising space',
+  },
+  cookies: {
+    policyLink: 'Cookie Policy',
+    bannerTitle: 'Privacy & Cookies',
+    bannerDesc:
+      'We use essential storage for theme, language, and your reading list. Analytics and advertising cookies (Google AdSense) stay off until you consent.',
+    acceptAll: 'Accept all',
+    rejectNonEssential: 'Reject non-essential',
+    configurePreferences: 'Configure preferences',
+    learnMore: 'Read Cookie Policy',
+    modalTitle: 'Cookie Preferences',
+    modalSubtitle:
+      'Choose how Éter Geek uses cookies and similar technologies (Google Consent Mode v2 + LGPD). You can change your choice anytime from the footer.',
+    essentialTitle: 'Essential (always active)',
+    essentialDesc:
+      'Stores light/dark theme, interface language, ticker pause, and your locally saved reading list.',
+    alwaysOn: 'Always on',
+    analyticsTitle: 'Performance & Analytics',
+    analyticsDesc:
+      'Anonymous audience and performance metrics to improve speed and coverage (analytics_storage).',
+    adsTitle: 'Advertising & Google AdSense',
+    adsDesc:
+      'Enables ads that fund independent journalism and ad personalization (ad_storage, ad_user_data, ad_personalization).',
+    embedsTitle: 'External embeds (YouTube / Vimeo)',
+    embedsDesc:
+      'Loads embedded video players without asking for click-to-load consent on each article.',
+    savePreferences: 'Save preferences',
+    consentSavedToast: 'Cookie preferences saved.',
+    acceptedAllToast: 'All cookies accepted. Thank you for supporting Éter Geek.',
+    rejectedNonEssentialToast: 'Only essential cookies remain active.',
   },
   search: {
     dialogLabel: 'Search stories',
@@ -471,15 +700,16 @@ const en: Dictionary = {
     submit: 'Subscribe free',
     sending: 'Sending...',
     consentPrefix:
-      'I agree to receive the Aether Geek newsletter (double opt-in, 1-click unsubscribe), under the',
+      'I agree to receive the Éter Geek newsletter (double opt-in, 1-click unsubscribe), under the',
     privacyLink: 'Privacy Policy (LGPD)',
+    confirmedFallback: 'Subscription confirmed.',
     confirmedSuffix: 'Check your inbox to confirm your subscription (double opt-in).',
     errorFallback: 'Could not complete your request right now.',
     doubleOptInNote: 'Legal basis: explicit consent (Brazilian LGPD Art. 7, I). Zero spam.',
   },
   footer: {
     sectionsTitle: 'Sections',
-    aboutTitle: 'Aether Geek',
+    aboutTitle: 'Éter Geek',
     legalTitle: 'Legal & compliance',
     followTitle: 'Follow',
     aboutPolicy: 'About & editorial policy',
@@ -487,13 +717,14 @@ const en: Dictionary = {
     correctionsLink: 'Corrections',
     contactLink: 'Contact',
     privacyLink: 'Privacy (LGPD)',
+    cookiesLink: 'Cookie Policy',
     termsLink: 'Terms of Use',
     cookiePreferences: 'Cookie preferences',
     accessibilityLink: 'Accessibility (WCAG 2.2 AA)',
     sitemapLink: 'Sitemap',
     rssLink: 'RSS Feed',
     newsletterLink: 'Newsletter',
-    copyright: '© 2026 Aether Geek — Pop culture and technology journalism.',
+    copyright: '© 2026 Éter Geek — Pop culture and technology journalism.',
     scheduleNote: 'Weekly editions backed by primary sources and an open corrections policy.',
   },
   preferences: {
@@ -516,7 +747,8 @@ const en: Dictionary = {
     alwaysOn: 'Always on',
     embedsConsentTitle: 'External embeds on demand (YouTube / Vimeo)',
     embedsConsentDesc: 'By default, third-party iframes load only when clicked. Enable to remember.',
-    trackingStatus: 'Tracking / ad cookies: disabled (0 third-party trackers).',
+    trackingStatus: 'Consent Mode v2 active: non-essential cookies stay blocked until you consent.',
+    manageCookiesCta: 'Open cookie preferences',
     saveClose: 'Done',
     savedNotice: 'Preferences updated.',
   },
@@ -542,6 +774,7 @@ const en: Dictionary = {
     notFoundTitle: 'Page out of print',
     notFoundDesc: 'The requested page does not exist or has been archived. Return to the front page or search.',
     backHome: 'Back to front page',
+    searchArchive: 'Search archive',
     errorTitle: 'Unable to load this section',
     errorDesc: 'Please try again shortly. The rest of the edition remains available.',
     retry: 'Try again',
@@ -562,6 +795,11 @@ const es: Dictionary = {
     language: 'Idioma',
     menu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
+    saved: 'Guardados',
+    savedAria: 'Abrir lista de artículos guardados',
+    quickNavAria: 'Navegación rápida',
+    homeAria: 'Éter Geek — portada',
+    closeNotice: 'Cerrar aviso',
   },
   nav: {
     home: 'Portada',
@@ -578,6 +816,8 @@ const es: Dictionary = {
     searchPage: 'Búsqueda completa',
     contact: 'Contacto',
     rss: 'Feed RSS',
+    saved: 'Mi lista (Guardados)',
+    cookies: 'Política de Cookies',
   },
   ticker: {
     label: 'EN PAUTA',
@@ -592,11 +832,18 @@ const es: Dictionary = {
     trendingHeading: 'En tendencia',
     reviewHeading: 'Reseña de la semana',
     latestHeading: 'Últimos artículos',
+    briefsHeading: 'Notas rápidas',
     serviceHeading: 'Servicio editorial',
+    serviceWeeklyKicker: 'EDICIÓN SEMANAL',
+    serviceMethodologyKicker: 'METODOLOGÍA',
+    serviceTransparencyKicker: 'TRANSPARENCIA',
+    newsletterKicker: 'BRIEFING DEL SÁBADO',
     allSections: 'Todas',
     readFullReview: 'Leer la reseña completa',
     noStoriesInSection: 'Aún no hay artículos en esta sección. Los próximos llegan con el resumen semanal.',
     minRead: 'min de lectura',
+    minShort: 'min',
+    videoBadge: 'VIDEO',
     byAuthor: 'Por',
     updatedLabel: 'Actualizado',
     revisitedLabel: 'Revisado',
@@ -607,7 +854,7 @@ const es: Dictionary = {
       lean: 'Edición concisa',
     },
     briefingTitle: 'Briefing del Sábado',
-    briefingDesc: 'Curaduría semanal con fuentes oficiales que guían la agenda de Aether Geek.',
+    briefingDesc: 'Curaduría semanal con fuentes oficiales que guían la agenda de Éter Geek.',
     calendarTitle: 'Política de fechas',
     calendarDesc: 'Distinguimos publicado, actualizado y revisado. Ningún texto antiguo vuelve disfrazado de nuevo.',
     transparencyTitle: 'Compromiso de fuentes',
@@ -622,20 +869,82 @@ const es: Dictionary = {
     coverPhoto: 'Crédito',
     correctionsTitle: 'Registro de correcciones',
     verdictTitle: 'Veredicto',
+    reviewVerdictHeading: 'Veredicto de la reseña',
     pros: 'A favor',
     cons: 'En contra',
     related: 'También te puede interesar',
+    continueReading: 'Sigue leyendo',
     share: 'Compartir',
     linkCopied: 'Enlace copiado al portapapeles.',
     scoreOutOfTen: 'de 10',
     saveStory: 'Guardar artículo',
     removeSaved: 'Quitar de guardados',
-    savedToast: 'Artículo guardado para leer después.',
-    removedToast: 'Artículo quitado de guardados.',
+    savedToast: 'Guardado en tu lista',
+    removedToast: 'Quitado de tu lista',
     publishedOn: 'Publicado el',
     updatedOn: 'Actualizado el',
     revisitedOn: 'Revisado el',
     editorialNote: 'Nota editorial',
+    tocTitle: 'En este artículo',
+    tocToggleOpen: 'Mostrar índice',
+    tocToggleClose: 'Ocultar índice',
+    endNewsletterKicker: 'BRIEFING DEL SÁBADO',
+    endNewsletterTitle: '¿Te gustó la lectura? Recibe el resumen semanal.',
+    endNewsletterDesc:
+      'Una selección editorial por semana con fuentes primarias de videojuegos, cine, series y tecnología. Cero spam.',
+  },
+  section: {
+    kicker: 'SECCIÓN',
+    storySingular: 'artículo publicado en esta sección',
+    storyPlural: 'artículos publicados en esta sección',
+    emptyTitlePrefix: 'Sin artículos en',
+  },
+  savedPage: {
+    kicker: 'MI LISTA',
+    title: 'Artículos guardados',
+    subtitle: 'Tu lista de lectura se guarda localmente en tu navegador, sin necesidad de cuenta.',
+    emptyTitle: 'Tu lista aún está vacía',
+    emptyDesc: 'Pulsa el botón de guardar en cualquier artículo o reseña para leerlo más tarde.',
+    openStory: 'Leer artículo',
+    removeStory: 'Quitar',
+    clearAll: 'Vaciar lista',
+    countSingular: 'artículo guardado',
+    countPlural: 'artículos guardados',
+    localNote: 'Almacenamiento local (LGPD): guardado solo en este dispositivo.',
+  },
+  ads: {
+    label: 'PUBLICIDAD',
+    regionAria: 'Espacio publicitario',
+  },
+  cookies: {
+    policyLink: 'Política de Cookies',
+    bannerTitle: 'Privacidad y Cookies',
+    bannerDesc:
+      'Usamos almacenamiento esencial para el tema, el idioma y tu lista de guardados. Las cookies de métricas y publicidad (Google AdSense) solo se activan con tu consentimiento.',
+    acceptAll: 'Aceptar todas',
+    rejectNonEssential: 'Rechazar no esenciales',
+    configurePreferences: 'Configurar preferencias',
+    learnMore: 'Leer Política de Cookies',
+    modalTitle: 'Preferencias de Cookies',
+    modalSubtitle:
+      'Elige cómo Éter Geek utiliza cookies y tecnologías similares (Google Consent Mode v2 + LGPD). Puedes cambiarlo en cualquier momento desde el pie de página.',
+    essentialTitle: 'Esenciales (siempre activas)',
+    essentialDesc:
+      'Guarda el tema claro/oscuro, el idioma de la interfaz, la pausa del ticker y tus artículos guardados localmente.',
+    alwaysOn: 'Siempre activo',
+    analyticsTitle: 'Rendimiento y Métricas',
+    analyticsDesc:
+      'Medición anónima de audiencia y rendimiento editorial para mejorar el sitio (analytics_storage).',
+    adsTitle: 'Publicidad y Google AdSense',
+    adsDesc:
+      'Permite mostrar anuncios que financian el periodismo independiente y personalizar su entrega (ad_storage, ad_user_data, ad_personalization).',
+    embedsTitle: 'Incrustaciones externas (YouTube / Vimeo)',
+    embedsDesc:
+      'Carga reproductores de video incrustados sin pedir confirmación individual en cada artículo.',
+    savePreferences: 'Guardar preferencias',
+    consentSavedToast: 'Preferencias de cookies guardadas.',
+    acceptedAllToast: 'Cookies aceptadas. Gracias por apoyar a Éter Geek.',
+    rejectedNonEssentialToast: 'Solo se mantienen activas las cookies esenciales.',
   },
   search: {
     dialogLabel: 'Buscar artículos',
@@ -656,15 +965,16 @@ const es: Dictionary = {
     submit: 'Suscribirse gratis',
     sending: 'Enviando...',
     consentPrefix:
-      'Acepto recibir el boletín de Aether Geek (doble confirmación, baja en 1 clic), según la',
+      'Acepto recibir el boletín de Éter Geek (doble confirmación, baja en 1 clic), según la',
     privacyLink: 'Política de Privacidad (LGPD)',
+    confirmedFallback: 'Suscripción confirmada.',
     confirmedSuffix: 'Revisa tu bandeja de entrada para confirmar tu suscripción (double opt-in).',
     errorFallback: 'No se pudo completar ahora.',
     doubleOptInNote: 'Base legal: consentimiento explícito (LGPD Art. 7, I). Cero spam.',
   },
   footer: {
     sectionsTitle: 'Secciones',
-    aboutTitle: 'Aether Geek',
+    aboutTitle: 'Éter Geek',
     legalTitle: 'Legal y cumplimiento',
     followTitle: 'Seguir',
     aboutPolicy: 'Sobre y política editorial',
@@ -672,13 +982,14 @@ const es: Dictionary = {
     correctionsLink: 'Correcciones',
     contactLink: 'Contacto',
     privacyLink: 'Privacidad (LGPD)',
+    cookiesLink: 'Política de Cookies',
     termsLink: 'Términos de Uso',
-    cookiePreferences: 'Preferencias de cookies',
+    cookiePreferences: 'Preferencias de Cookies',
     accessibilityLink: 'Accesibilidad (WCAG 2.2 AA)',
     sitemapLink: 'Mapa del sitio',
     rssLink: 'Feed RSS',
     newsletterLink: 'Boletín',
-    copyright: '© 2026 Aether Geek — Periodismo de cultura pop y tecnología.',
+    copyright: '© 2026 Éter Geek — Periodismo de cultura pop y tecnología.',
     scheduleNote: 'Ediciones semanales con fuentes primarias y registro abierto de correcciones.',
   },
   preferences: {
@@ -701,7 +1012,8 @@ const es: Dictionary = {
     alwaysOn: 'Siempre activo',
     embedsConsentTitle: 'Incrustaciones externas bajo demanda (YouTube / Vimeo)',
     embedsConsentDesc: 'Por defecto, los iframes de terceros solo cargan al hacer clic.',
-    trackingStatus: 'Cookies de rastreo / publicidad: desactivadas (0 rastreadores de terceros).',
+    trackingStatus: 'Consent Mode v2 activo: las cookies no esenciales permanecen bloqueadas hasta tu elección.',
+    manageCookiesCta: 'Abrir preferencias de cookies',
     saveClose: 'Listo',
     savedNotice: 'Preferencias actualizadas.',
   },
@@ -727,6 +1039,7 @@ const es: Dictionary = {
     notFoundTitle: 'Página fuera de edición',
     notFoundDesc: 'La dirección solicitada no existe o fue archivada. Vuelve a la portada o usa la búsqueda.',
     backHome: 'Volver a la portada',
+    searchArchive: 'Buscar en el archivo',
     errorTitle: 'No se pudo cargar este bloque',
     errorDesc: 'Inténtalo de nuevo en unos instantes. El resto de la edición sigue disponible.',
     retry: 'Intentar de nuevo',

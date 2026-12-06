@@ -22,7 +22,7 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
 
   return (
     <section
-      id="review-semana"
+      id="review-verdict"
       aria-labelledby="review-semana-titulo"
       className="border-y-2 border-[var(--ink)] py-8"
     >
@@ -46,8 +46,9 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
               sizes="(max-width: 1200px) 100vw, 50vw"
             />
           </div>
-          <p className="mt-2 font-mono text-xs text-[var(--ink-3)]">
-            {post.cover.caption} — {post.cover.credit}
+          <p className="editorial-caption">
+            {post.cover.caption}{' '}
+            <span className="editorial-credit">— {post.cover.credit}</span>
           </p>
         </div>
 
@@ -63,7 +64,7 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
           <div className="mt-6 border-t border-[var(--rule)] pt-4">
             <Link
               href={`/materia/${post.slug}`}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-2)]"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-[var(--on-ink)] transition-[background-color,transform] duration-[var(--dur-micro)] ease-[var(--ease-organic)] active:scale-[0.97] hover:bg-[var(--ink-2)]"
             >
               {t.home.readFullReview}
               <IconArrowRight size={16} />

@@ -19,7 +19,7 @@ export async function GET() {
     <loc>${SITE_URL}/materia/${p.slug}</loc>
     <news:news>
       <news:publication>
-        <news:name>Aether Geek</news:name>
+        <news:name>Éter Geek</news:name>
         <news:language>pt</news:language>
       </news:publication>
       <news:publication_date>${p.publishedAt}</news:publication_date>

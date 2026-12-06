@@ -142,7 +142,7 @@ export function StoryCard({
               className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-[var(--ink)] bg-[var(--paper)] px-2 py-1 font-pixel text-[0.7rem] text-[var(--ink)]"
             >
               <IconPlay size={16} />
-              VÍDEO
+              {t.home.videoBadge}
             </span>
           ) : null}
           {post.review ? (
@@ -164,7 +164,9 @@ export function StoryCard({
             <span>{post.author}</span>
             <span aria-hidden="true">·</span>
             <span>{formatDate(post.publishedAt, locale)}</span>
-            <span className="ml-auto">{post.readTimeMinutes} min</span>
+            <span className="ml-auto">
+              {post.readTimeMinutes} {t.home.minShort}
+            </span>
           </p>
         </div>
       </Link>

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useMemo } from 'react';
 import { scoreLabel } from '@/lib/format';
+import { computeScoreSegments } from '@/lib/review-score';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
 export interface ReviewScoreProps {
@@ -12,66 +13,24 @@ export interface ReviewScoreProps {
 }
 
 /**
- * ReviewScore Aether DS (Seção 5.5 / 7.1 item 3):
- * Nota numérica em fonte pixel + medidor de 10 segmentos com
- * role="meter", aria-valuenow, aria-valuemin, aria-valuemax e texto "9,5 de 10".
- * Anima segmento a segmento ao entrar na viewport (uma única vez); estático em reduced-motion.
+ * ReviewScore Aether DS (P0.1):
+ * Nota numérica em fonte pixel + medidor determinístico de 10 segmentos
+ * com preenchimento 100% derivado da nota (0 a 10): blocos inteiros + fração proporcional
+ * (ex.: 9.5 -> 9 blocos inteiros + 1 meio-bloco 50%).
+ * Atributos acessíveis: role="meter", aria-valuenow, aria-valuemin, aria-valuemax, aria-label.
  */
 export function ReviewScore({ score, subject, platform, compact = false }: ReviewScoreProps) {
   const { locale, t } = useI18n();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const fullSegments = Math.floor(score);
-  const hasHalf = score - fullSegments >= 0.4;
-  const targetFilled = Math.min(10, fullSegments + (hasHalf ? 1 : 0));
+  const breakdown = useMemo(() => computeScoreSegments(score, 10), [score]);
 
-  const [visibleSteps, setVisibleSteps] = useState<number>(targetFilled);
-  const animatedRef = useRef(false);
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || animatedRef.current) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      setVisibleSteps(targetFilled);
-      animatedRef.current = true;
-      return;
-    }
-
-    let timer: number | undefined;
-    setVisibleSteps(0);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting) && !animatedRef.current) {
-          animatedRef.current = true;
-          observer.disconnect();
-          let step = 0;
-          timer = window.setInterval(() => {
-            step += 1;
-            setVisibleSteps(step);
-            if (step >= targetFilled && timer !== undefined) {
-              window.clearInterval(timer);
-            }
-          }, 60); // 10 segmentos × 60ms = 600ms (Seção 7.1 item 3)
-        }
-      },
-      { threshold: 0.25 },
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (timer !== undefined) window.clearInterval(timer);
-    };
-  }, [targetFilled]);
-
-  const formatted = scoreLabel(score, locale);
+  const formatted = scoreLabel(breakdown.clampedScore, locale);
   const spoken = `${formatted} ${t.article.scoreOutOfTen}`;
 
   return (
-    <div ref={rootRef} className={compact ? 'py-2' : 'border-y border-[var(--ink)] py-4'}>
+    <div className={compact ? 'py-2' : 'border-y border-[var(--ink)] py-4'}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <p className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ember)]">
+          <p className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--accent-editorial)]">
             {subject ? subject : t.article.verdictTitle}
           </p>
           {platform ? (
@@ -83,46 +42,40 @@ export function ReviewScore({ score, subject, platform, compact = false }: Revie
           <span className="font-pixel text-[2.25rem] font-bold leading-none text-[var(--ink)]">
             {formatted}
           </span>
-          <span className="font-mono text-xs uppercase text-[var(--ink-3)]">
-            / 10
-          </span>
+          <span className="font-mono text-xs uppercase text-[var(--ink-3)]">/ 10</span>
         </p>
       </div>
 
-      {/* Medidor acessível de 10 segmentos (nunca depende só da cor) */}
+      {/* Medidor acessível de 10 segmentos (100% dinâmico a partir do valor numérico) */}
       <div
         role="meter"
-        aria-label={t.article.verdictTitle}
-        aria-valuenow={score}
+        aria-label={`${t.article.verdictTitle}: ${spoken}`}
+        aria-valuenow={breakdown.clampedScore}
         aria-valuemin={0}
         aria-valuemax={10}
         aria-valuetext={spoken}
         className="score-track mt-3 grid grid-cols-10 gap-1"
       >
-        {Array.from({ length: 10 }).map((_, idx) => {
-          const stepIndex = idx + 1;
-          const isFilled = stepIndex <= Math.min(visibleSteps, fullSegments);
-          const isHalfSegment =
-            hasHalf && stepIndex === fullSegments + 1 && visibleSteps >= stepIndex;
-          return (
-            <span
-              key={idx}
-              aria-hidden="true"
-              className="relative block h-3 border border-[var(--ink)] bg-[var(--paper)]"
-            >
-              {isFilled ? (
-                <span className="block h-full w-full bg-[var(--ember)]" />
-              ) : isHalfSegment ? (
-                <span className="block h-full w-1/2 bg-[var(--ember)]" />
-              ) : null}
-            </span>
-          );
-        })}
+        {breakdown.segments.map((segment) => (
+          <span
+            key={segment.index}
+            aria-hidden="true"
+            data-segment-index={segment.index}
+            data-segment-state={segment.state}
+            data-segment-fill={segment.fillPercent}
+            className="relative block h-3 overflow-hidden border border-[var(--ink)] bg-[var(--surface-paper)]"
+          >
+            {segment.fillPercent > 0 ? (
+              <span
+                className="block h-full bg-[var(--accent-editorial)] transition-transform duration-[var(--dur-micro)] ease-[var(--ease-organic)]"
+                style={{ width: `${segment.fillPercent}%` }}
+              />
+            ) : null}
+          </span>
+        ))}
       </div>
 
-      <p className="mt-2 font-mono text-xs text-[var(--ink-2)]">
-        {spoken}
-      </p>
+      <p className="mt-2 font-mono text-xs text-[var(--ink-2)]">{spoken}</p>
     </div>
   );
 }
