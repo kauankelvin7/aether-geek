@@ -110,8 +110,28 @@ try {
       if (!p.subtitle || p.subtitle.length < 20) problems.push('subtítulo curto demais');
       if (!p.cover?.alt || p.cover.alt.length < 10) problems.push('alt da capa ausente/curto');
       if (!p.cover?.src?.endsWith('.webp')) problems.push('capa deve ser WebP');
-      const coverFile = path.join(ROOT, 'public', p.cover?.src || '');
-      if (!fs.existsSync(coverFile)) problems.push(`capa não existe em public${p.cover?.src}`);
+      // Capas vivem no Storage do Supabase (migração 06/12/2026): URL remota do
+      // host do projeto é válida; caminho local precisa existir em public/.
+      const coverSrc = p.cover?.src || '';
+      const supabaseHost = (() => {
+        try {
+          return new URL(process.env.SUPABASE_URL || 'https://udnjgnuwnzvrgwjfsaej.supabase.co').hostname;
+        } catch {
+          return 'udnjgnuwnzvrgwjfsaej.supabase.co';
+        }
+      })();
+      if (coverSrc.startsWith('https://')) {
+        let host = '';
+        try {
+          host = new URL(coverSrc).hostname;
+        } catch {
+          host = '';
+        }
+        if (host !== supabaseHost) problems.push(`capa remota fora do Storage do projeto: ${coverSrc}`);
+      } else {
+        const coverFile = path.join(ROOT, 'public', coverSrc);
+        if (!fs.existsSync(coverFile)) problems.push(`capa não existe em public${coverSrc}`);
+      }
       if (!Array.isArray(p.sources) || p.sources.length === 0) problems.push('sem fontes primárias');
       for (const s of p.sources || []) {
         if (!/^https:\/\//.test(s.url)) problems.push(`fonte sem https: ${s.url}`);
