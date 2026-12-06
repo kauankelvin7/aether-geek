@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Éter Geek">
-  <rect width="64" height="64" fill="#F9F7F2" />
-  <polygon points="34,7 50,7 41,17 29,17" fill="#D94E1F" />
-  <path fill="#14141A" d="M14 21h36l-4 7H22v6.5h22l-3.5 6.5H22v8h28l-4 7H14V21z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #F9F7F2; }
+    .ink { fill: #14141A; }
+    .accent { fill: #B3361A; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #101014; }
+      .ink { fill: #EDE8DC; }
+      .accent { fill: #E8683F; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" />
+  <rect class="ink" x="2" y="2" width="60" height="60" fill="none" stroke="currentColor" stroke-width="0" />
+  <path class="ink" d="M28 10h8l16 44h-8.5l-3.4-10H23.9l-3.4 10H12L28 10zm-1.6 27h11.2L32 20.5 26.4 37z" />
+  <rect class="accent" x="26" y="37" width="12" height="5" />
 </svg>

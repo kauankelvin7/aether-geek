@@ -1,60 +1,76 @@
 /* ==========================================================================
-   AETHER DS — Direção A: Jornal Puro + Acabamento Funcional Apple HIG (v2.0)
-   Camada 1: Primitivos · Camada 2: Semânticos · Camada 3: Componentes
-   Fonte única de verdade em CSS custom properties.
+   AETHER GEEK DS — Edição Diária (Jornal Puro + Alma de Cartucho)
+   Tokens preservados do repositório (Regra 4 / Seção 5.1) + lacunas da Seção 5.
    ========================================================================== */
 
 :root {
-  /* ---- Camada 1: Primitivos ---- */
+  /* ---- Camada 1: Primitivos (preservados do repositório) ---- */
   --raw-paper-light: #f9f7f2;
+  --raw-paper-light-raised: #fbf9f3;
   --raw-paper-light-alt: #efece4;
+  --raw-paper-light-sunk: #e8e2d5;
   --raw-ink-light: #14141a;
   --raw-ink-light-2: #3a3a40;
   --raw-ink-light-3: #595962;
   --raw-rule-light: #b9b3a2;
-  --raw-hairline-light: rgba(0, 0, 0, 0.08);
+  --raw-hairline-light: rgba(20, 20, 26, 0.1);
   --raw-glass-light: rgba(249, 247, 242, 0.82);
   --raw-ember-light: #b3361a;
-  --raw-brand-accent: #d94e1f;
+  --raw-brand-accent: #b3361a;
   --raw-moss-light: #1f6b4b;
+  --raw-highlight-light: rgba(214, 184, 92, 0.28);
 
   --raw-paper-dark: #101014;
+  --raw-paper-dark-raised: #17171c;
   --raw-paper-dark-alt: #18181f;
+  --raw-paper-dark-sunk: #0a0a0d;
   --raw-ink-dark: #ede8dc;
   --raw-ink-dark-2: #c9c4b8;
   --raw-ink-dark-3: #9c978d;
   --raw-rule-dark: #3a3a42;
-  --raw-hairline-dark: rgba(255, 255, 255, 0.12);
+  --raw-hairline-dark: rgba(237, 232, 220, 0.14);
   --raw-glass-dark: rgba(16, 16, 20, 0.82);
   --raw-ember-dark: #e8683f;
   --raw-moss-dark: #5cc999;
+  --raw-phosphor-dark: #7cffb2;
+  --raw-highlight-dark: rgba(214, 184, 92, 0.2);
 
-  /* ---- Camada 2: Semânticos consolidados (Tema Claro = Papel #F9F7F2) ---- */
+  /* ---- Camada 2: Semânticos consolidados (Tema Claro "Papel") ---- */
   --surface-paper: var(--raw-paper-light);
+  --surface-raised: var(--raw-paper-light-raised);
   --surface-elevated: var(--raw-paper-light-alt);
+  --surface-sunk: var(--raw-paper-light-sunk);
   --surface-glass: var(--raw-glass-light);
   --ink-primary: var(--raw-ink-light);
   --ink-muted: var(--raw-ink-light-2);
   --ink-subtle: var(--raw-ink-light-3);
   --accent-editorial: var(--raw-ember-light);
   --brand-accent: var(--raw-brand-accent);
+  --phosphor: var(--raw-ember-light);
+  --highlight: var(--raw-highlight-light);
   --rule-hairline: var(--raw-hairline-light);
-  --glass-blur: blur(16px) saturate(140%);
+  --glass-blur: blur(12px) saturate(125%);
 
-  /* Aliases legados Aether DS v1.0 (mantidos para retrocompatibilidade total) */
+  /* Aliases semânticos diretos (PROMPT 5.3 + retrocompatibilidade Aether DS) */
   --paper: var(--surface-paper);
+  --paper-raised: var(--surface-raised);
   --paper-alt: var(--surface-elevated);
+  --paper-sunk: var(--surface-sunk);
   --ink: var(--ink-primary);
   --ink-2: var(--ink-muted);
   --ink-3: var(--ink-subtle);
   --rule: var(--raw-rule-light);
   --rule-strong: var(--ink-primary);
   --ember: var(--accent-editorial);
+  --accent: var(--accent-editorial);
   --moss: var(--raw-moss-light);
   --on-ember: #f9f7f2;
   --on-ink: #f9f7f2;
+  --newsletter-bg: var(--raw-ink-light);
+  --newsletter-fg: var(--raw-paper-light);
+  --newsletter-accent: var(--raw-ember-dark);
 
-  /* Aliases semânticos adicionais */
+  /* Aliases legados de compatibilidade */
   --bg-void: var(--surface-paper);
   --bg-panel: var(--surface-paper);
   --bg-panel-alt: var(--surface-elevated);
@@ -69,10 +85,10 @@
   --accent-sky: var(--accent-editorial);
   --accent-mint: var(--moss);
 
-  /* ---- Camada 3: Tokens de Componente, Espaço, Escala e Movimento ---- */
+  /* ---- Camada 3: Componentes, Espaço, Escala e Movimento ---- */
   --skeleton-bg: color-mix(in srgb, var(--ink) 8%, var(--paper));
   --skeleton-shine: color-mix(in srgb, var(--ink) 16%, var(--paper));
-  --focus-ring: 2px solid var(--ember);
+  --focus-ring: 2px solid var(--accent-editorial);
   --focus-offset: 2px;
 
   /* Unidade base 4px */
@@ -87,74 +103,94 @@
   --space-10: calc(var(--u) * 10); /* 40px */
   --space-12: calc(var(--u) * 12); /* 48px */
   --space-16: calc(var(--u) * 16); /* 64px */
+  --space-24: calc(var(--u) * 24); /* 96px */
 
-  /* Grid editorial (12 colunas, 1200–1280px, gutter 24px, medida máxima 65ch) */
-  --container-max: 1248px;
+  /* Grid editorial (12 colunas, 1240px, gutter 24px, medida de leitura 66–68ch) */
+  --container-max: 1240px;
   --gutter: 24px;
-  --measure: 65ch;
+  --measure: 67ch;
 
-  /* Raios de borda — editorial puro com corte reto */
+  /* Raios de borda — jornal puro (quinas retas; 2px máx em inputs) */
   --radius: 0px;
   --radius-none: 0px;
   --radius-control: 0px;
+  --radius-input: 2px;
 
-  /* Escala tipográfica editorial (Newsreader, Source Serif 4, Geist, Geist Mono) */
+  /* Escala tipográfica fluida (Newsreader + Geist + Geist Mono + Pixelify Sans) */
   --text-xs: 0.75rem;                                          /* 12px */
   --text-sm: 0.875rem;                                         /* 14px */
-  --text-body: clamp(1.125rem, 1.09rem + 0.14vw, 1.1875rem);   /* 18px–19px */
-  --text-lead: clamp(1.2rem, 1.12rem + 0.35vw, 1.375rem);      /* 19px–22px */
-  --text-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.4rem);           /* 20–22px */
-  --text-h3: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);         /* 23–30px */
-  --text-h2: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);         /* 28–38px */
-  --text-h1: clamp(2.25rem, 4.5vw, 3.75rem);                   /* 36–60px */
-  --text-masthead: clamp(2.15rem, 1.4rem + 3.2vw, 3.75rem);    /* 34–60px */
+  --text-meta: 0.75rem;                                        /* 12px mono uppercase */
+  --text-body: clamp(1.125rem, 1.09rem + 0.12vw, 1.1875rem);   /* 18–19px */
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);        /* 18–22px */
+  --text-h4: clamp(1.25rem, 1.1rem + 0.45vw, 1.4rem);          /* 20–22px */
+  --text-h3: clamp(1.25rem, 1.12rem + 0.65vw, 1.6rem);         /* 20–26px */
+  --text-h2: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);          /* 24–36px */
+  --text-h1: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);              /* 32–56px */
+  --text-masthead: clamp(2.25rem, 1.1rem + 5.2vw, 5.25rem);    /* 36–84px nameplate */
 
-  /* Movimento — família suave (editorial), orgânica (Apple HIG < 250ms) e em passos (pixel) */
-  --dur-fast: 120ms;
+  /* Movimento — prensa (saída suave) e teletipo/cartucho (em passos) */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 720ms;
+  --dur-fast: var(--dur-1);
   --dur-base: 200ms;
-  --dur-micro: 220ms;
+  --dur-micro: var(--dur-2);
   --dur-slow: 320ms;
   --dur-xslow: 560ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-step: steps(8, end);
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: var(--ease-press);
+  --ease-organic: var(--ease-press);
+  --ease-steps: steps(8, end);
+  --ease-step: var(--ease-steps);
 
   color-scheme: light;
 }
 
-/* Modo noite "CRT" — automático via sistema quando usuário não forçou claro */
+/* Modo Noite "CRT" — automático via sistema quando usuário não forçou claro */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --surface-paper: var(--raw-paper-dark);
+    --surface-raised: var(--raw-paper-dark-raised);
     --surface-elevated: var(--raw-paper-dark-alt);
+    --surface-sunk: var(--raw-paper-dark-sunk);
     --surface-glass: var(--raw-glass-dark);
     --ink-primary: var(--raw-ink-dark);
     --ink-muted: var(--raw-ink-dark-2);
     --ink-subtle: var(--raw-ink-dark-3);
     --accent-editorial: var(--raw-ember-dark);
+    --brand-accent: var(--raw-ember-dark);
+    --phosphor: var(--raw-phosphor-dark);
+    --highlight: var(--raw-highlight-dark);
     --rule-hairline: var(--raw-hairline-dark);
-
     --rule: var(--raw-rule-dark);
     --moss: var(--raw-moss-dark);
     --on-ember: #101014;
     --on-ink: #101014;
+    --newsletter-bg: var(--raw-paper-dark-sunk);
+    --newsletter-fg: var(--raw-ink-dark);
+    --newsletter-accent: var(--raw-ember-dark);
     --skeleton-bg: color-mix(in srgb, var(--ink) 8%, var(--paper));
     --skeleton-shine: color-mix(in srgb, var(--ink) 16%, var(--paper));
     color-scheme: dark;
   }
 }
 
-/* Modo noite "CRT" — explícito via preferência salva */
+/* Modo Noite "CRT" — explícito via next-themes / data-theme="dark" */
 :root[data-theme='dark'] {
   --surface-paper: var(--raw-paper-dark);
+  --surface-raised: var(--raw-paper-dark-raised);
   --surface-elevated: var(--raw-paper-dark-alt);
+  --surface-sunk: var(--raw-paper-dark-sunk);
   --surface-glass: var(--raw-glass-dark);
   --ink-primary: var(--raw-ink-dark);
   --ink-muted: var(--raw-ink-dark-2);
   --ink-subtle: var(--raw-ink-dark-3);
   --accent-editorial: var(--raw-ember-dark);
+  --brand-accent: var(--raw-ember-dark);
+  --phosphor: var(--raw-phosphor-dark);
+  --highlight: var(--raw-highlight-dark);
   --rule-hairline: var(--raw-hairline-dark);
-
   --rule: var(--raw-rule-dark);
   --moss: var(--raw-moss-dark);
   --on-ember: #101014;
@@ -164,7 +200,7 @@
   color-scheme: dark;
 }
 
-/* Fallback opaco obrigatório para prefers-reduced-transparency (Apple HIG / WCAG) */
+/* Fallback opaco obrigatório para prefers-reduced-transparency */
 @media (prefers-reduced-transparency: reduce) {
   :root,
   :root[data-theme='dark'] {
@@ -174,13 +210,29 @@
   }
 }
 
-/* Redução de movimento: reduz durações para 1ms */
+/* Movimento reduzido em duas camadas (sistema + toggle manual no rodapé) */
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+    --dur-4: 1ms;
     --dur-fast: 1ms;
     --dur-base: 1ms;
     --dur-micro: 1ms;
     --dur-slow: 1ms;
     --dur-xslow: 1ms;
   }
+}
+
+:root[data-motion='reduced'] {
+  --dur-1: 1ms;
+  --dur-2: 1ms;
+  --dur-3: 1ms;
+  --dur-4: 1ms;
+  --dur-fast: 1ms;
+  --dur-base: 1ms;
+  --dur-micro: 1ms;
+  --dur-slow: 1ms;
+  --dur-xslow: 1ms;
 }

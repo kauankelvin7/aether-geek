@@ -1,9 +1,8 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Tailwind mapeado nos tokens semânticos do Aether DS (Direção A v1.0).
- * Fonte única em src/design-system/tokens.css — claro (Papel) e noite (CRT)
- * alternam via variáveis CSS sem duplicação de classes `dark:`.
+ * Tailwind v3 mapeado nos tokens semânticos do Aether Geek DS ("Edição Diária").
+ * Fonte única em src/design-system/tokens.css.
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
@@ -17,19 +16,26 @@ const config: Config = {
     borderRadius: {
       none: '0px',
       DEFAULT: '0px',
+      input: '2px',
     },
     extend: {
       colors: {
         surfacePaper: 'var(--surface-paper)',
+        surfaceRaised: 'var(--surface-raised)',
         surfaceElevated: 'var(--surface-elevated)',
+        surfaceSunk: 'var(--surface-sunk)',
         surfaceGlass: 'var(--surface-glass)',
         inkPrimary: 'var(--ink-primary)',
         inkMuted: 'var(--ink-muted)',
         accentEditorial: 'var(--accent-editorial)',
+        phosphor: 'var(--phosphor)',
+        highlight: 'var(--highlight)',
         ruleHairline: 'var(--rule-hairline)',
 
         paper: 'var(--paper)',
+        paperRaised: 'var(--paper-raised)',
         paperAlt: 'var(--paper-alt)',
+        paperSunk: 'var(--paper-sunk)',
         ink: 'var(--ink)',
         ink2: 'var(--ink-2)',
         ink3: 'var(--ink-3)',
@@ -52,14 +58,14 @@ const config: Config = {
       },
       fontFamily: {
         display: ['var(--font-newsreader)', 'Newsreader', 'Georgia', 'Times New Roman', 'serif'],
-        serif: ['var(--font-source-serif)', '"Source Serif 4"', 'Georgia', 'serif'],
+        serif: ['var(--font-newsreader)', 'Newsreader', 'Georgia', 'Times New Roman', 'serif'],
         sans: ['var(--font-geist)', 'Geist', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['var(--font-geist-mono)', '"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        pixel: ['var(--font-geist-mono)', '"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        pixel: ['var(--font-pixelify)', '"Pixelify Sans"', 'var(--font-geist-mono)', 'monospace'],
       },
       maxWidth: {
-        reading: '65ch',
-        shell: '1248px',
+        reading: '67ch',
+        shell: '1240px',
       },
       spacing: {
         gutter: '24px',
@@ -72,9 +78,9 @@ const config: Config = {
         xslow: 'var(--dur-xslow)',
       },
       transitionTimingFunction: {
-        editorial: 'var(--ease-out)',
-        organic: 'var(--ease-organic)',
-        stepped: 'var(--ease-step)',
+        editorial: 'var(--ease-press)',
+        organic: 'var(--ease-press)',
+        stepped: 'var(--ease-steps)',
       },
     },
   },

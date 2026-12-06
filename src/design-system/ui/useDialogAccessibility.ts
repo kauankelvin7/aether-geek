@@ -11,6 +11,13 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+export interface DialogAccessibilityOptions {
+  open: boolean;
+  containerRef: RefObject<HTMLElement | null>;
+  onClose: () => void;
+  initialFocusRef?: RefObject<HTMLElement | null>;
+}
+
 /**
  * Hook acessível de diálogo/drawer (WCAG 2.2 AA):
  * - trava o foco (Tab / Shift+Tab) dentro do container
@@ -18,12 +25,24 @@ const FOCUSABLE_SELECTOR = [
  * - aplica `inert` no #app-shell de fundo
  * - restaura o foco ao elemento que abriu o diálogo ao fechar
  */
+export function useDialogAccessibility(options: DialogAccessibilityOptions): void;
 export function useDialogAccessibility(
   open: boolean,
   containerRef: RefObject<HTMLElement | null>,
   onClose: () => void,
   initialFocusRef?: RefObject<HTMLElement | null>,
+): void;
+export function useDialogAccessibility(
+  arg1: boolean | DialogAccessibilityOptions,
+  arg2?: RefObject<HTMLElement | null>,
+  arg3?: () => void,
+  arg4?: RefObject<HTMLElement | null>,
 ) {
+  const open = typeof arg1 === 'boolean' ? arg1 : arg1.open;
+  const containerRef = (typeof arg1 === 'boolean' ? arg2 : arg1.containerRef)!;
+  const onClose = (typeof arg1 === 'boolean' ? arg3 : arg1.onClose)!;
+  const initialFocusRef = typeof arg1 === 'boolean' ? arg4 : arg1.initialFocusRef;
+
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
