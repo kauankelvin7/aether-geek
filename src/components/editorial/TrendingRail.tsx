@@ -5,6 +5,7 @@ import React from 'react';
 import type { Article } from '@/lib/domain';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeKicker } from '@/lib/i18n/localize';
 
 /**
  * Trilha numerada "Em Alta" (Seção 5.4):
@@ -39,13 +40,13 @@ export function TrendingRail({ posts }: { posts: Article[] }) {
             <Link href={`/materia/${post.slug}`} className="group flex gap-3.5">
               <span
                 aria-hidden="true"
-                className="font-pixel text-[1.75rem] font-bold leading-none text-[var(--ember)]"
+                className="font-mono text-[1.45rem] font-semibold leading-none tracking-[-0.02em] text-[var(--ember)] tabular-nums"
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-[0.72rem] uppercase tracking-[0.06em] text-[var(--ink-3)]">
-                  {post.kicker ?? post.category}
+                  {localizeKicker(post.kicker, post.category, t)}
                 </span>
                 <span className="mt-1 block font-display text-[1.08rem] font-bold leading-snug text-[var(--ink)]">
                   <span className="headline-link">{post.title}</span>

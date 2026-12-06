@@ -38,6 +38,12 @@ export interface Dictionary {
     saved: string;
     cookies: string;
   };
+  categories: {
+    Games: string;
+    'Cinema & Séries': string;
+    Tech: string;
+    Reviews: string;
+  };
   ticker: {
     label: string;
     ariaLabel: string;
@@ -106,6 +112,8 @@ export interface Dictionary {
     endNewsletterKicker: string;
     endNewsletterTitle: string;
     endNewsletterDesc: string;
+    affiliateHeading: string;
+    affiliateDisclosure: string;
   };
   section: {
     kicker: string;
@@ -289,6 +297,12 @@ const ptBR: Dictionary = {
     saved: 'Minha lista (Salvos)',
     cookies: 'Política de Cookies',
   },
+  categories: {
+    Games: 'Games',
+    'Cinema & Séries': 'Cinema & Séries',
+    Tech: 'Tecnologia',
+    Reviews: 'Reviews',
+  },
   ticker: {
     label: 'EM PAUTA',
     ariaLabel: 'Em pauta agora',
@@ -362,6 +376,9 @@ const ptBR: Dictionary = {
     endNewsletterTitle: 'Gostou da leitura? Receba o resumo da semana.',
     endNewsletterDesc:
       'Uma curadoria editorial por semana com fontes primárias em games, cinema, séries e tecnologia. Sem spam.',
+    affiliateHeading: 'Onde encontrar',
+    affiliateDisclosure:
+      'Links de afiliado podem gerar comissão sem custo extra para você.',
   },
   section: {
     kicker: 'EDITORIA',
@@ -554,6 +571,12 @@ const en: Dictionary = {
     saved: 'My List (Saved)',
     cookies: 'Cookie Policy',
   },
+  categories: {
+    Games: 'Games',
+    'Cinema & Séries': 'Cinema & Series',
+    Tech: 'Tech',
+    Reviews: 'Reviews',
+  },
   ticker: {
     label: 'ON THE WIRE',
     ariaLabel: 'Featured stories ticker',
@@ -627,6 +650,9 @@ const en: Dictionary = {
     endNewsletterTitle: 'Enjoyed the read? Get the weekly briefing.',
     endNewsletterDesc:
       'One curated dispatch per week backed by primary sources in games, cinema, series, and tech. Zero spam.',
+    affiliateHeading: 'Where to buy',
+    affiliateDisclosure:
+      'Affiliate links may earn us a commission at no extra cost to you.',
   },
   section: {
     kicker: 'SECTION',
@@ -819,6 +845,12 @@ const es: Dictionary = {
     saved: 'Mi lista (Guardados)',
     cookies: 'Política de Cookies',
   },
+  categories: {
+    Games: 'Videojuegos',
+    'Cinema & Séries': 'Cine y Series',
+    Tech: 'Tecnología',
+    Reviews: 'Reseñas',
+  },
   ticker: {
     label: 'EN PAUTA',
     ariaLabel: 'Titulares destacados',
@@ -892,6 +924,9 @@ const es: Dictionary = {
     endNewsletterTitle: '¿Te gustó la lectura? Recibe el resumen semanal.',
     endNewsletterDesc:
       'Una selección editorial por semana con fuentes primarias de videojuegos, cine, series y tecnología. Cero spam.',
+    affiliateHeading: 'Dónde encontrarlo',
+    affiliateDisclosure:
+      'Los enlaces de afiliado pueden generar comisión sin costo adicional para ti.',
   },
   section: {
     kicker: 'SECCIÓN',

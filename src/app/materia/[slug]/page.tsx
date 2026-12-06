@@ -17,6 +17,7 @@ import { ReadingProgress } from '@/components/layout/ReadingProgress';
 import { Byline } from '@/components/editorial/Byline';
 import { ReviewScore } from '@/components/editorial/ReviewScore';
 import { ProsCons } from '@/components/editorial/ProsCons';
+import { AffiliateLinksRow } from '@/components/editorial/AffiliateLinksRow';
 import { SourcesBox } from '@/components/editorial/SourcesBox';
 import { CorrectionNotice } from '@/components/editorial/CorrectionNotice';
 import { BodyBlocks } from '@/components/editorial/BodyBlocks';
@@ -143,7 +144,7 @@ export default async function MateriaPage({
           </Link>
         </p>
 
-        <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
+        <h1 className="mt-3 font-display text-[var(--text-h1)] font-semibold leading-[1.05] tracking-[-0.025em] text-[var(--ink)]">
           {post.title}
         </h1>
 
@@ -207,7 +208,7 @@ export default async function MateriaPage({
           {bodySplit.chunks.map((chunk, idx) => (
             <div key={idx}>
               <div
-                className="article-body"
+                className={idx === 0 ? 'article-body article-body--lead' : 'article-body'}
                 dangerouslySetInnerHTML={{ __html: chunk }}
               />
               {idx < bodySplit.chunks.length - 1 ? (
@@ -238,6 +239,7 @@ export default async function MateriaPage({
                 {post.review.verdict}
               </p>
               <ProsCons pros={post.review.pros} cons={post.review.cons} />
+              <AffiliateLinksRow links={post.review.affiliateLinks ?? post.affiliateLinks} />
             </section>
           ) : null}
 

@@ -15,17 +15,20 @@ import {
   IconSearch,
   IconSliders,
 } from '@/design-system/icons';
-import { BrandLogo, Monogram } from '@/design-system/ui/Monogram';
+import { Monogram } from '@/design-system/ui/Monogram';
 import { Rule } from '@/design-system/ui/Rule';
 import ThemeToggle from '../ThemeToggle';
 import { SavedHeaderLink } from '../saved/SavedHeaderLink';
 import { CommandSearch } from './CommandSearch';
+import { MastheadBrand } from './MastheadBrand';
 import { MobileDrawer } from './MobileDrawer';
 
 interface MastheadHeaderProps {
   searchIndex: SearchItem[];
   editionNumber: number;
   editionIsoDate: string;
+  hasFormVideo?: boolean;
+  hasFormPoster?: boolean;
 }
 
 /**
@@ -39,6 +42,8 @@ export function MastheadHeader({
   searchIndex,
   editionNumber,
   editionIsoDate,
+  hasFormVideo = false,
+  hasFormPoster = false,
 }: MastheadHeaderProps) {
   const pathname = usePathname();
   const { t, locale, setPreferencesOpen } = useI18n();
@@ -189,16 +194,7 @@ export function MastheadHeader({
 
             <div className="flex min-w-0 flex-col items-center text-center">
               <Link href="/" aria-label={t.utility.homeAria} className="inline-flex items-center">
-                <BrandLogo
-                  monogramSize={48}
-                  className="hidden min-[768px]:inline-flex"
-                  wordmarkClassName="text-[var(--text-masthead)]"
-                />
-                <BrandLogo
-                  monogramSize={24}
-                  className="min-[768px]:hidden"
-                  wordmarkClassName="text-[1.15rem] min-[380px]:text-[1.35rem]"
-                />
+                <MastheadBrand hasFormVideo={hasFormVideo} hasFormPoster={hasFormPoster} />
               </Link>
               <p className="mt-1.5 hidden font-serif text-sm italic text-[var(--ink-2)] min-[768px]:block">
                 {t.siteTagline}

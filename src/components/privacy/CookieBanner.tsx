@@ -23,9 +23,9 @@ export function CookieBanner() {
     <aside
       id="cookie-consent-banner"
       aria-label={t.cookies.bannerTitle}
-      className="fixed inset-x-0 bottom-0 z-[80] p-3 sm:p-4"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] p-3 sm:p-4"
     >
-      <div className="surface-glass modal-surface-enter mx-auto max-w-5xl border border-[var(--ink)] px-4 py-4 sm:px-6">
+      <div className="surface-glass modal-surface-enter pointer-events-auto mx-auto max-w-5xl border border-[var(--ink)] px-4 py-4 sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--accent-editorial)]">

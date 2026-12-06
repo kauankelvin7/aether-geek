@@ -34,6 +34,13 @@ export interface MediaAsset {
   lqip?: string;
 }
 
+export interface AffiliateLink {
+  label: string;
+  url: string;
+  store: string;
+  priceHint?: string;
+}
+
 export interface ReviewData {
   score: number;
   subject?: string;
@@ -41,6 +48,7 @@ export interface ReviewData {
   verdict: string;
   pros: string[];
   cons: string[];
+  affiliateLinks?: AffiliateLink[];
 }
 
 export type BodyBlock =
@@ -94,6 +102,7 @@ export interface Article {
   sources: SourceItem[];
   corrections: CorrectionItem[];
   review?: ReviewData;
+  affiliateLinks?: AffiliateLink[];
   blocks?: BodyBlock[];
   contentHtml: string;
 }

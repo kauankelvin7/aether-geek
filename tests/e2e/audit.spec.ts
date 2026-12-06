@@ -188,37 +188,39 @@ test.describe('Aether Geek — Direção A: auditoria editorial, SEO e acessibil
 });
 
 test.describe('Aether Geek — Preferências: idioma inteligente, tema Papel/CRT, salvos, ticker e responsividade', () => {
-  test('seleção inteligente de idioma detecta sistema e permite alternar nas preferências com persistência', async ({
+  test('idioma padrão PT-BR na primeira carga e alternância persistente nas preferências (Auto/EN/ES)', async ({
     browser,
   }) => {
-    // 1. Auto-detecção em sistema en-US
+    // 1. Mesmo em navegador en-US, primeira carga abre em PT-BR por padrão (Bloco A.1)
     const enContext = await browser.newContext({ locale: 'en-US' });
     const enPage = await enContext.newPage();
     await enPage.goto('/');
-    await expect(enPage.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(enPage.getByText('ON THE WIRE')).toBeVisible();
+    await expect(enPage.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    await expect(enPage.getByText('EM PAUTA', { exact: true })).toBeVisible();
 
-    // 2. Alternar manualmente nas preferências para Español e confirmar persistência
-    const enMenu = enPage.getByRole('button', { name: /Open menu/i });
-    if (await enMenu.isVisible()) {
-      await enMenu.click();
+    // 2. Alternar nas preferências para Automático (detecta en-US) e depois para Español com persistência
+    const menuBtn = enPage.getByRole('button', { name: 'Abrir menu' });
+    if (await menuBtn.isVisible()) {
+      await menuBtn.click();
       await enPage
-        .getByRole('dialog', { name: /Open menu/i })
-        .getByRole('button', { name: /Preferences/i })
+        .getByRole('dialog', { name: 'Abrir menu' })
+        .getByRole('button', { name: /Preferências/i })
         .click();
     } else {
       await enPage
         .locator('#site-header')
-        .getByRole('button', { name: /Preferences/i })
+        .getByRole('button', { name: /Preferências/i })
         .first()
         .click();
     }
     const dialog = enPage.getByRole('dialog');
     await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Automático (idioma do sistema)' }).click();
+    await expect(enPage.locator('html')).toHaveAttribute('lang', 'en');
     await dialog.getByRole('button', { name: /Español/i }).click();
     await dialog.getByRole('button', { name: /Listo/i }).click();
     await expect(enPage.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(enPage.getByText('EN PAUTA')).toBeVisible();
+    await expect(enPage.getByText('EN PAUTA', { exact: true })).toBeVisible();
 
     await enPage.reload();
     await expect(enPage.locator('html')).toHaveAttribute('lang', 'es');

@@ -7,6 +7,7 @@ import { formatDate, scoreLabel } from '@/lib/format';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { IconPlay } from '@/design-system/icons';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeKicker } from '@/lib/i18n/localize';
 import PostCover from '../PostCover';
 import SaveButton from '../SaveButton';
 import type { StoryCardVariant } from '../skeletons';
@@ -32,7 +33,7 @@ export function StoryCard({
   headingAs,
 }: StoryCardProps) {
   const { locale, t } = useI18n();
-  const kickerText = post.kicker ?? post.category;
+  const kickerText = localizeKicker(post.kicker, post.category, t);
   const Heading = headingAs ?? (variant === 'lead' ? 'h1' : 'h3');
 
   if (variant === 'textOnly') {
@@ -97,7 +98,7 @@ export function StoryCard({
           </div>
           <div className="mt-4">
             <Kicker accent="ember">{kickerText}</Kicker>
-            <Heading className="mt-2.5 font-display text-[var(--text-h1)] font-black leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
+            <Heading className="mt-2.5 font-display text-[var(--text-h1)] font-semibold leading-[1.05] tracking-[-0.025em] text-[var(--ink)]">
               <span className="headline-link">{post.title}</span>
             </Heading>
             <p className="mt-3 max-w-reading font-serif text-[var(--text-lead)] leading-[1.5] text-[var(--ink-2)]">

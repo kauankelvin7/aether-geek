@@ -51,14 +51,14 @@ const config: Config = {
         onAccent: 'var(--on-ember)',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
-        serif: ['"Source Serif 4 Variable"', '"Source Serif 4"', 'Georgia', 'serif'],
-        sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        pixel: ['"Pixelify Sans"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['var(--font-newsreader)', 'Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+        serif: ['var(--font-source-serif)', '"Source Serif 4"', 'Georgia', 'serif'],
+        sans: ['var(--font-geist)', 'Geist', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', '"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        pixel: ['var(--font-geist-mono)', '"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
-        reading: '66ch',
+        reading: '65ch',
         shell: '1248px',
       },
       spacing: {

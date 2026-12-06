@@ -9,6 +9,7 @@ import { Kicker } from '@/design-system/ui/Kicker';
 import { EmptyState } from '@/design-system/ui/EmptyState';
 import { IconSearch } from '@/design-system/icons';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeCategory } from '@/lib/i18n/localize';
 
 export function SearchPageClient({
   index,
@@ -35,12 +36,13 @@ export function SearchPageClient({
   const grouped = useMemo(() => {
     const map = new Map<string, SearchItem[]>();
     for (const item of filtered) {
-      const list = map.get(item.category) ?? [];
+      const group = localizeCategory(item.category, t);
+      const list = map.get(group) ?? [];
       list.push(item);
-      map.set(item.category, list);
+      map.set(group, list);
     }
     return Array.from(map.entries());
-  }, [filtered]);
+  }, [filtered, t]);
 
   return (
     <div className="mt-6">

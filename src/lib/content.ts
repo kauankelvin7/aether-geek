@@ -24,6 +24,16 @@ export const CorrectionSchema = z.object({
   note: z.string().min(10),
 });
 
+export const AffiliateLinkSchema = z.object({
+  label: z.string().min(2),
+  url: z
+    .string()
+    .url()
+    .refine((u) => u.startsWith('https://'), 'Links de afiliado devem usar https://'),
+  store: z.string().min(2),
+  priceHint: z.string().min(1).optional(),
+});
+
 export const ReviewSchema = z.object({
   score: z.number().min(0).max(10),
   subject: z.string().min(2).optional(),
@@ -31,6 +41,7 @@ export const ReviewSchema = z.object({
   verdict: z.string().min(20),
   pros: z.array(z.string().min(3)).min(1),
   cons: z.array(z.string().min(3)).min(1),
+  affiliateLinks: z.array(AffiliateLinkSchema).optional(),
 });
 
 export const MediaAssetSchema = z.object({
@@ -91,6 +102,7 @@ export const PostSchema = z.object({
   sources: z.array(SourceSchema).min(1, 'Toda matéria exige ao menos 1 fonte primária'),
   corrections: z.array(CorrectionSchema).default([]),
   review: ReviewSchema.optional(),
+  affiliateLinks: z.array(AffiliateLinkSchema).optional(),
   blocks: z.array(BodyBlockSchema).optional(),
   contentHtml: z.string().min(200),
 });

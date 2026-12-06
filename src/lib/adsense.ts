@@ -82,6 +82,18 @@ export function isAdAllowedOnPath(pathname: string | null | undefined): boolean 
   );
 }
 
+/**
+ * Só renderiza <AdSlot /> quando há um Publisher ID válido configurado (Bloco A.2)
+ * e a rota atual não faz parte das páginas excluídas (legais/utilitárias).
+ */
+export function shouldRenderAdSlot(
+  pathname: string | null | undefined,
+  clientId: string | null,
+): boolean {
+  if (!clientId) return false;
+  return isAdAllowedOnPath(pathname);
+}
+
 export function getAdSenseClientId(): string | null {
   const raw = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim();
   if (!raw || !/^ca-pub-\d{10,}$/.test(raw)) return null;

@@ -1,13 +1,40 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
-import '@fontsource/playfair-display/700.css';
-import '@fontsource/playfair-display/900.css';
-import '@fontsource-variable/source-serif-4';
-import '@fontsource-variable/inter';
-import '@fontsource/pixelify-sans/600.css';
-import '@fontsource/pixelify-sans/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/700.css';
+import { Geist, Geist_Mono, Newsreader, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: 'variable',
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
+  display: 'swap',
+  variable: '--font-newsreader',
+});
+
+const sourceSerif4 = Source_Serif_4({
+  subsets: ['latin'],
+  weight: 'variable',
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
+  display: 'swap',
+  variable: '--font-source-serif',
+});
+
+const geist = Geist({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-geist',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-geist-mono',
+});
 
 import { SITE_URL, getHomeEdition, getSearchIndex } from '@/lib/content';
 import { safeJsonLd } from '@/lib/sanitize';
@@ -60,6 +87,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const edition = getHomeEdition();
   const searchIndex = getSearchIndex();
   const editionIsoDate = edition.lead?.publishedAt ?? '2026-12-05T09:00:00-03:00';
+  const hasFormVideo = fs.existsSync(
+    path.join(process.cwd(), 'public', 'brand', 'logo-form.webm'),
+  );
+  const hasFormPoster = fs.existsSync(
+    path.join(process.cwd(), 'public', 'brand', 'logo-form-poster.webp'),
+  );
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
@@ -72,7 +105,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${newsreader.variable} ${sourceSerif4.variable} ${geist.variable} ${geistMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_MODE_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -94,6 +131,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   searchIndex={searchIndex}
                   editionNumber={edition.editionNumber}
                   editionIsoDate={editionIsoDate}
+                  hasFormVideo={hasFormVideo}
+                  hasFormPoster={hasFormPoster}
                 />
                 <EmPautaTicker posts={edition.ticker} />
 

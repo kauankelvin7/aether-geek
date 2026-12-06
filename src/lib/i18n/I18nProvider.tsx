@@ -3,9 +3,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   DEFAULT_LOCALE,
+  DEFAULT_LOCALE_PREFERENCE,
   LOCALE_STORAGE_KEY,
   detectLocaleFromLanguages,
-  isSupportedLocale,
+  resolveInitialLocaleState,
   type Locale,
   type LocalePreference,
 } from './config';
@@ -14,7 +15,7 @@ import { DICTIONARIES, type Dictionary } from './dictionaries';
 export interface I18nContextValue {
   /** Idioma efetivo ativo no momento ('pt-BR' | 'en' | 'es'). */
   locale: Locale;
-  /** Preferência escolhida pelo usuário ('auto' ou idioma explícito). */
+  /** Preferência escolhida pelo usuário ('pt-BR' por padrão, 'en', 'es' ou 'auto'). */
   preference: LocalePreference;
   /** Idioma detectado a partir do sistema operacional/navegador. */
   systemLocale: Locale;
@@ -29,7 +30,7 @@ export interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue>({
   locale: DEFAULT_LOCALE,
-  preference: 'auto',
+  preference: DEFAULT_LOCALE_PREFERENCE,
   systemLocale: DEFAULT_LOCALE,
   t: DICTIONARIES[DEFAULT_LOCALE],
   setPreference: () => {},
@@ -43,7 +44,7 @@ export function useI18n() {
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [systemLocale, setSystemLocale] = useState<Locale>(DEFAULT_LOCALE);
-  const [preference, setPreferenceState] = useState<LocalePreference>('auto');
+  const [preference, setPreferenceState] = useState<LocalePreference>(DEFAULT_LOCALE_PREFERENCE);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
   useEffect(() => {
@@ -56,21 +57,15 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (isSupportedLocale(saved)) {
-        setPreferenceState(saved);
-        document.documentElement.lang = saved;
-        document.documentElement.dataset.locale = saved;
-        document.documentElement.dataset.localeSource = 'manual';
-      } else {
-        setPreferenceState('auto');
-        document.documentElement.lang = detected;
-        document.documentElement.dataset.locale = detected;
-        document.documentElement.dataset.localeSource = 'auto';
-      }
+      const resolved = resolveInitialLocaleState(saved, detected);
+      setPreferenceState(resolved.preference);
+      document.documentElement.lang = resolved.locale;
+      document.documentElement.dataset.locale = resolved.locale;
+      document.documentElement.dataset.localeSource = resolved.source;
     } catch {
-      document.documentElement.lang = detected;
-      document.documentElement.dataset.locale = detected;
-      document.documentElement.dataset.localeSource = 'auto';
+      document.documentElement.lang = DEFAULT_LOCALE;
+      document.documentElement.dataset.locale = DEFAULT_LOCALE;
+      document.documentElement.dataset.localeSource = 'default';
     }
   }, []);
 
@@ -79,11 +74,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       setPreferenceState(next);
       const effective = next === 'auto' ? systemLocale : next;
       try {
-        if (next === 'auto') {
-          window.localStorage.removeItem(LOCALE_STORAGE_KEY);
-        } else {
-          window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-        }
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
       } catch {
         // storage indisponível
       }

@@ -19,7 +19,7 @@ const ASCII_SIG = String.raw`
  */
 export default function Footer() {
   const { t } = useI18n();
-  const { setCookieModalOpen } = useConsent();
+  const { setCookieModalOpen, bannerVisible } = useConsent();
 
   const sections = [
     { slug: 'games', label: t.nav.games },
@@ -30,7 +30,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="site-footer" className="mt-20 bg-[var(--surface-paper)]">
+    <footer
+      id="site-footer"
+      className={`mt-20 bg-[var(--surface-paper)] ${bannerVisible ? 'pb-48 sm:pb-32' : ''}`}
+    >
       <div className="wrap">
         <Rule variant="double" />
       </div>
@@ -106,7 +109,10 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/cookies" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+              <Link
+                href="/cookies"
+                className="inline-flex min-h-[36px] items-center text-[var(--ink-2)] hover:text-[var(--ink)]"
+              >
                 {t.footer.cookiesLink}
               </Link>
             </li>

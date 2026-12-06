@@ -7,9 +7,8 @@ export interface KickerProps {
 }
 
 /**
- * Rótulo editorial curto em fonte pixel (Seção 5.2 / 5.4).
- * Regra estrita: mínimo 11px (usamos 12px/0.75rem), somente rótulos curtos,
- * nunca parágrafos. Brasa apenas quando for o destaque principal do bloco.
+ * Rótulo editorial curto em Geist Mono (Bloco B):
+ * 11px–12px, uppercase, tracking 0.08em e numerais tabulares.
  */
 export function Kicker({ children, accent = 'ember', className = '' }: KickerProps) {
   const colorClass =
@@ -21,7 +20,7 @@ export function Kicker({ children, accent = 'ember', className = '' }: KickerPro
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-pixel text-[0.75rem] font-semibold uppercase leading-none tracking-[0.06em] ${colorClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-medium uppercase leading-none tracking-[0.08em] tabular-nums ${colorClass} ${className}`}
     >
       {children}
     </span>

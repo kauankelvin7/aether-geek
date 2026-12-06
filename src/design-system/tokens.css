@@ -15,6 +15,7 @@
   --raw-hairline-light: rgba(0, 0, 0, 0.08);
   --raw-glass-light: rgba(249, 247, 242, 0.82);
   --raw-ember-light: #b3361a;
+  --raw-brand-accent: #d94e1f;
   --raw-moss-light: #1f6b4b;
 
   --raw-paper-dark: #101014;
@@ -36,6 +37,7 @@
   --ink-muted: var(--raw-ink-light-2);
   --ink-subtle: var(--raw-ink-light-3);
   --accent-editorial: var(--raw-ember-light);
+  --brand-accent: var(--raw-brand-accent);
   --rule-hairline: var(--raw-hairline-light);
   --glass-blur: blur(16px) saturate(140%);
 
@@ -86,26 +88,26 @@
   --space-12: calc(var(--u) * 12); /* 48px */
   --space-16: calc(var(--u) * 16); /* 64px */
 
-  /* Grid editorial (12 colunas, 1200–1280px, gutter 24px) */
+  /* Grid editorial (12 colunas, 1200–1280px, gutter 24px, medida máxima 65ch) */
   --container-max: 1248px;
   --gutter: 24px;
-  --measure: 66ch;
+  --measure: 65ch;
 
   /* Raios de borda — editorial puro com corte reto */
   --radius: 0px;
   --radius-none: 0px;
   --radius-control: 0px;
 
-  /* Escala tipográfica fluida (12, 14, 18, 22, 28, 36, 48, 64px) */
-  --text-xs: 0.75rem;                              /* 12px */
-  --text-sm: 0.875rem;                             /* 14px */
-  --text-body: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem); /* 18–20px */
-  --text-lead: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);  /* 20–22px */
-  --text-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.375rem);     /* 22px */
-  --text-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);       /* 28px */
-  --text-h2: clamp(1.65rem, 1.3rem + 1.4vw, 2.25rem);      /* 36px */
-  --text-h1: clamp(2rem, 1.45rem + 2.4vw, 3rem);           /* 48px */
-  --text-masthead: clamp(2.15rem, 1.4rem + 3.4vw, 4rem);   /* 64px */
+  /* Escala tipográfica editorial (Newsreader, Source Serif 4, Geist, Geist Mono) */
+  --text-xs: 0.75rem;                                          /* 12px */
+  --text-sm: 0.875rem;                                         /* 14px */
+  --text-body: clamp(1.125rem, 1.09rem + 0.14vw, 1.1875rem);   /* 18px–19px */
+  --text-lead: clamp(1.2rem, 1.12rem + 0.35vw, 1.375rem);      /* 19px–22px */
+  --text-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.4rem);           /* 20–22px */
+  --text-h3: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);         /* 23–30px */
+  --text-h2: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);         /* 28–38px */
+  --text-h1: clamp(2.25rem, 4.5vw, 3.75rem);                   /* 36–60px */
+  --text-masthead: clamp(2.15rem, 1.4rem + 3.2vw, 3.75rem);    /* 34–60px */
 
   /* Movimento — família suave (editorial), orgânica (Apple HIG < 250ms) e em passos (pixel) */
   --dur-fast: 120ms;

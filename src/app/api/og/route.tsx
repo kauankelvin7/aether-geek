@@ -48,12 +48,12 @@ export async function GET(request: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <svg width="48" height="48" viewBox="0 0 7 7" shapeRendering="crispEdges">
+            <svg width="48" height="48" viewBox="0 0 64 64">
+              <polygon points="34,5 50,5 41,15 29,15" fill="#D94E1F" />
               <path
                 fill="#14141A"
-                d="M0 2h6v1H0zM0 3h2v1H0zM0 4h5v1H0zM0 5h2v1H0zM0 6h6v1H0z"
+                d="M14 20h36l-4 7H22v7h22l-3.5 6.5H22v8.5h28l-4 7H14V20z"
               />
-              <rect x="4" y="0" width="2" height="1" fill="#B3361A" />
             </svg>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '36px', fontWeight: 900, letterSpacing: '-0.02em' }}>

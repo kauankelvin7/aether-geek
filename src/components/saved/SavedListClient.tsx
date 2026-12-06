@@ -11,6 +11,7 @@ import { Button } from '@/design-system/ui/Button';
 import { IconArrowRight, IconClose } from '@/design-system/icons';
 import { useToast } from '@/design-system/ui/Toast';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeKicker } from '@/lib/i18n/localize';
 import { useSavedArticles } from './useSavedArticles';
 
 export function SavedListClient({ posts }: { posts: Article[] }) {
@@ -68,7 +69,9 @@ export function SavedListClient({ posts }: { posts: Article[] }) {
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Kicker accent="ember">{post.kicker ?? post.category}</Kicker>
+                  <Kicker accent="ember">
+                    {localizeKicker(post.kicker, post.category, t)}
+                  </Kicker>
                   {post.review ? (
                     <span className="font-pixel text-xs font-bold text-[var(--accent-editorial)]">
                       {scoreLabel(post.review.score, locale)}/10

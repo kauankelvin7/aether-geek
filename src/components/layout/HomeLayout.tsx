@@ -13,6 +13,7 @@ import ReviewSpotlight from '../ReviewSpotlight';
 import LatestGrid from '../LatestGrid';
 import NewsletterForm from '../NewsletterForm';
 import { AdSlot } from '../ads/AdSlot';
+import { NewsletterTopographicBg } from '../fx/NewsletterTopographicBg';
 import { SkeletonRail, SkeletonReviewScore, SkeletonStoryCard } from '../skeletons';
 
 /**
@@ -166,13 +167,14 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
         </RevealBelowFold>
       ) : null}
 
-      {/* Zona 6 — Módulo de Newsletter acima do Footer (double opt-in, âncora estável Auto Ads) */}
+      {/* Zona 6 — Módulo de Newsletter acima do Footer (double opt-in + Topographic Flow ultra-sutil) */}
       <section
         id="newsletter-box"
         aria-labelledby="newsletter-titulo"
-        className="border-y-2 border-[var(--ink)] bg-[var(--surface-elevated)] px-5 py-8 sm:px-10 sm:py-10"
+        className="relative overflow-hidden border-y-2 border-[var(--ink)] bg-[var(--surface-elevated)] px-5 py-8 sm:px-10 sm:py-10"
       >
-        <div id="newsletter" className="mx-auto max-w-2xl">
+        <NewsletterTopographicBg />
+        <div id="newsletter" className="relative z-10 mx-auto max-w-2xl">
           <Kicker accent="ember">{t.home.newsletterKicker}</Kicker>
           <h2
             id="newsletter-titulo"

@@ -2,22 +2,25 @@
 
 import Link from 'next/link';
 import React, { useState } from 'react';
-import { Button } from '@/design-system/ui/Button';
 import { Input } from '@/design-system/ui/Input';
 import { NewsletterCoinSprite } from '@/design-system/sprites/PixelSprites';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { EditorialChromaticCta } from './fx/EditorialChromaticCta';
+import { PixelBurst } from './fx/PixelBurst';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
 
 /**
- * Newsletter editorial (Seção 6.2 / 7.1 item 9):
- * double opt-in, honeypot anti-bot, consentimento LGPD explícito e
- * sprite de moeda pixelada de 8 quadros em CSS steps(8) na confirmação.
+ * Newsletter editorial (Bloco D.1 + D.2):
+ * - CTA primário com ReactDrops ChromaticButton no desktop
+ * - Confirmação com micro-burst patch-gg/pixelfx (effect="achievement") na paleta da marca
+ * - Double opt-in, honeypot anti-bot e consentimento LGPD explícito
  */
 export default function NewsletterForm() {
   const { t } = useI18n();
   const [state, setState] = useState<State>('idle');
   const [message, setMessage] = useState('');
+  const [confirmBurst, setConfirmBurst] = useState(0);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,6 +40,7 @@ export default function NewsletterForm() {
       if (!res.ok) throw new Error(data.error ?? t.newsletter.errorFallback);
       setState('done');
       setMessage(data.message ?? t.newsletter.confirmedFallback);
+      setConfirmBurst((n) => n + 1);
     } catch (err) {
       setState('error');
       setMessage(err instanceof Error ? err.message : t.newsletter.errorFallback);
@@ -48,9 +52,12 @@ export default function NewsletterForm() {
       <div
         role="status"
         aria-live="polite"
-        className="flex items-center gap-4 border border-[var(--ink)] bg-[var(--paper-alt)] px-4 py-4"
+        className="relative flex items-center gap-4 border border-[var(--ink)] bg-[var(--surface-paper)] px-4 py-4"
       >
-        <NewsletterCoinSprite size={32} />
+        <div className="relative shrink-0">
+          <PixelBurst effect="achievement" trigger={confirmBurst} displaySize={64} />
+          <NewsletterCoinSprite size={32} />
+        </div>
         <div>
           <p className="font-sans text-sm font-bold text-[var(--ink)]">{message}</p>
           <p className="mt-0.5 font-sans text-xs leading-relaxed text-[var(--ink-2)]">
@@ -84,9 +91,9 @@ export default function NewsletterForm() {
           aria-hidden="true"
           className="hidden"
         />
-        <Button type="submit" variant="primary" disabled={state === 'sending'}>
+        <EditorialChromaticCta type="submit" disabled={state === 'sending'}>
           {state === 'sending' ? t.newsletter.sending : t.newsletter.submit}
-        </Button>
+        </EditorialChromaticCta>
       </div>
       <label className="flex items-start gap-2.5 font-sans text-xs leading-relaxed text-[var(--ink-2)]">
         <input

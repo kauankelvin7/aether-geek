@@ -7,6 +7,7 @@ import { partitionLatestStories } from '@/lib/editorial-rhythm';
 import { EmptyState } from '@/design-system/ui/EmptyState';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeKicker } from '@/lib/i18n/localize';
 import { StoryCard } from './editorial/StoryCard';
 import SaveButton from './SaveButton';
 
@@ -99,7 +100,9 @@ export default function LatestGrid({ posts, inFeedSlot }: LatestGridProps) {
                   {partition.briefs.map((brief) => (
                     <article key={brief.id} className="flex items-start justify-between gap-3 py-4 first:pt-1">
                       <Link href={`/materia/${brief.slug}`} className="group min-w-0 flex-1">
-                        <Kicker accent="muted">{brief.kicker ?? brief.category}</Kicker>
+                        <Kicker accent="muted">
+                          {localizeKicker(brief.kicker, brief.category, t)}
+                        </Kicker>
                         <h3 className="mt-1.5 font-display text-[1.125rem] font-bold leading-snug tracking-[-0.015em] text-[var(--ink)]">
                           <span className="headline-link">{brief.title}</span>
                         </h3>

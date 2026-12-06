@@ -334,28 +334,46 @@ svg {
   animation: skeleton-step-sweep 1.4s steps(8, end) infinite;
 }
 
+/* Tipografia editorial refinada (Bloco B): optical sizing e numerais tabulares */
+.font-display,
+.font-serif {
+  font-optical-sizing: auto;
+}
+
+.font-mono,
+.font-pixel {
+  font-variant-numeric: tabular-nums;
+}
+
 /* --------------------------------------------------------------------------
-   Corpo de matéria — Source Serif 4, 18–20px, line-height 1.6, 62–70ch (5.2)
+   Corpo de matéria — Source Serif 4, 18–19px, line-height 1.72, 65ch (Bloco B)
    -------------------------------------------------------------------------- */
 .article-body {
   font-family: theme(fontFamily.serif);
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.72;
   color: var(--ink);
   max-width: var(--measure);
+  font-optical-sizing: auto;
 }
 .article-body p {
-  margin: 0 0 1.25em;
+  margin: 0 0 1.3em;
 }
-.article-body p:first-of-type::first-letter {
+.article-body--lead > p:first-of-type::first-letter {
+  float: left;
   font-family: theme(fontFamily.display);
-  font-weight: 900;
+  font-size: 3.35em;
+  font-weight: 600;
+  line-height: 0.84;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  color: var(--ink-primary);
 }
 .article-body h2 {
   font-family: theme(fontFamily.display);
   font-size: var(--text-h3);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 1.85em 0 0.65em;
   padding-top: 0.75em;
@@ -365,8 +383,9 @@ svg {
 .article-body h3 {
   font-family: theme(fontFamily.display);
   font-size: var(--text-h4);
-  font-weight: 700;
-  line-height: 1.28;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   margin: 1.5em 0 0.5em;
   scroll-margin-top: 84px;
 }

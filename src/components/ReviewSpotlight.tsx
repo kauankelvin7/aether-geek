@@ -9,6 +9,8 @@ import { useI18n } from '@/lib/i18n/I18nProvider';
 import PostCover from './PostCover';
 import { ReviewScore } from './editorial/ReviewScore';
 import { ProsCons } from './editorial/ProsCons';
+import { AffiliateLinksRow } from './editorial/AffiliateLinksRow';
+import { EditorialChromaticCta } from './fx/EditorialChromaticCta';
 
 /**
  * Review da Semana em formato de caderno editorial (Seção 5.5):
@@ -59,16 +61,14 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
               {verdict}
             </p>
             <ProsCons pros={pros} cons={cons} />
+            <AffiliateLinksRow links={post.review.affiliateLinks ?? post.affiliateLinks} />
           </div>
 
           <div className="mt-6 border-t border-[var(--rule)] pt-4">
-            <Link
-              href={`/materia/${post.slug}`}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-[var(--on-ink)] transition-[background-color,transform] duration-[var(--dur-micro)] ease-[var(--ease-organic)] active:scale-[0.97] hover:bg-[var(--ink-2)]"
-            >
+            <EditorialChromaticCta href={`/materia/${post.slug}`}>
               {t.home.readFullReview}
               <IconArrowRight size={16} />
-            </Link>
+            </EditorialChromaticCta>
           </div>
         </div>
       </div>

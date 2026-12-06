@@ -9,6 +9,7 @@ import { IconArrowRight, IconClose, IconSearch } from '@/design-system/icons';
 import { EmptySearchSprite } from '@/design-system/sprites/PixelSprites';
 import { useDialogAccessibility } from '@/design-system/ui/useDialogAccessibility';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeCategory } from '@/lib/i18n/localize';
 
 interface CommandSearchProps {
   index: SearchItem[];
@@ -71,13 +72,13 @@ export function CommandSearch({ index, open, onOpenChange }: CommandSearchProps)
   const grouped = useMemo(() => {
     const map = new Map<string, SearchItem[]>();
     for (const item of filtered) {
-      const group = item.category;
+      const group = localizeCategory(item.category, t);
       const list = map.get(group) ?? [];
       list.push(item);
       map.set(group, list);
     }
     return Array.from(map.entries());
-  }, [filtered]);
+  }, [filtered, t]);
 
   const flatOrdered = useMemo(() => grouped.flatMap(([, items]) => items), [grouped]);
 

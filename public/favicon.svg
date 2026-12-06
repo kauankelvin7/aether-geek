@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" width="44" height="44" shape-rendering="crispEdges" role="img" aria-label="Éter Geek">
-  <rect width="11" height="11" fill="#F9F7F2"/>
-  <g transform="translate(2 2)">
-    <path fill="#14141A" d="M0 2h6v1H0zM0 3h2v1H0zM0 4h5v1H0zM0 5h2v1H0zM0 6h6v1H0z"/>
-    <rect x="4" y="0" width="2" height="1" fill="#B3361A"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Éter Geek">
+  <rect width="64" height="64" fill="#F9F7F2" />
+  <polygon points="34,7 50,7 41,17 29,17" fill="#D94E1F" />
+  <path fill="#14141A" d="M14 21h36l-4 7H22v6.5h22l-3.5 6.5H22v8h28l-4 7H14V21z" />
 </svg>

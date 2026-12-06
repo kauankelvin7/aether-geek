@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import type { Article } from '@/lib/domain';
 import { IconPause, IconPlay } from '@/design-system/icons';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { localizeKicker } from '@/lib/i18n/localize';
 import { TICKER_PAUSE_STORAGE_KEY } from './PreferencesModal';
 
 /**
@@ -82,7 +83,7 @@ export function EmPautaTicker({ posts }: { posts: Article[] }) {
                 aria-hidden={i >= posts.length}
               >
                 <span className="mr-2 font-mono text-[0.72rem] font-bold uppercase text-[var(--ink)]">
-                  {p.kicker ?? p.category}
+                  {localizeKicker(p.kicker, p.category, t)}
                 </span>
                 {p.title}
               </Link>

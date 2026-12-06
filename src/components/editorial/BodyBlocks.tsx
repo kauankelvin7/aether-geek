@@ -9,6 +9,7 @@ import { Gallery } from '../media/Gallery';
 import { EmbedFacade } from '../media/EmbedFacade';
 import { ReviewScore } from './ReviewScore';
 import { ProsCons } from './ProsCons';
+import { AffiliateLinksRow } from './AffiliateLinksRow';
 
 /**
  * Renderizador de blocos estruturados do corpo da matéria (Seção 9.2):
@@ -147,6 +148,7 @@ export function BodyBlocks({ blocks }: { blocks?: BodyBlock[] }) {
                 />
                 <p>{block.review.verdict}</p>
                 <ProsCons pros={block.review.pros} cons={block.review.cons} />
+                <AffiliateLinksRow links={block.review.affiliateLinks} />
               </div>
             );
           default:

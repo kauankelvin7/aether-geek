@@ -67,13 +67,13 @@ test.describe('Evolução Aether Geek — Auditoria Completa (P0, P1, P2, P3)', 
   test('P0.2: Consistência de i18n sem mistura PT/EN ao alternar idioma', async ({ page }) => {
     await page.goto('/');
 
-    // Em PT-BR padrão: marca Éter Geek e rótulos PT presentes, zero rótulo EN vazando
+    // Em PT-BR padrão: marca Éter Geek e rótulos PT presentes, zero rótulo EN vazando e zero caixa PUBLICIDADE sem ID
     await expect(page.locator('#site-header a[href="/"]:visible').first()).toContainText('Éter Geek');
     await expect(page.getByText('EM PAUTA', { exact: true })).toBeVisible();
     await expect(page.getByText('EDIÇÃO SEMANAL', { exact: true })).toBeVisible();
     await expect(page.getByText('METODOLOGIA', { exact: true })).toBeVisible();
     await expect(page.getByText('TRANSPARÊNCIA', { exact: true })).toBeVisible();
-    await expect(page.getByText('PUBLICIDADE', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('PUBLICIDADE', { exact: true })).toHaveCount(0);
     await expect(page.getByText('ON THE WIRE', { exact: true })).toHaveCount(0);
     await expect(page.getByText('ADVERTISEMENT', { exact: true })).toHaveCount(0);
 
@@ -101,10 +101,11 @@ test.describe('Evolução Aether Geek — Auditoria Completa (P0, P1, P2, P3)', 
     await expect(page.getByText('WEEKLY EDITION', { exact: true })).toBeVisible();
     await expect(page.getByText('METHODOLOGY', { exact: true })).toBeVisible();
     await expect(page.getByText('TRANSPARENCY', { exact: true })).toBeVisible();
-    await expect(page.getByText('ADVERTISEMENT', { exact: true }).first()).toBeVisible();
+    await expect(page.locator('#on-the-wire-ticker')).not.toContainText('Cinema & Séries');
     await expect(page.getByText('EDIÇÃO SEMANAL', { exact: true })).toHaveCount(0);
     await expect(page.getByText('BRIEFING DE SÁBADO', { exact: true })).toHaveCount(0);
     await expect(page.getByText('PUBLICIDADE', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('ADVERTISEMENT', { exact: true })).toHaveCount(0);
   });
 
   test('P1.1 + P2.1: Fluxo de Bookmark (toast, contador no header, reload e /salvos)', async ({
@@ -316,26 +317,12 @@ test.describe('Evolução Aether Geek — Auditoria Completa (P0, P1, P2, P3)', 
       await expect(page.locator(`${id} .ad-slot-wrapper`)).toHaveCount(0);
     }
 
-    // Slots previstos na Home com min-height reservado e <ins> visível antes do preenchimento
-    const homeMid = page.locator('[data-ad-placement="home-mid"]');
-    await expect(homeMid).toBeVisible();
-    const minHeight = await homeMid.locator('ins.adsbygoogle').evaluate((el) => {
-      const style = window.getComputedStyle(el);
-      return { display: style.display, minHeight: parseFloat(style.minHeight) };
-    });
-    expect(minHeight.display).not.toBe('none');
-    expect(minHeight.minHeight).toBeGreaterThanOrEqual(100);
+    // Sem NEXT_PUBLIC_ADSENSE_CLIENT_ID configurado, nenhum AdSlot vazio é exibido (Bloco A.2)
+    await expect(page.locator('.ad-slot-wrapper')).toHaveCount(0);
 
-    // Simular data-ad-status="unfilled" -> wrapper inteiro colapsa sem deixar PUBLICIDADE órfão
-    await homeMid.locator('ins.adsbygoogle').evaluate((el) => {
-      el.setAttribute('data-ad-status', 'unfilled');
-    });
-    await expect(homeMid).toBeHidden();
-
-    // Página de artigo: TOC (>= 3 H2s), In-Article slot, End slot, Newsletter CTA e Continue lendo
+    // Página de artigo: TOC (>= 3 H2s), Newsletter CTA, Continue lendo e zero AdSlot vazio sem ID
     await page.goto(`/materia/${REVIEW_SLUG}`);
-    await expect(page.locator('[data-ad-placement="in-article"]').first()).toBeVisible();
-    await expect(page.locator('[data-ad-placement="article-end"]')).toBeVisible();
+    await expect(page.locator('.ad-slot-wrapper')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Continue lendo' })).toBeVisible();
     await expect(page.locator('#article-end-newsletter-title')).toBeVisible();
     await expect(page.locator('nav[aria-label="Neste artigo"]').first()).toBeAttached();

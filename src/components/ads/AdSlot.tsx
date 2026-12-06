@@ -6,7 +6,7 @@ import {
   AD_SLOT_SPECS,
   getAdSenseClientId,
   getAdSenseSlotId,
-  isAdAllowedOnPath,
+  shouldRenderAdSlot,
   type AdPlacement,
 } from '@/lib/adsense';
 import { useI18n } from '@/lib/i18n/I18nProvider';
@@ -33,9 +33,9 @@ export function AdSlot({ placement, slotId, className = '' }: AdSlotProps) {
   const { consent } = useConsent();
   const pushedRef = useRef(false);
 
-  const allowed = isAdAllowedOnPath(pathname);
   const spec = AD_SLOT_SPECS[placement];
   const clientId = getAdSenseClientId();
+  const allowed = shouldRenderAdSlot(pathname, clientId);
   const resolvedSlot = slotId ?? getAdSenseSlotId(placement);
 
   useEffect(() => {
