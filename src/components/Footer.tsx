@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, Rss } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 import { EDITORIAS_LIST } from '@/lib/editorias';
 import { Rule } from '@/design-system/ui/Rule';
@@ -173,16 +173,40 @@ export default function Footer() {
 
         <div className="space-y-4">
           <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink)]">
-            ▸ Feed &amp; Preferências
+            ▸ Redes &amp; Preferências
           </h3>
           <ul className="space-y-2.5 font-sans text-sm">
             <li>
               <a
-                href="/rss.xml"
-                className="inline-flex items-center gap-2 text-[var(--ink-2)] hover:text-[var(--ink)]"
+                href={BRAND.socials.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[var(--ink-2)] hover:text-[var(--ink)]"
               >
-                <Rss size={14} aria-hidden="true" className="text-[var(--accent-editorial)]" />
-                Feed RSS completo
+                Instagram ({BRAND.socials.instagram.handle})
+                <ArrowUpRight size={13} aria-hidden="true" className="text-[var(--accent-editorial)]" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={BRAND.socials.linkedin.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[var(--ink-2)] hover:text-[var(--ink)]"
+              >
+                LinkedIn ({BRAND.socials.linkedin.handle})
+                <ArrowUpRight size={13} aria-hidden="true" className="text-[var(--accent-editorial)]" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={BRAND.socials.github.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[var(--ink-2)] hover:text-[var(--ink)]"
+              >
+                GitHub ({BRAND.socials.github.handle})
+                <ArrowUpRight size={13} aria-hidden="true" className="text-[var(--accent-editorial)]" />
               </a>
             </li>
             <li>
@@ -194,11 +218,6 @@ export default function Footer() {
               <Link href="/salvos" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
                 Matérias salvas
               </Link>
-            </li>
-            <li>
-              <a href="/sitemap.xml" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
-                Mapa do site (XML)
-              </a>
             </li>
           </ul>
 

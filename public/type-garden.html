@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Type Garden — Éter Geek Lab</title>
+<title>Type Garden — Éter Geek Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,700&family=Pixelify+Sans:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#F9F7F2;overflow:hidden;overscroll-behavior:none}
 a{color:#fff}
 a:hover{color:#FFB4A8}
 input[type=range]{accent-color:#FFFFFF}
@@ -20,7 +20,7 @@ html[data-touch] [data-tg="app"]{touch-action:none;top:var(--tg-top,0px)!importa
 [data-tg="coarse"]{display:none}
 @media (pointer:coarse){[data-tg="fine"]{display:none}[data-tg="coarse"]{display:inline}}
 [data-tg="sw"]:hover{transform:scale(1.15)!important}
-[data-tg="btn"]:hover{border-color:#FFFFFF!important;color:#FFFFFF!important}
+[data-tg="btn"]:hover{border-color:currentColor!important}
 .tg-hover-white:hover{border-color:#FFFFFF!important}
 .tg-hover-grey:hover{border-color:#8C8C8C!important}
 .tg-words-input:focus{border-color:#FFFFFF!important}
@@ -28,11 +28,11 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 @media (max-width:600px){
   [data-tg="bar"]{left:calc(16px + env(safe-area-inset-left))!important;right:calc(16px + env(safe-area-inset-right))!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;gap:10px!important}
   [data-tg="hints"]{gap:12px!important;font-size:11px}
-  [data-tg="ctrls"]{flex:1 1 100%;justify-content:space-between;gap:8px!important}
+  [data-tg="ctrls"]{flex:1 1 100%;justify-content:space-between;gap:6px!important;flex-wrap:wrap}
   [data-tg="pal"]{gap:4px!important}
   [data-tg="sw"]{--sw:clamp(13px,calc((100vw - 183px) / 10),22px);width:var(--sw)!important;height:var(--sw)!important}
   [data-tg="dot"]{width:calc(var(--sw) * .46)!important;height:calc(var(--sw) * .46)!important}
-  [data-tg="btn"]{padding:7px 11px!important}
+  [data-tg="btn"]{padding:6px 10px!important;font-size:11px!important}
 }
 @media (max-width:720px){
   [data-tg="poster"]{display:flex!important;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
@@ -51,39 +51,45 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 </style>
 </head>
 <body>
-<div id="tg-app" data-tg="app" style="position:fixed;inset:0;background:#000000;cursor:text;font-family:'DM Mono',ui-monospace,monospace">
+<div id="tg-app" data-tg="app" style="position:fixed;inset:0;background:#F9F7F2;cursor:text;font-family:'DM Mono',ui-monospace,monospace">
   <canvas id="tg-cv" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
   <div id="tg-peers" data-tg="peers" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4;display:block"></div>
-  <input id="tg-inp" data-tg="input" aria-label="Type to grow a garden" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" style="position:fixed;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;font-size:16px;color:transparent;background:transparent;caret-color:transparent;pointer-events:none">
+  <input id="tg-inp" data-tg="input" aria-label="Digite para cultivar um jardim tipográfico" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" style="position:fixed;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;font-size:16px;color:transparent;background:transparent;caret-color:transparent;pointer-events:none">
 
-  <div id="tg-modes" data-tg="modes" style="position:absolute;top:16px;right:16px;z-index:5;display:flex;gap:4px;padding:4px;border:1px solid #2A2A2A;border-radius:999px;background:#000"></div>
+  <div id="tg-modes" data-tg="modes" style="position:absolute;top:16px;right:16px;z-index:5;display:flex;gap:4px;padding:4px;border:1px solid #2A2A2A;border-radius:999px;background:#14141A"></div>
 
-  <div id="tg-bar" data-tg="bar" style="position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:0.04em;color:#FFFFFF;opacity:0.6">
-    <div data-tg="hints" style="display:flex;gap:20px;flex-wrap:wrap">
+  <div id="tg-bar" data-tg="bar" style="position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;letter-spacing:0.04em;color:#14141A;opacity:0.78">
+    <div data-tg="hints" style="display:flex;gap:18px;flex-wrap:wrap">
       <span data-tg="fine">type to grow</span><span data-tg="coarse">tap to type</span>
       <span>space cuts</span>
       <span data-tg="fine">backspace withers</span><span data-tg="coarse">&#x232B; withers</span>
       <span data-tg="fine">enter clears</span><span data-tg="coarse">return clears</span>
       <span data-tg="count"></span>
     </div>
-    <div data-tg="ctrls" style="display:flex;gap:8px;align-items:center">
-      <div id="tg-pal-bar" data-tg="pal" style="display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid #3A3A3A;border-radius:999px;background:#000000"></div>
-      <button id="tg-save-png" type="button" data-tg="btn" style="background:transparent;border:1px solid #3A3A3A;color:#BDBDBD;font:inherit;padding:8px 14px;border-radius:999px;cursor:pointer">PNG</button>
-      <button id="tg-save-svg" type="button" data-tg="btn" style="background:transparent;border:1px solid #3A3A3A;color:#BDBDBD;font:inherit;padding:8px 14px;border-radius:999px;cursor:pointer">SVG</button>
+    <div data-tg="ctrls" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div id="tg-font-bar" style="display:flex;gap:3px;align-items:center;padding:3px;border:1px solid #8A867C;border-radius:999px"></div>
+      <div id="tg-pal-bar" data-tg="pal" style="display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid #8A867C;border-radius:999px;background:#F9F7F2"></div>
+      <button id="tg-save-png" type="button" data-tg="btn" style="background:transparent;border:1px solid #8A867C;color:inherit;font:inherit;padding:7px 13px;border-radius:999px;cursor:pointer">PNG</button>
+      <button id="tg-save-svg" type="button" data-tg="btn" style="background:transparent;border:1px solid #8A867C;color:inherit;font:inherit;padding:7px 13px;border-radius:999px;cursor:pointer">SVG</button>
     </div>
   </div>
 
   <div id="tg-poster" data-tg="poster" style="display:none;position:absolute;inset:0;grid-template-columns:minmax(280px,340px) minmax(0,1fr);background:#000;cursor:default;color:#EDEDED;font-size:12px;letter-spacing:0.03em">
-    <div data-tg="panel" style="border-right:1px solid #1E1E1E;overflow-y:auto;overflow-x:hidden;padding:24px 22px 32px;display:flex;flex-direction:column;gap:26px;background:#0A0A0A">
+    <div data-tg="panel" style="border-right:1px solid #1E1E1E;overflow-y:auto;overflow-x:hidden;padding:24px 22px 32px;display:flex;flex-direction:column;gap:24px;background:#0A0A0A">
       <div style="display:flex;flex-direction:column;gap:4px">
-        <div style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:26px;letter-spacing:0;color:#FFFFFF">Poster</div>
+        <div style="font-family:'Newsreader','Playfair Display',Georgia,serif;font-weight:700;font-size:26px;letter-spacing:0;color:#FFFFFF">Poster · Éter Geek</div>
         <div id="tg-info-label" style="color:#8C8C8C">1:1 &middot; 3s loop &middot; 30 fps</div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px">
         <label for="tg-words" style="color:#8C8C8C;text-transform:uppercase;font-size:11px;letter-spacing:0.08em">Words</label>
-        <input id="tg-words" class="tg-words-input" value="in bloom" spellcheck="false" style="background:#000;border:1px solid #2A2A2A;border-radius:10px;color:#FFFFFF;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:22px;padding:10px 12px;outline:none">
+        <input id="tg-words" class="tg-words-input" value="Éter Geek" spellcheck="false" style="background:#000;border:1px solid #2A2A2A;border-radius:10px;color:#FFFFFF;font-family:'Newsreader','Playfair Display',Georgia,serif;font-weight:700;font-size:22px;padding:10px 12px;outline:none">
         <button id="tg-regrow" type="button" class="tg-hover-white" style="align-self:flex-start;background:transparent;border:1px solid #2A2A2A;color:#EDEDED;font:inherit;padding:8px 12px;border-radius:999px;cursor:pointer">Regrow garden</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="color:#8C8C8C;text-transform:uppercase;font-size:11px;letter-spacing:0.08em">Typeface</div>
+        <div id="tg-font-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px">
@@ -124,6 +130,8 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         peers: document.getElementById('tg-peers'),
         modes: document.getElementById('tg-modes'),
         bar: document.getElementById('tg-bar'),
+        fontBar: document.getElementById('tg-font-bar'),
+        fontGrid: document.getElementById('tg-font-grid'),
         palBar: document.getElementById('tg-pal-bar'),
         savePng: document.getElementById('tg-save-png'),
         saveSvg: document.getElementById('tg-save-svg'),
@@ -139,14 +147,23 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
       };
 
       this.props = { boil: true, recoil: 20, density: 1, showHint: true };
-      this.LIVE = { url: '', key: '' }; // optional Supabase project URL + publishable key
+      this.LIVE = { url: '', key: '' };
       this.FLOWERS = ['iris', 'fern', 'poppy', 'tulip', 'violet', 'clover', 'daisy', 'lilac', 'aster', 'peony', 'sorrel', 'yarrow', 'thistle', 'bluebell', 'foxglove', 'primrose'];
-      this.TINTS = ['#FF8A00', '#E63CFF', '#7FD18B', '#9FB4FF', '#FFB7C5', '#FFE2B8', '#2FB8A6', '#FFD23F'];
+      this.TINTS = ['#E8683F', '#7CFFB2', '#FF8A00', '#9FB4FF', '#FFB7C5', '#FFE2B8', '#2FB8A6', '#FFD23F'];
       this.SENT = String.fromCharCode(0x200b);
-      this.F = '"Playfair Display",Georgia,serif';
-      this.C = { red: '#FF1400', blue: '#3257FF', line: '#FFB4A8', text: '#FFFFFF', vein: '#000000' };
+
+      // Tipografias autorais (Éter Geek Newsreader + Playfair clássico + Pixelify 8-bit)
+      this.FONTS = [
+        { id: 'newsreader', label: 'Newsreader', short: 'News', css: '"Newsreader","Playfair Display",Georgia,serif', gfont: 'Newsreader:opsz,wght@6..72,700' },
+        { id: 'playfair', label: 'Playfair', short: 'Play', css: '"Playfair Display",Georgia,serif', gfont: 'Playfair+Display:wght@700' },
+        { id: 'pixel', label: 'Pixel 8-bit', short: '8-bit', css: '"Pixelify Sans",monospace', gfont: 'Pixelify+Sans:wght@700' }
+      ];
+      this.F = this.FONTS[0].css;
+
+      this.C = { red: '#B3361A', blue: '#1F6B4B', line: '#F7CDC0', text: '#14141A', vein: '#F9F7F2' };
       this.PRESETS = [
         { id: 'breathe', label: 'Breathe', sub: 'Slow sway · 3s', T: 3000 },
+        { id: 'cartridge', label: 'Prensa 8-bit', sub: 'Stepped 12fps · 5s', T: 5000 },
         { id: 'grow', label: 'Grow & wither', sub: 'Bloom, then back · 6s', T: 6000 },
         { id: 'typed', label: 'Typed', sub: 'Type, cut, repeat · 5s', T: 5000 },
         { id: 'wind', label: 'Gust', sub: 'Wind sweeps through · 4s', T: 4000 },
@@ -156,23 +173,29 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
       ];
       // name, background, flower, stem & leaf, flower line, type
       this.PAL = [
+        ['Éter Papel', '#F9F7F2', '#B3361A', '#1F6B4B', '#F7CDC0', '#14141A'],
+        ['Éter CRT', '#101014', '#E8683F', '#7CFFB2', '#FFD5C7', '#EDE8DC'],
         ['Rose noir', '#000000', '#FF1400', '#3257FF', '#FFB4A8', '#FFFFFF'],
-        ['Paper', '#F3EEE4', '#FF3B1F', '#1C2B8F', '#FFD2C4', '#111111'],
         ['Midnight', '#0D1B4C', '#FF5A4E', '#9FB4FF', '#FFD6CF', '#FFFFFF'],
         ['Citrus', '#0E1A12', '#FF8A00', '#1FA463', '#FFE2B8', '#FFF6E8'],
         ['Orchid', '#140A1F', '#E63CFF', '#2FB8A6', '#F9D1FF', '#FFFFFF'],
         ['Moss', '#133A2A', '#FFB7C5', '#7FD18B', '#FFFFFF', '#F6F1E7'],
         ['Tomato', '#FF1400', '#FFF1E0', '#0B0B0B', '#FF1400', '#000000'],
         ['Butter', '#FFE9A8', '#E4002B', '#0F5132', '#FFC2C2', '#1A1A1A'],
-        ['Blush', '#FAD4D8', '#C8102E', '#274690', '#FFE3E6', '#1A1A1A'],
         ['Mono', '#000000', '#F2F2F2', '#6E6E6E', '#000000', '#FFFFFF']
       ];
-      this.state = { mode: 'type', preset: 'breathe', palette: 0, text: 'in bloom', seed: 7, status: '', busy: false };
+      this.state = { mode: 'type', preset: 'breathe', palette: 0, font: 0, text: 'Éter Geek', seed: 19, status: '', busy: false };
       this._gl = null;
     }
 
     setState(patch, cb) {
       Object.assign(this.state, patch);
+      const fo = this.FONTS[this.state.font] || this.FONTS[0];
+      if (this.F !== fo.css) {
+        this.F = fo.css;
+        this.cache = {};
+        if (this.g) this.layout(true);
+      }
       this.renderUI();
       if (cb) cb();
     }
@@ -229,6 +252,33 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         return { id, el: b };
       });
 
+      // Type-bar typeface selector
+      this._fontBarBtns = this.FONTS.map((fo, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = fo.short;
+        b.title = fo.label;
+        b.style.cssText = 'border:0;border-radius:999px;padding:4px 9px;font:inherit;font-size:11px;cursor:pointer';
+        b.addEventListener('click', e => {
+          e.stopPropagation();
+          this.upd({ font: i });
+          this.refocus();
+        });
+        d.fontBar.appendChild(b);
+        return b;
+      });
+
+      // Poster typeface grid
+      this._fontGridBtns = this.FONTS.map((fo, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.cssText = 'padding:8px 6px;border-radius:10px;font:inherit;font-size:11px;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px';
+        b.innerHTML = `<span style="font-family:${fo.css};font-weight:700;font-size:16px">Ég</span><span style="color:#8C8C8C;font-size:10px">${fo.short}</span>`;
+        b.addEventListener('click', () => this.upd({ font: i }));
+        d.fontGrid.appendChild(b);
+        return b;
+      });
+
       // Type-bar palette swatches
       this._barSwatches = this.PAL.map((p, i) => {
         const b = document.createElement('button');
@@ -271,7 +321,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
           `<span style="display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;background:${p[1]}">` +
             `<span style="width:18px;height:18px;border-radius:50%;background:${p[2]}"></span>` +
             `<span style="width:12px;height:12px;border-radius:50%;background:${p[3]};margin-left:-4px"></span>` +
-            `<span style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:18px;color:${p[5]};margin-left:8px">Aa</span>` +
+            `<span style="font-family:'Newsreader','Playfair Display',Georgia,serif;font-weight:700;font-size:18px;color:${p[5]};margin-left:8px">Ég</span>` +
           `</span>` +
           `<span style="padding:0 4px">${p[0]}</span>`;
         b.addEventListener('click', e => {
@@ -310,10 +360,26 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         }
       }
 
+      if (this._fontBarBtns) {
+        this._fontBarBtns.forEach((el, i) => {
+          const active = s.font === i;
+          el.style.background = active ? pal.C.text : 'transparent';
+          el.style.color = active ? pal.bg : pal.C.text;
+        });
+      }
+
+      if (this._fontGridBtns) {
+        this._fontGridBtns.forEach((el, i) => {
+          const active = s.font === i;
+          el.style.background = active ? '#161616' : 'transparent';
+          el.style.border = `1px solid ${active ? '#FFFFFF' : '#2A2A2A'}`;
+        });
+      }
+
       if (this._barSwatches) {
         this._barSwatches.forEach((el, i) => {
           const p = this.PAL[i], active = s.palette === i;
-          const ring = active ? pal.C.text : (p[1] === pal.bg ? '#3A3A3A' : 'transparent');
+          const ring = active ? pal.C.text : (p[1] === pal.bg ? '#8A867C' : 'transparent');
           el.style.border = `1.5px solid ${ring}`;
           el.style.transform = `scale(${active ? 1.1 : 1})`;
         });
@@ -333,7 +399,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         });
       }
 
-      d.infoLabel.textContent = `1:1 · ${pr.T / 1000}s loop · 30 fps`;
+      d.infoLabel.textContent = `1:1 · ${pr.T / 1000}s loop · ${pr.id === 'cartridge' ? '12 fps stepped' : '30 fps'}`;
       if (document.activeElement !== d.words && d.words.value !== s.text) {
         d.words.value = s.text;
       }
@@ -359,7 +425,6 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
       this.onMove = e => { this.mx = e.clientX; this.my = e.clientY; };
       this.onLeave = () => { this.mx = null; };
       window.addEventListener('pointermove', this.onMove);
-      // ---------- phone ----------
       this.touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
       if (this.touch) document.documentElement.setAttribute('data-touch', '');
       this.ptype = 'mouse';
@@ -384,7 +449,11 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
       }
       this.peers = new Map(); this.gifts = []; this.liveInit();
       document.addEventListener('pointerleave', this.onLeave);
-      if (document.fonts) document.fonts.load(`700 100px ${this.F}`).then(() => { this.cache = {}; this.layout(); this.buildPoster(); }).catch(() => {});
+      if (document.fonts) {
+        Promise.all(this.FONTS.map(fo => document.fonts.load(`700 100px ${fo.css}`)))
+          .then(() => { this.cache = {}; this.layout(); this.buildPoster(); })
+          .catch(() => {});
+      }
       this.vmime = typeof MediaRecorder !== 'undefined' ? ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) : null;
       this.buildPoster();
       const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(); };
@@ -739,12 +808,13 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
     liveRose(g) {
       if (!g || typeof g.x !== 'number' || typeof g.y !== 'number') return;
       const r = this.rng((g.s | 0) || 1);
+      const sp = r() < 0.55 ? 'rose' : r() < 0.8 ? 'lily' : 'pixel';
       this.gifts.push({ x: Math.min(1, Math.max(0, g.x)), y: Math.min(1, Math.max(0, g.y)), t0: performance.now(), rot: (r() - 0.5) * 0.8,
-        e: { ph1: r() * 6.283, ph2: r() * 6.283, turns: 1.4 + r() * 0.5 } });
+        e: { ph1: r() * 6.283, ph2: r() * 6.283, turns: 1.4 + r() * 0.5, species: sp } });
       if (this.gifts.length > 14) this.gifts.shift();
     }
 
-    // ---------- phone: keyboard + visible area ----------
+    // ---------- phone ----------
     syncVV() {
       const vv = this.vv; if (!vv) return;
       const w = Math.round(vv.width);
@@ -824,7 +894,11 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
     // ---------- growth ----------
     wordParams(ws) {
       const r = this.rng(ws * 7 + 13), dens = this.props.density ?? 1;
-      return { roseP: 0.3 + r() * 0.3, leafy: (0.6 + r() * 0.8) * dens, dens, lean: (r() - 0.5) * 0.6, big: 0.85 + r() * 0.45, curvy: 0.8 + r() * 0.6, bridgeP: Math.min(0.95, (0.45 + r() * 0.35) * dens), w: 0.5 };
+      return { roseP: 0.34 + r() * 0.28, leafy: (0.6 + r() * 0.8) * dens, dens, lean: (r() - 0.5) * 0.6, big: 0.85 + r() * 0.45, curvy: 0.8 + r() * 0.6, bridgeP: Math.min(0.95, (0.45 + r() * 0.35) * dens), w: 0.5 };
+    }
+    pickSpecies(r) {
+      const v = r();
+      return v < 0.52 ? 'rose' : v < 0.78 ? 'lily' : 'pixel';
     }
     grow(r, E, nid, p, o) {
       const tip = o.tip || (r() < p.roseP ? 'rose' : r() < 0.45 ? 'fan' : r() < 0.6 ? 'leaf' : 'curl');
@@ -846,8 +920,9 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         const R = (0.13 + r() * 0.15) * p.big * (o.depth ? 0.75 : 1);
         const over = tp[1] > -0.78 && tp[1] < 0.05 && Math.abs(tp[0]) < p.w * 0.5;
         const layer = over ? (r() < 0.22 ? 1 : 0) : (r() < 0.6 ? 1 : tl);
-        E.push({ t: 'rose', id: nid(), x: tp[0], y: tp[1], R, rot: (r() - 0.5) * 1.0, ph1: r() * 6.28, ph2: r() * 6.28, turns: 1.8 + r() * 1, layer, d0: td });
-        if (r() < 0.2) { const oo = ta + (r() < 0.5 ? 1 : -1) * 1.3; E.push({ t: 'rose', id: nid(), x: tp[0] + Math.cos(oo) * R * 1.4, y: tp[1] + Math.sin(oo) * R * 1.4, R: R * (0.6 + r() * 0.3), rot: (r() - 0.5) * 1.2, ph1: r() * 6.28, ph2: r() * 6.28, turns: 1.8 + r(), layer, d0: td + 120 }); }
+        const species = this.pickSpecies(r);
+        E.push({ t: 'rose', species, id: nid(), x: tp[0], y: tp[1], R, rot: (r() - 0.5) * 1.0, ph1: r() * 6.28, ph2: r() * 6.28, turns: 1.8 + r() * 1, layer, d0: td });
+        if (r() < 0.2) { const oo = ta + (r() < 0.5 ? 1 : -1) * 1.3; E.push({ t: 'rose', species: this.pickSpecies(r), id: nid(), x: tp[0] + Math.cos(oo) * R * 1.4, y: tp[1] + Math.sin(oo) * R * 1.4, R: R * (0.6 + r() * 0.3), rot: (r() - 0.5) * 1.2, ph1: r() * 6.28, ph2: r() * 6.28, turns: 1.8 + r(), layer, d0: td + 120 }); }
       } else if (tip === 'fan') {
         const spread = 0.6 + r() * 0.3;
         for (let j = 0; j < 2; j++) E.push({ t: 'leaf', id: nid(), x: tp[0], y: tp[1], a: ta + (j - 0.5) * spread, L: 0.2 + r() * 0.2, bend: (j - 0.5) * 0.8, layer: tl, d0: td + j * 60 });
@@ -918,6 +993,71 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
       B.fill([base, ...s1.slice(1, N), tip, tip, ...s2.slice(1, N).reverse(), base], this.cc.blue);
       if (L > 6) { const v = []; for (let i = 0; i <= 8; i++) v.push(ax(0.08 + 0.72 * i / 8)); B.stroke(v, this.cc.vein, Math.max(0.8, L * 0.03)); }
     }
+
+    // ---------- 3 Espécies de Flores Éter Geek (Rosa, Lírio Estelar, Flor Pixel 8-bit) ----------
+    lily(B, cx, cy, R, rot, e, a, tl) {
+      const sc = this.spr(a / 1000, 7, 13);
+      if (sc <= 0.02 || R < 3) return;
+      const offX = tl ? tl[0] * R * 0.2 : 0, offY = tl ? tl[1] * R * 0.2 : 0;
+      const petals = 5, lw = Math.max(0.8, R * 0.045);
+      for (let i = 0; i < petals; i++) {
+        const ang = rot + (i / petals) * Math.PI * 2 + e.ph1 * 0.3;
+        const ca = Math.cos(ang), sa = Math.sin(ang), px = -sa, py = ca;
+        const L = R * 1.18 * sc, W = R * 0.34 * sc;
+        const pts = [];
+        for (let k = 0; k <= 12; k++) {
+          const u = k / 12, w = W * Math.sin(Math.PI * Math.pow(u, 0.72));
+          pts.push([cx + offX + ca * u * L + px * w, cy + offY + sa * u * L + py * w]);
+        }
+        for (let k = 12; k >= 0; k--) {
+          const u = k / 12, w = W * Math.sin(Math.PI * Math.pow(u, 0.72));
+          pts.push([cx + offX + ca * u * L - px * w, cy + offY + sa * u * L - py * w]);
+        }
+        B.fill(pts, this.cc.red);
+        if (R >= 10) {
+          B.stroke([[cx + offX, cy + offY], [cx + offX + ca * L * 0.76, cy + offY + sa * L * 0.76]], this.cc.line, lw * 0.85);
+        }
+      }
+      // Estame central
+      const core = [];
+      for (let k = 0; k < 12; k++) {
+        const th = (k / 12) * Math.PI * 2;
+        core.push([cx + offX + Math.cos(th) * R * 0.2 * sc, cy + offY + Math.sin(th) * R * 0.2 * sc]);
+      }
+      B.fill(core, this.cc.line);
+    }
+
+    pixelBloom(B, cx, cy, R, e, a, tl) {
+      const sc = Math.min(1, this.eo(a / 360));
+      if (sc <= 0.1 || R < 3) return;
+      // Grade 7x7 de blocos 8-bit nítidos (pétalas = 1, centro = 2)
+      const grid = [
+        '0011100',
+        '0111110',
+        '1112111',
+        '1122211',
+        '1112111',
+        '0111110',
+        '0011100'
+      ];
+      const cell = Math.max(2, Math.round((R * 2.0 * sc) / 7));
+      const ox = Math.round(cx + (tl ? tl[0] * R * 0.15 : 0) - (7 * cell) / 2);
+      const oy = Math.round(cy + (tl ? tl[1] * R * 0.15 : 0) - (7 * cell) / 2);
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const ch = grid[r][c];
+          if (ch === '0') continue;
+          B.rect(ox + c * cell, oy + r * cell, cell, cell, ch === '2' ? this.cc.line : this.cc.red);
+        }
+      }
+    }
+
+    bloom(B, cx, cy, R, rot, e, a, tl) {
+      if (e.species === 'lily') return this.lily(B, cx, cy, R, rot, e, a, tl);
+      if (e.species === 'pixel') return this.pixelBloom(B, cx, cy, R, e, a, tl);
+      return this.rose(B, cx, cy, R, rot, e, a, tl);
+    }
+
     rose(B, cx, cy, R, rot, e, a, tl) {
       const cr = Math.cos(rot), sr = Math.sin(rot);
       const tm = tl ? Math.hypot(tl[0], tl[1]) : 0, ux = tm ? tl[0] / tm : 0, uy = tm ? tl[1] / tm : 0, sq = -0.28 * tm;
@@ -993,13 +1133,13 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         for (const gf of this.gifts) {
           const age = now - gf.t0, w = 1 - this.eo((age - (LIFE - 2200)) / 2200);
           g.globalAlpha = Math.max(0, w);
-          this.rose(B, gf.x * this.W, gf.y * this.H + (1 - w) * this.Sd * 0.3, this.Sd * 0.24 * (0.65 + 0.35 * w), gf.rot + (1 - w) * 0.6, gf.e, age, null);
+          this.bloom(B, gf.x * this.W, gf.y * this.H + (1 - w) * this.Sd * 0.3, this.Sd * 0.24 * (0.65 + 0.35 * w), gf.rot + (1 - w) * 0.6, gf.e, age, null);
         }
         g.globalAlpha = 1;
       }
       if (caret) {
         const S = this.Sd, on = now - this.lastKey < 500 || Math.floor(now / 530) % 2 === 0, hf = this.eo((now - this.t0) / 600);
-        if (on && hf > 0) { const h = 0.8 * S * hf, w = Math.max(2, S * 0.03); B.rect(this.cx - w / 2, this.cy - h / 2, w, h, st.C.text); }
+        if (on && hf > 0) { const h = 0.8 * S * hf, w = Math.max(2, S * 0.03); B.rect(this.cx - w / 2, this.cy - h / 2, w, h, st.C.red); }
       }
     }
     render(B, now, st) {
@@ -1074,7 +1214,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         if (kk <= 0.001) return;
         const p = wx(e.x, e.y), tl = st.face ? this.faceTurn(e, p[0], p[1]) : null;
         if ((st.face || st.perchOn) && !l.dead && a > 700) this.perch.push({ id: e.id, x: p[0], y: p[1], R: e.R * S * kk });
-        this.rose(B, p[0], p[1], e.R * S * kk, e.rot + j[2] + rw + (tl ? tl[0] * 0.22 : 0), e, a, tl);
+        this.bloom(B, p[0], p[1], e.R * S * kk, e.rot + j[2] + rw + (tl ? tl[0] * 0.22 : 0), e, a, tl);
       }
     }
 
@@ -1092,8 +1232,8 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         this.gen(l); L.push(l); prev = l;
       }
       const n = L.length;
-      const step = pr.id === 'reference' ? 30 : pr.id === 'grow' ? Math.min(110, 3000 / n) : pr.id === 'typed' ? Math.min(85, 3600 / n) : 0;
-      const off = pr.id === 'grow' ? 200 : pr.id === 'typed' ? 300 : 0;
+      const step = pr.id === 'grow' ? Math.min(110, 3000 / n) : (pr.id === 'typed' || pr.id === 'cartridge') ? Math.min(85, 3200 / n) : 0;
+      const off = pr.id === 'grow' ? 200 : (pr.id === 'typed' || pr.id === 'cartridge') ? 260 : 0;
       L.forEach((l, i) => { l.b = off + i * step; });
       if (pr.id === 'scatter') { const r = this.rng(s.seed * 31 + 5); L.forEach(l => { l.b = 150 + r() * 2400; }); }
       const wd = Math.min(60, 900 / n);
@@ -1144,37 +1284,31 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
       this.butterfly(B, p[0], p[1], sz, ang, o, C);
     }
     drawBg(g, Z) { g.fillStyle = this.pal().bg; g.fillRect(0, 0, Z, Z); }
-    bars(B, P, st, spread, hf) {
-      const S = P.S, byLine = {};
-      for (const l of P.letters) { if (l.ch === ' ') continue; const b = byLine[l.line] || (byLine[l.line] = { a: 1e9, z: -1e9, y: l.ty }); b.a = Math.min(b.a, l.tx - l.tw / 2); b.z = Math.max(b.z, l.tx + l.tw / 2); }
-      const w = Math.max(2, S * 0.035), h = 1.0 * S * hf;
-      for (const k in byLine) {
-        const b = byLine[k], cx = (b.a + b.z) / 2, half = (b.z - b.a) / 2 + 0.14 * S, cy = b.y - 0.33 * S;
-        B.rect(cx - half * spread - w / 2, cy - h / 2, w, h, st.C.text);
-        B.rect(cx + half * spread - w / 2, cy - h / 2, w, h, st.C.text);
-      }
-    }
     posterDraw(g, t) {
       const P = this.P; if (!P) return;
       const Z = 1080, pc = this.pal();
       g.setTransform(1, 0, 0, 1, 0, 0);
       this.drawBg(g, Z);
-      const tt = ((t % P.T) + P.T) % P.T, L = P.letters, B = this.backend(g);
+      let tt = ((t % P.T) + P.T) % P.T;
+      if (P.preset === 'cartridge') {
+        // Cadência stepped 12 fps (prensa / cartucho 8-bit)
+        tt = Math.floor(tt / 83.333) * 83.333;
+      }
+      const L = P.letters, B = this.backend(g);
       const st = { letters: L, S: P.S, C: pc.C, boil: this.props.boil ?? true, recoil: this.props.recoil ?? 20, speed: 1, wither: 600, textAll: true };
       L.forEach(l => { l.x = l.tx; l.y = l.ty; l.dead = null; });
       const set = base => L.forEach(l => { l.birth = base + l.b; l.tb = l.birth; l.cut = l.cutRel != null ? l.birth + l.cutRel : null; });
-      let bars = null;
-      if (P.preset === 'reference') {
-        if (tt < 1950) { set(-1e5); bars = 1; }
-        else if (tt < 2050) return;
-        else if (tt < 2600) { this.bars(B, P, st, 0, this.eo((tt - 2050) / 550)); return; }
-        else { const e = this.eo((tt - 2600) / 400); const lc = {}; L.forEach(l => { if (l.ch === ' ') return; const b = lc[l.line] || (lc[l.line] = [1e9, -1e9]); b[0] = Math.min(b[0], l.tx - l.tw / 2); b[1] = Math.max(b[1], l.tx + l.tw / 2); });
-          L.forEach(l => { const b = lc[l.line], c = b ? (b[0] + b[1]) / 2 : 540; l.x = c + (l.tx - c) * e; }); set(3000); st.speed = 2.2; bars = e; }
-      } else if (P.preset === 'breathe') {
+      if (P.preset === 'breathe') {
         set(-1e5);
         const ph = tt / P.T * Math.PI * 2, S = P.S;
         st.warp = (x, y, l) => { const h = Math.max(0, (l.y - y) / S); return [x + Math.sin(ph + l.x * 0.004 + h * 1.1) * S * 0.03 * h, y + Math.cos(ph + x * 0.003) * S * 0.008 * h]; };
         st.rotw = e => Math.sin(ph + e.id * 0.7) * 0.12;
+      } else if (P.preset === 'cartridge') {
+        if (tt >= 4550) return;
+        set(0);
+        st.letters = L.filter(l => tt >= l.birth);
+        st.textAll = false;
+        st.speed = 1.25;
       } else if (P.preset === 'grow' || P.preset === 'scatter') {
         set(0);
         L.forEach(l => { if (tt >= l.d) l.dead = l.d; });
@@ -1210,18 +1344,17 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
         st.textAll = false;
       }
       this.render(B, tt, st);
-      if (bars != null) this.bars(B, P, st, bars, 1);
       if (P.preset === 'reach') {
         const [lx, ly] = this._light, r = P.S * 0.09, pts = [];
         for (let k = 0; k < 20; k++) { const a = k / 20 * Math.PI * 2; pts.push([lx + Math.cos(a) * r, ly + Math.sin(a) * r]); }
         B.fill(pts, st.C.line);
       }
       if (P.preset === 'visit') this.posterFly(B, tt, P, st.C);
-      if (P.preset === 'typed') {
+      if (P.preset === 'typed' || P.preset === 'cartridge') {
         const born = st.letters, last = born[born.length - 1], S = P.S;
         if (Math.floor(tt / 400) % 2 === 0 || (last && tt - last.birth < 300)) {
-          const x = last ? last.tx + last.tw / 2 + 0.07 * S : 540, y = last ? last.ty - 0.33 * S : 540, w = Math.max(2, S * 0.03), h = 0.8 * S;
-          B.rect(x - w / 2, y - h / 2, w, h, st.C.text);
+          const x = last ? last.tx + last.tw / 2 + 0.07 * S : 540, y = last ? last.ty - 0.33 * S : 540, w = Math.max(2, S * (P.preset === 'cartridge' ? 0.07 : 0.03)), h = 0.8 * S;
+          B.rect(x - w / 2, y - h / 2, w, h, P.preset === 'cartridge' ? st.C.red : st.C.text);
         }
       }
     }
@@ -1233,26 +1366,27 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
     }
     savePNG() {
       this.paint(performance.now(), false);
-      this.cv.current.toBlob(b => b && this.dl(b, 'garden.png'));
+      this.cv.current.toBlob(b => b && this.dl(b, 'eter-garden.png'));
     }
     saveSVG() {
       const parts = [], n = v => Math.round(v * 100) / 100;
       const pb = () => ({ d: '', moveTo(x, y) { this.d += `M${n(x)} ${n(y)}`; }, lineTo(x, y) { this.d += `L${n(x)} ${n(y)}`; }, quadraticCurveTo(a, b, x, y) { this.d += `Q${n(a)} ${n(b)} ${n(x)} ${n(y)}`; }, closePath() { this.d += 'Z'; } });
       const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const fo = this.FONTS[this.state.font] || this.FONTS[0];
       const B = {
         fill: (p, col) => { const b = pb(); this.path(b, p, true); parts.push(`<path d="${b.d}" fill="${col}"/>`); },
         stroke: (p, col, w) => { const b = pb(); this.path(b, p, false); parts.push(`<path d="${b.d}" fill="none" stroke="${col}" stroke-width="${n(w)}" stroke-linecap="round" stroke-linejoin="round"/>`); },
-        rect: () => {},
+        rect: (x, y, w, h, col) => { parts.push(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${col}"/>`); },
         text: (ch, x, y, S, col) => {
-          parts.push(`<text x="${n(x)}" y="${n(y)}" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="${n(S)}" fill="${col}">${esc(ch)}</text>`);
+          parts.push(`<text x="${n(x)}" y="${n(y)}" text-anchor="middle" font-family="${esc(fo.css)}" font-weight="700" font-size="${n(S)}" fill="${col}">${esc(ch)}</text>`);
         }
       };
       this.render(B, performance.now(), this.mainState());
-      const styleDef = `<defs><style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;display=swap');</style></defs>`;
+      const styleDef = `<defs><style>@import url('https://fonts.googleapis.com/css2?family=${fo.gfont}&amp;display=swap');</style></defs>`;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n(this.W)}" height="${n(this.H)}" viewBox="0 0 ${n(this.W)} ${n(this.H)}">${styleDef}<rect width="100%" height="100%" fill="${this.pal().bg}"/>${parts.join('')}</svg>`;
-      this.dl(new Blob([svg], { type: 'image/svg+xml' }), 'garden.svg');
+      this.dl(new Blob([svg], { type: 'image/svg+xml' }), 'eter-garden.svg');
     }
-    fname() { return 'garden-' + (this.state.text || 'loop').trim().replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 24) + '-' + this.state.preset; }
+    fname() { return 'eter-garden-' + (this.state.text || 'loop').trim().replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 24) + '-' + this.state.preset; }
     async exportVideo() {
       if (!this.vmime || this.state.busy) { this.setState({ status: 'Video export isn’t supported in this browser — use PNG frames.' }); return; }
       const P = this.P, c = document.createElement('canvas'); c.width = c.height = 1080;

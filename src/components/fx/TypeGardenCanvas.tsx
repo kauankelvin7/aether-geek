@@ -68,6 +68,7 @@ type GardenEl =
     }
   | {
       t: 'rose';
+      species: 'rose' | 'lily' | 'pixel';
       id: number;
       x: number;
       y: number;
@@ -494,8 +495,11 @@ export function TypeGardenCanvas({
         const R = (0.12 + r() * 0.13) * p.big * (o.depth ? 0.75 : 1);
         const over = tp[1] > -0.78 && tp[1] < 0.05 && Math.abs(tp[0]) < p.w * 0.55;
         const layer = over ? 0 : r() < 0.55 ? 1 : tl;
+        const sv = r();
+        const species: 'rose' | 'lily' | 'pixel' = sv < 0.56 ? 'rose' : sv < 0.82 ? 'lily' : 'pixel';
         E.push({
           t: 'rose',
+          species,
           id: nid(),
           x: tp[0],
           y: tp[1],
@@ -855,6 +859,73 @@ export function TypeGardenCanvas({
       return c;
     };
 
+    const drawBloom = (
+      rcx: number,
+      rcy: number,
+      R: number,
+      rot: number,
+      e: { species: 'rose' | 'lily' | 'pixel'; ph1: number; ph2: number; turns: number },
+      age: number,
+      tl: [number, number] | null,
+    ) => {
+      if (e.species === 'pixel') {
+        const sc = Math.min(1, eo(age / 340));
+        if (sc <= 0.1 || R < 3) return;
+        const grid = ['0011100', '0111110', '1112111', '1122211', '1112111', '0111110', '0011100'];
+        const cell = Math.max(2, Math.round((R * 1.9 * sc) / 7));
+        const ox = Math.round(rcx + (tl ? tl[0] * R * 0.15 : 0) - (7 * cell) / 2);
+        const oy = Math.round(rcy + (tl ? tl[1] * R * 0.15 : 0) - (7 * cell) / 2);
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const ch = grid[r][c];
+            if (ch === '0') continue;
+            B.rect(ox + c * cell, oy + r * cell, cell, cell, ch === '2' ? palette.line : palette.red);
+          }
+        }
+        return;
+      }
+      if (e.species === 'lily') {
+        const sc = spr(age / 1000, 7, 13);
+        if (sc <= 0.02 || R < 3) return;
+        const offX = tl ? tl[0] * R * 0.18 : 0;
+        const offY = tl ? tl[1] * R * 0.18 : 0;
+        const lw = Math.max(0.8, R * 0.045);
+        for (let i = 0; i < 5; i++) {
+          const ang = rot + (i / 5) * Math.PI * 2 + e.ph1 * 0.3;
+          const ca = Math.cos(ang);
+          const sa = Math.sin(ang);
+          const px = -sa;
+          const py = ca;
+          const L = R * 1.15 * sc;
+          const Wp = R * 0.32 * sc;
+          const pts: [number, number][] = [];
+          for (let k = 0; k <= 10; k++) {
+            const u = k / 10;
+            const w = Wp * Math.sin(Math.PI * Math.pow(u, 0.72));
+            pts.push([rcx + offX + ca * u * L + px * w, rcy + offY + sa * u * L + py * w]);
+          }
+          for (let k = 10; k >= 0; k--) {
+            const u = k / 10;
+            const w = Wp * Math.sin(Math.PI * Math.pow(u, 0.72));
+            pts.push([rcx + offX + ca * u * L - px * w, rcy + offY + sa * u * L - py * w]);
+          }
+          B.fill(pts, palette.red);
+          if (R >= 9) {
+            B.stroke(
+              [
+                [rcx + offX, rcy + offY],
+                [rcx + offX + ca * L * 0.75, rcy + offY + sa * L * 0.75],
+              ],
+              palette.line,
+              lw * 0.85,
+            );
+          }
+        }
+        return;
+      }
+      drawRose(rcx, rcy, R, rot, e, age, tl);
+    };
+
     const drawRose = (
       rcx: number,
       rcy: number,
@@ -1151,7 +1222,7 @@ export function TypeGardenCanvas({
               if (a < 0 || kk <= 0.001) return;
               const tl = faceTurn(e.id, p[0], p[1]);
               if (!l.dead && a > 700) perch.push({ id: e.id, x: p[0], y: p[1], R: e.R * S * kk });
-              drawRose(p[0], p[1], e.R * S * kk, e.rot + j[2] + tl[0] * 0.22, e, a, tl);
+              drawBloom(p[0], p[1], e.R * S * kk, e.rot + j[2] + tl[0] * 0.22, e, a, tl);
             }
           };
 

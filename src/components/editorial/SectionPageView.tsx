@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import React from 'react';
-import { Rss } from 'lucide-react';
 import type { Article, SectionSlug } from '@/lib/domain';
 import { EDITORIA_MAP } from '@/lib/editorias';
 import { EditoriaPixelIcon } from '@/design-system/icons/EditoriaPixelIcons';
@@ -29,13 +28,6 @@ export function SectionPageView({ slug, editorialDescription, posts }: SectionPa
             <EditoriaPixelIcon slug={slug} size={20} className="text-[var(--accent-editorial)]" />
             <Kicker>{ed.kicker}</Kicker>
           </div>
-          <a
-            href={`/editoria/${slug}/rss.xml`}
-            className="inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--rule)] px-3 font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
-          >
-            <Rss size={13} aria-hidden="true" className="text-[var(--accent-editorial)]" />
-            RSS de {ed.label}
-          </a>
         </div>
 
         <h1 className="font-display text-[length:var(--text-h1)] font-bold leading-[1.06] tracking-[-0.02em] text-[var(--ink)]">

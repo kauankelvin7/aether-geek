@@ -134,7 +134,7 @@ export function MobileDrawer({ open, onClose, editionIsoDate }: MobileDrawerProp
               { href: '/equipe', label: 'Equipe editorial' },
               { href: '/correcoes', label: 'Correções' },
               { href: '/contato', label: 'Contato' },
-              { href: '/rss.xml', label: 'Feed RSS' },
+              { href: '/jardim', label: 'Jardim Tipográfico' },
             ].map((item) => (
               <li key={item.href}>
                 <Link

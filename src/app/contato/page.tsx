@@ -2,28 +2,33 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { Rule } from '@/design-system/ui/Rule';
+import { EditorBanner } from '@/components/editorial/EditorBanner';
+import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
   title: 'Contato',
-  description: 'Fale com a redação do Éter Geek: redacao@etergeek.com.br.',
+  description: `Fale com a redação do ${BRAND.name}: ${BRAND.email}, Instagram, LinkedIn e GitHub.`,
 };
 
 export default function ContatoPage() {
   return (
-    <article className="mx-auto mt-10 max-w-reading">
-      <Kicker>REDAÇÃO</Kicker>
-      <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
-        Contato
-      </h1>
-      <Rule variant="thin" className="mt-5" />
-      <div className="article-body mt-7">
-        <p>
+    <article className="mx-auto mt-10 max-w-5xl">
+      <header className="max-w-reading">
+        <Kicker>REDAÇÃO</Kicker>
+        <h1 className="mt-3 font-display text-[length:var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+          Contato
+        </h1>
+        <p className="mt-3 font-serif text-lg leading-relaxed text-[var(--ink-2)]">
           Pauta, correção factual, pedido de privacidade (LGPD) ou conversa sobre games, cinema,
-          séries e tecnologia: a redação responde pelo e-mail oficial.
+          séries e tecnologia: fale diretamente com a redação ou acompanhe nossas redes.
         </p>
-        <p className="font-mono text-base">
-          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>
-        </p>
+      </header>
+
+      <Rule variant="double" className="my-6" />
+
+      <EditorBanner compact />
+
+      <div className="article-body mt-8 max-w-reading">
         <h2>Antes de escrever</h2>
         <p>
           Correções de matéria são analisadas mais rápido quando você envia o link da página e a
