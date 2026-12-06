@@ -1,110 +1,90 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import React, { useEffect, useState } from 'react';
-import { BrandLogo, Monogram } from '@/design-system/ui/Monogram';
-import {
-  FORM_LOGO_PATHS,
-  detectWebGL2Support,
-  resolveMastheadBrandMode,
-  type MastheadBrandMode,
-} from '@/lib/brand-logo';
+import React, { useEffect, useRef } from 'react';
+import { BRAND } from '@/lib/brand';
+import { isMotionReduced } from '@/lib/motion';
 
-const GlassSlabMastheadLogo = dynamic(() => import('./GlassSlabMastheadLogo'), {
-  ssr: false,
-  loading: () => <Monogram size={48} decorative />,
-});
-
-export interface MastheadBrandProps {
-  /** Detectado no servidor quando public/brand/logo-form.webm existe. */
-  hasFormVideo?: boolean;
-  /** Detectado no servidor quando public/brand/logo-form-poster.webp existe. */
-  hasFormPoster?: boolean;
-  /** Sobrescrita opcional de vídeo transparente do Form (Amir Mushich). */
-  formVideoSrc?: string;
-  /** Poster estático opcional do vídeo do Form. */
-  formPosterSrc?: string;
-}
+const SESSION_KEY = 'aether-nameplate-seen';
 
 /**
- * Masthead do Éter Geek (Bloco C):
- * - Mobile (< 768px) e reduced-motion: monograma vetorial estático leve + wordmark Newsreader.
- * - Desktop (>= 768px): exibe asset animado do Form (.webm transparente) quando presente;
- *   caso contrário carrega ReactDrops Glass Slab Logo via dynamic(ssr: false) com fallback SVG.
+ * C01 — Nameplate composto (Momento Assinatura A):
+ * Wordmark em serifa display grande (Newsreader, caixa-alta, tracking aberto).
+ * Entra como composição em chumbo (GSAP SplitText em steps) APENAS na 1ª visita
+ * da sessão em desktop (>= 768px) e nunca bloqueia LCP ou leitores de tela.
  */
-export function MastheadBrand({
-  hasFormVideo = false,
-  hasFormPoster = false,
-  formVideoSrc,
-  formPosterSrc,
-}: MastheadBrandProps) {
-  const [mode, setMode] = useState<MastheadBrandMode>('static');
-  const videoSrc = formVideoSrc ?? (hasFormVideo ? FORM_LOGO_PATHS.video : undefined);
-  const posterSrc =
-    formPosterSrc ?? (hasFormPoster ? FORM_LOGO_PATHS.poster : FORM_LOGO_PATHS.monogramSvg);
+export function MastheadBrand({ compact = false }: { compact?: boolean }) {
+  const titleRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const desktopMq = window.matchMedia('(min-width: 768px)');
-    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const webglSupported = detectWebGL2Support();
+    if (compact || isMotionReduced()) return;
+    if (window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches) return;
+    const el = titleRef.current;
+    if (!el) return;
 
-    const sync = () => {
-      setMode(
-        resolveMastheadBrandMode({
-          isDesktop: desktopMq.matches,
-          reducedMotion: motionMq.matches,
-          hasFormVideo: Boolean(videoSrc),
-          webglSupported,
-        }),
-      );
-    };
+    try {
+      if (window.sessionStorage.getItem(SESSION_KEY) === '1') return;
+      window.sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      return;
+    }
 
-    sync();
-    desktopMq.addEventListener?.('change', sync);
-    motionMq.addEventListener?.('change', sync);
+    let reverted = false;
+    let splitInstance: { revert: () => void; chars: Element[] } | null = null;
+
+    void (async () => {
+      try {
+        const [{ gsap }, { SplitText }] = await Promise.all([
+          import('gsap'),
+          import('gsap/SplitText'),
+        ]);
+        gsap.registerPlugin(SplitText);
+        if (reverted || !el || isMotionReduced()) return;
+        splitInstance = SplitText.create(el, { type: 'chars', mask: 'chars' });
+        gsap.fromTo(
+          splitInstance.chars,
+          { yPercent: 100, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.28,
+            stagger: 0.016,
+            ease: 'steps(6)',
+            clearProps: 'transform,opacity',
+            onComplete: () => {
+              if (!reverted) splitInstance?.revert();
+            },
+          },
+        );
+      } catch {
+        // Fallback estático silencioso
+      }
+    })();
+
     return () => {
-      desktopMq.removeEventListener?.('change', sync);
-      motionMq.removeEventListener?.('change', sync);
+      reverted = true;
+      splitInstance?.revert();
     };
-  }, [videoSrc]);
+  }, [compact]);
+
+  if (compact) {
+    return (
+      <span className="font-display text-lg font-bold uppercase tracking-[0.08em] text-[var(--ink)]">
+        {BRAND.name}
+      </span>
+    );
+  }
 
   return (
-    <>
-      {/* Desktop (>= 768px) */}
+    <span className="block">
+      <span className="sr-only">{BRAND.name}</span>
       <span
-        data-masthead-brand-mode={mode}
-        className="hidden items-center gap-3 text-[var(--ink)] min-[768px]:inline-flex"
+        ref={titleRef}
+        aria-hidden="true"
+        data-nameplate="true"
+        className="block font-display text-[length:var(--text-masthead)] font-bold uppercase leading-[0.98] tracking-[0.1em] text-[var(--ink)]"
       >
-        {mode === 'form-video' && videoSrc ? (
-          <video
-            width={56}
-            height={56}
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={posterSrc}
-            aria-hidden="true"
-            className="h-[56px] w-[56px] shrink-0 object-contain"
-          >
-            <source src={videoSrc} type="video/webm" />
-          </video>
-        ) : mode === 'glass-slab' ? (
-          <GlassSlabMastheadLogo />
-        ) : (
-          <Monogram size={48} decorative />
-        )}
-        <span className="font-display text-[var(--text-masthead)] font-semibold leading-none tracking-[-0.025em]">
-          Éter Geek
-        </span>
+        {BRAND.uppercaseName}
       </span>
-
-      {/* Mobile (< 768px): versão vetorial estática compacta */}
-      <BrandLogo
-        monogramSize={24}
-        className="min-[768px]:hidden"
-        wordmarkClassName="text-[1.25rem] min-[380px]:text-[1.4rem]"
-      />
-    </>
+    </span>
   );
 }
