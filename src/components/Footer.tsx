@@ -89,13 +89,19 @@ export default function Footer() {
           </h3>
           <ul className="mt-4 space-y-2.5 font-sans text-sm">
             {EDITORIAS_LIST.map((s) => (
-              <li key={s.slug}>
+              <li key={s.slug} className="flex items-baseline gap-2">
                 <Link
                   href={`/editoria/${s.slug}`}
                   className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
                 >
                   {s.label}
                 </Link>
+                <a
+                  href={`/editoria/${s.slug}/rss.xml`}
+                  className="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-[var(--ink-3)] transition-colors hover:text-[var(--accent-editorial)]"
+                >
+                  RSS
+                </a>
               </li>
             ))}
           </ul>
@@ -124,6 +130,11 @@ export default function Footer() {
             <li>
               <Link href="/contato" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
                 Contato ({BRAND.email})
+              </Link>
+            </li>
+            <li>
+              <Link href="/contribua" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                Envie sua pauta
               </Link>
             </li>
             <li>
@@ -206,6 +217,15 @@ export default function Footer() {
                 className="inline-flex items-center gap-1.5 text-[var(--ink-2)] hover:text-[var(--ink)]"
               >
                 GitHub ({BRAND.socials.github.handle})
+                <ArrowUpRight size={13} aria-hidden="true" className="text-[var(--accent-editorial)]" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="/rss.xml"
+                className="inline-flex items-center gap-1.5 text-[var(--ink-2)] hover:text-[var(--ink)]"
+              >
+                RSS (todas as matérias)
                 <ArrowUpRight size={13} aria-hidden="true" className="text-[var(--accent-editorial)]" />
               </a>
             </li>

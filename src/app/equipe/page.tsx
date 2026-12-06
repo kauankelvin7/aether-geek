@@ -40,7 +40,7 @@ export default function EquipePage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="font-display text-2xl font-bold text-[var(--ink)]">{author.name}</h2>
                 <span className="font-pixel text-[0.7rem] uppercase tracking-[0.06em] text-[var(--ember)]">
-                  APOIO DE IA (MUSE)
+                  ASSISTENTE EDITORIAL
                 </span>
               </div>
               <p className="mt-1 font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink-3)]">
@@ -62,8 +62,8 @@ export default function EquipePage() {
             em lançamentos, anúncios oficiais e documentação verificável.
           </li>
           <li>
-            <strong>Pesquisa e estruturação:</strong> o Atlas (Muse) organiza fontes primárias,
-            valida schema, links HTTPS, legendas e créditos de imagem.
+            <strong>Pesquisa e estruturação:</strong> a edição organiza fontes primárias e
+            valida links, legendas e créditos de imagem, com apoio do assistente Atlas.
           </li>
           <li>
             <strong>Revisão e aprovação humana:</strong> toda matéria, nota de review e correção

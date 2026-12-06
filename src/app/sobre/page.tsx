@@ -8,7 +8,7 @@ import { TextHighlighter } from '@/components/text/TextHighlighter';
 export const metadata: Metadata = {
   title: 'Sobre e Política Editorial',
   description:
-    'Como o Éter Geek trabalha: curadoria humana com apoio de IA, fontes primárias, política de datas e zero clickbait.',
+    'Como o Éter Geek trabalha: curadoria humana, fontes primárias, política de datas e zero clickbait.',
 };
 
 export default function SobrePage() {
@@ -37,13 +37,16 @@ export default function SobrePage() {
           original e do texto que respeita o tempo de quem lê.
         </p>
 
-        <h2>Política editorial e uso transparente de IA</h2>
+        <h2>Política editorial e transparência</h2>
         <p>
-          Nossa curadoria é humana, definida a partir do Briefing Geek de sábado, e conta com apoio
-          do <strong>Atlas (Muse)</strong> — nosso assistente editorial para coleta de comunicados
-          oficiais, checagem estrutural e rascunho. Nenhuma matéria vai ao ar sem revisão humana e
-          aprovação explícita da edição. Conheça os detalhes na página{' '}
+          Nenhuma matéria vai ao ar sem revisão humana e aprovação explícita da edição. Nossa
+          curadoria é humana, definida a partir do Briefing Geek de sábado, e trabalha com fontes
+          primárias sempre que existem. Conheça os detalhes na página{' '}
           <Link href="/equipe">Equipe e autoria</Link>.
+        </p>
+        <p className="text-sm">
+          Nota: a edição conta com apoio do Atlas (Muse), assistente editorial para coleta de
+          comunicados oficiais, checagem estrutural e rascunho.
         </p>
         <p>
           Trabalhamos com fontes primárias sempre que existem: páginas oficiais de estúdios,

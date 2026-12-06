@@ -1,31 +1,35 @@
-# DESIGN.md — Aether DS (Direção A: Jornal Puro, Pixel só nos Acentos, v1.0)
+# DESIGN.md — Éter DS (Direção A: Jornal Puro, Pixel só nos Acentos, v1.0)
 
-Governança de design do Aether Geek implementada como fonte única em `src/design-system/tokens.css`, espelhada em TypeScript (`src/design-system/tokens.ts`), JSON (`design-tokens.json`) e Tailwind (`tailwind.config.ts`).
+Governança de design do Éter Geek implementada como fonte única em `src/design-system/tokens.css`, espelhada em TypeScript (`src/design-system/tokens.ts`), JSON (`design-tokens.json`) e Tailwind (`tailwind.config.ts`).
+
+> Histórico (não vigente): a identidade anterior chamava-se "Aether DS", com monograma `A` em grade 7×7, wordmark em Playfair Display e papel `#F6F2E8`. Tudo abaixo descreve a identidade vigente.
 
 ## 1. Direção Editorial e Princípios
 
-O Aether Geek opera como um **jornal digital de referência** — hierarquia tipográfica serifada, filetes finos de 1 px em vez de caixas com sombra, zero `border-radius`, densidade controlada e confiança visível. A identidade 2D e de games aparece como assinatura contida em acentos precisos:
+O Éter Geek opera como um **jornal digital de referência** — hierarquia tipográfica serifada, filetes finos de 1 px em vez de caixas com sombra, zero `border-radius`, densidade controlada e confiança visível. A identidade 2D e de games aparece como assinatura contida em acentos precisos:
 
 1. **Informação primeiro:** pixel nunca atrapalha a leitura.
 2. **Pixel como assinatura:** no máximo 3 pontos de acento por tela (monograma, kickers/notas, ícones/sprites de estado).
 3. **Movimento com função:** apenas `transform` e `opacity`, em duas famílias — suave (`ease-out`, 200–320 ms) e em passos (`steps(n)`).
-4. **Zero layout shift:** `aspect-ratio` explícito, fontes self-hosted sem Google Fonts em runtime e skeletons proporcionais.
+4. **Zero layout shift:** `aspect-ratio` explícito, fontes servidas via `next/font` (baixadas em build, zero requisição externa em runtime) e skeletons proporcionais.
 5. **Confiança visível:** caixa de fontes primárias/complementares, assinatura com transparência de autoria (`/equipe`), regra de data e registro público de correções (`/correcoes`).
 6. **Curadoria editorial:** capa com 3 modos automáticos de densidade (`Rica`, `Média`, `Enxuta`) e deduplicação estrita por ID no servidor.
 
 ## 2. Identidade Visual
 
-### 2.1 Logo e Monograma 7×7
-- Monograma `A` em grade 7×7 (`src/design-system/ui/Monogram.tsx`, `public/favicon.svg`) com faísca em brasa no canto superior direito (`x=6, y=0`), `shape-rendering="crispEdges"` e tamanhos em múltiplos inteiros (`16, 24, 32, 48, 56 px`).
-- Wordmark **Aether Geek** em **Playfair Display 900**.
+### 2.1 Logo e Monograma "É" geométrico
+- Monograma `É` geométrico autoral (`src/design-system/ui/Monogram.tsx`, `public/favicon.svg` idêntico): corpo em `E` de corte editorial limpo com terminais chanfrados (`viewBox 0 0 64 64`, legível de 16 px a 96 px) e acento agudo prismático em brasa no topo. Tamanhos em múltiplos inteiros (`16, 24, 32, 48, 56 px`).
+- Wordmark **Éter Geek** em **Newsreader** caixa-alta (nameplate do masthead).
 - Variantes disponíveis em `BrandLogo`: `horizontal`, `stacked`, `monogram`, `mono` e `inverted`.
+- Assinatura de desktop: o masthead traz o Jardim Tipográfico (`TypeGardenCanvas`) — canvas animado com o "ÉTER GEEK" entrelaçado a hastes e folhas; mobile, SSR e `prefers-reduced-motion` caem para o wordmark puro.
 
-### 2.2 Paleta (Papel & Noite CRT) — Contrastes validados em CI
+### 2.2 Paleta (Papel & Noite) — Contrastes validados em CI
 
-| Token | Papel (Claro) | CRT (Noite) | Uso |
+| Token | Papel (Claro) | Noite (Escuro) | Uso |
 | --- | --- | --- | --- |
-| `--paper` | `#F6F2E8` | `#101014` | Fundo principal |
-| `--paper-alt` | `#EDE7D8` | `#18181F` | Módulos de serviço, fontes, newsletter |
+| `--paper` | `#F9F7F2` | `#101014` | Fundo principal |
+| `--paper-alt` | `#EFECE4` | `#18181F` | Módulos de serviço, fontes, newsletter |
+| `--paper-sunk` | `#E8E2D5` | `#0A0A0D` | Fundos rebaixados |
 | `--ink` | `#14141A` | `#EDE8DC` | Texto principal |
 | `--ink-2` | `#3A3A40` | `#C9C4B8` | Subtítulos e resumos |
 | `--ink-3` | `#595962` | `#9C978D` | Metadados, legendas e bordas de input (>= 4.5:1 sobre `--paper` e `--paper-alt`) |
@@ -40,13 +44,15 @@ O tema segue `prefers-color-scheme` automaticamente e permite alternação manua
 - **Sprites pixel (`src/design-system/sprites/PixelSprites.tsx`):** `NotFoundSprite` (32×32), `EmptySearchSprite` (32×32), `ErrorSprite` (32×32) e `NewsletterCoinSprite` (16×16 × 8 quadros animados uma única vez via `steps(7, end)` na confirmação da newsletter).
 - **Imagens editoriais:** exibidas em cor natural com placeholder LQIP em dither pixelado de 2 cores (`.dither-lqip`) e fallback automático (`EditorialCoverArt`).
 
-## 3. Tipografia (100% self-hosted, zero requisições externas)
+## 3. Tipografia (via `next/font/google`, zero requisições externas em runtime)
 
-- **Display:** Playfair Display (700, 900) — masthead e manchetes.
-- **Texto longo:** Source Serif 4 Variable — corpo de matéria em 18–20 px, `line-height: 1.65`, medida de 66 ch.
-- **UI:** Inter Variable — navegação, formulários e controles.
+Fontes carregadas em `src/app/layout.tsx` e mapeadas em `tailwind.config.ts` (`display`/`serif`, `sans`, `mono`, `pixel`):
+
+- **Display:** Newsreader (700, 900) — masthead e manchetes.
+- **Texto longo:** Newsreader — corpo de matéria em 18–20 px, `line-height: 1.65`, medida de 66 ch.
+- **UI:** Geist — navegação, formulários e controles.
 - **Pixel:** Pixelify Sans (600, 700, `latin` + `latin-ext`) — mínimo 12 px, apenas em kickers, notas de review e número de edição, com suporte verificado a acentuação em português (`ç, ã, é, õ, Á, É, Ç`).
-- **Mono:** JetBrains Mono (400, 700) — datas, atalhos, contadores e assinatura ASCII.
+- **Mono:** Geist Mono (400, 700) — datas, atalhos, contadores e assinatura ASCII.
 
 ## 4. Layout, Densidade e Movimento
 

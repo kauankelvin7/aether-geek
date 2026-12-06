@@ -38,7 +38,8 @@ export default function ContatoPage() {
         <p>
           Sugestões de pauta funcionam melhor com link para o comunicado ou documentação oficial —
           é daí que a nossa curadoria parte. Não aceitamos publieditorial disfarçado nem nota de
-          review combinada.
+          review combinada. Tem uma pauta pronta? Envie pelo formulário em{' '}
+          <Link href="/contribua">Contribua</Link> — a redação revisa e responde.
         </p>
       </div>
     </article>

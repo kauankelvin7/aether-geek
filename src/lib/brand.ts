@@ -2,7 +2,7 @@ const resolvedSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://aether-geek.vercel.app');
+    : 'https://etergeek.com.br');
 
 const resolvedDomain = resolvedSiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -21,7 +21,7 @@ export const BRAND = {
   domain: resolvedDomain,
   url: resolvedSiteUrl,
   email: 'redacao@etergeek.com.br',
-  defaultAuthor: 'Atlas',
+  defaultAuthor: 'Kauan Kelvin',
   locale: 'pt-BR',
   ogLocale: 'pt_BR',
   socials: {
@@ -35,7 +35,7 @@ export const BRAND = {
       label: 'LinkedIn de Kauan Kelvin',
       shortLabel: 'LinkedIn',
       handle: 'Kauan Kelvin',
-      url: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? 'https://www.linkedin.com/in/kauankelvin',
+      url: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? 'https://www.linkedin.com/in/kauan-kelvin',
     },
     github: {
       label: 'GitHub de Kauan Kelvin',

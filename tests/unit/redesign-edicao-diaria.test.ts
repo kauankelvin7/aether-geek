@@ -6,7 +6,7 @@ import { BodyBlockSchema, getHomeEdition, getPublishedPosts } from '@/lib/conten
 describe('Redesign Edição Diária — Marca centralizada (D1) e Taxonomia única (D5)', () => {
   it('centraliza nome, domínio, tagline e e-mail em BRAND', () => {
     expect(BRAND.name).toBe('Éter Geek');
-    expect(BRAND.domain).toBe('aether-geek.vercel.app');
+    expect(BRAND.domain).toBe('etergeek.com.br');
     expect(BRAND.email).toBe('redacao@etergeek.com.br');
     expect(BRAND.tagline).toContain('fontes primárias');
   });

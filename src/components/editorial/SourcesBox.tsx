@@ -34,7 +34,8 @@ export function SourcesBox({ post }: { post: Article }) {
         >
           {post.author}
         </Link>{' '}
-        no {BRAND.name}. Todo dado técnico ou anúncio desta página aponta para sua origem direta.
+        no {BRAND.name}, com apoio editorial de Atlas. Todo dado técnico ou anúncio desta página
+        aponta para sua origem direta.
       </p>
 
       <ol className="mt-4 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">

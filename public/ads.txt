@@ -1,3 +1,2 @@
 # Éter Geek — Arquivo ads.txt (IAB Tech Lab)
-# Substitua pub-0000000000000000 pelo seu Publisher ID real do Google AdSense e remova o "#" inicial:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-5150502221979960, DIRECT, f08c47fec0942fa0
