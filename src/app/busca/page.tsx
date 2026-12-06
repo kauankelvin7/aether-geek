@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getSearchIndex } from '@/lib/content';
+import { ensurePostsLoaded, getSearchIndex } from '@/lib/content';
 import { Kicker } from '@/design-system/ui/Kicker';
 import { Rule } from '@/design-system/ui/Rule';
 import { SearchPageClient } from './SearchPageClient';
@@ -15,6 +15,7 @@ export default async function BuscaPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q } = await searchParams;
+  await ensurePostsLoaded();
   const index = getSearchIndex();
 
   return (

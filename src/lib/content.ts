@@ -239,6 +239,15 @@ export function postAccent(post: Post): AccentName {
 /* - qualquer getter com cache vazio agenda um refresh (fire-and-     */
 /*   forget, com dedupe de refresh em andamento).                     */
 /*                                                                     */
+/* REGRA DE OURO (serverless): os getters são síncronos e leem o      */
+/* cache em memória, mas cada render no Vercel pode acontecer numa     */
+/* instância nova, com o cache vazio — e o refresh em background pode  */
+/* não concluir antes da resposta (a instância é congelada). Por      */
+/* isso TODA rota/página que lê conteúdo chama primeiro               */
+/* `await ensurePostsLoaded()`: com o cache vazio, ela AGUARDA o      */
+/* refresh antes de renderizar; com o cache quente, retorna na hora.  */
+/* Sem esse await, a home e as matérias renderizam vazias em produção. */
+/*                                                                     */
 /* FALLBACK (a home nunca quebra em branco com 500 seco):              */
 /* - Supabase fora / erro de rede / sem credenciais → o erro é         */
 /*   logado e o ÚLTIMO cache bom é mantido; a página segue servindo   */
@@ -293,6 +302,18 @@ export async function refreshPostsFromSupabase(): Promise<void> {
 function ensureRefreshScheduled() {
   if (cache === null || layoutCache === null) {
     void refreshPostsFromSupabase();
+  }
+}
+
+/**
+ * Garante o conteúdo carregado antes de renderizar: com o cache vazio,
+ * AGUARDA o refresh do Supabase; com o cache quente, retorna na hora.
+ * Toda rota/página que lê conteúdo chama isso primeiro — sem ele, uma
+ * instância serverless nova renderiza a página vazia (ver o cabeçalho).
+ */
+export async function ensurePostsLoaded(): Promise<void> {
+  if (cache === null || layoutCache === null) {
+    await refreshPostsFromSupabase();
   }
 }
 

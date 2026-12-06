@@ -1,5 +1,5 @@
 import { BRAND } from '@/lib/brand';
-import { EDITORIAS, SITE_URL, getPostsByEditoria } from '@/lib/content';
+import { EDITORIAS, SITE_URL, ensurePostsLoaded, getPostsByEditoria } from '@/lib/content';
 
 export const revalidate = 300;
 
@@ -21,6 +21,7 @@ export async function GET(
     return new Response('Editoria não encontrada', { status: 404 });
   }
 
+  await ensurePostsLoaded();
   const posts = getPostsByEditoria(slug);
   const items = posts
     .map(

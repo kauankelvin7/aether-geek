@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   SITE_URL,
+  ensurePostsLoaded,
   getPostBySlug,
   getPublishedPosts,
   getRelatedPosts,
@@ -32,7 +33,8 @@ import { AdSlot } from '@/components/ads/AdSlot';
 
 export const revalidate = 3600;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await ensurePostsLoaded();
   return getPublishedPosts().map((p) => ({ slug: p.slug }));
 }
 
@@ -42,6 +44,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  await ensurePostsLoaded();
   const post = getPostBySlug(slug);
   if (!post) return {};
 
@@ -85,6 +88,7 @@ export default async function MateriaPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  await ensurePostsLoaded();
   const allPosts = getPublishedPosts();
   const postIndex = allPosts.findIndex((p) => p.slug === slug);
   const post = postIndex >= 0 ? allPosts[postIndex] : undefined;

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import {
   PostSchema,
   clearPostsCache,
+  ensurePostsLoaded,
   loadAllPosts,
   refreshPostsFromSupabase,
 } from '@/lib/content';
@@ -32,6 +33,7 @@ import {
 export async function GET(request: Request) {
   const denied = requireMuseKey(request);
   if (denied) return denied;
+  await ensurePostsLoaded();
   const { searchParams } = new URL(request.url);
   const slug = searchParams.get('slug');
   if (slug) {

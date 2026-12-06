@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { EDITORIAS, SITE_URL, getPublishedPosts } from '@/lib/content';
+import { EDITORIAS, SITE_URL, ensurePostsLoaded, getPublishedPosts } from '@/lib/content';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await ensurePostsLoaded();
   const posts = getPublishedPosts();
   const staticRoutes = [
     '',

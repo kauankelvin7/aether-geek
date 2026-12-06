@@ -1,4 +1,4 @@
-import { loadHomeLayoutConfig, getPublishedPosts } from '@/lib/content';
+import { ensurePostsLoaded, loadHomeLayoutConfig, getPublishedPosts } from '@/lib/content';
 import { buildHomeEdition } from '@/lib/cms/home-layout';
 import { getMostReadPosts } from '@/lib/most-read';
 import { HomeLayout } from '@/components/layout/HomeLayout';
@@ -11,6 +11,7 @@ export default async function HomePage() {
   // Sem métricas no Supabase, getMostReadPosts cai para as mais recentes
   // (source 'recent') e a seção titula "Em alta" em vez de "Mais lidas".
   const mostRead = await getMostReadPosts(10, 30);
+  await ensurePostsLoaded();
   const edition = buildHomeEdition(getPublishedPosts(), loadHomeLayoutConfig(), mostRead);
   return <HomeLayout edition={edition} />;
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getPublishedPosts } from '@/lib/content';
+import { ensurePostsLoaded, getPublishedPosts } from '@/lib/content';
 import { SavedListClient } from '@/components/saved/SavedListClient';
 
 export const metadata: Metadata = {
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function SalvosPage() {
+export default async function SalvosPage() {
+  await ensurePostsLoaded();
   const posts = getPublishedPosts();
   return <SavedListClient posts={posts} />;
 }

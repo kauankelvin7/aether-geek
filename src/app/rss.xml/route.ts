@@ -1,5 +1,5 @@
 import { BRAND } from '@/lib/brand';
-import { SITE_URL, getPublishedPosts } from '@/lib/content';
+import { SITE_URL, ensurePostsLoaded, getPublishedPosts } from '@/lib/content';
 
 export const revalidate = 3600;
 
@@ -12,6 +12,7 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
+  await ensurePostsLoaded();
   const posts = getPublishedPosts();
   const items = posts
     .map(

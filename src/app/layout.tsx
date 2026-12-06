@@ -4,7 +4,7 @@ import { Toaster } from 'sonner';
 import './globals.css';
 
 import { BRAND } from '@/lib/brand';
-import { SITE_URL, getHomeEdition, getSearchIndex } from '@/lib/content';
+import { SITE_URL, ensurePostsLoaded, getHomeEdition, getSearchIndex } from '@/lib/content';
 import { safeJsonLd } from '@/lib/sanitize';
 import { LOCALE_INIT_SCRIPT } from '@/lib/i18n/config';
 import { CONSENT_MODE_INIT_SCRIPT } from '@/lib/consent';
@@ -79,7 +79,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await ensurePostsLoaded();
   const edition = getHomeEdition();
   const searchIndex = getSearchIndex();
   const editionIsoDate = edition.lead?.publishedAt ?? '2026-12-06T09:00:00-03:00';

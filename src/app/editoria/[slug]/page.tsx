@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { EDITORIAS, SITE_URL, getPostsByEditoria } from '@/lib/content';
+import { EDITORIAS, SITE_URL, ensurePostsLoaded, getPostsByEditoria } from '@/lib/content';
 import { SectionPageView } from '@/components/editorial/SectionPageView';
 
 export const revalidate = 3600;
@@ -43,6 +43,7 @@ export default async function EditoriaPage({
   const { slug } = await params;
   const editoria = EDITORIAS.find((e) => e.slug === slug);
   if (!editoria) notFound();
+  await ensurePostsLoaded();
   const posts = getPostsByEditoria(slug);
 
   return (

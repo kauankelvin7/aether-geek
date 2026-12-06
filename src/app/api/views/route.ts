@@ -1,4 +1,4 @@
-import { getPostBySlug } from '@/lib/content';
+import { ensurePostsLoaded, getPostBySlug } from '@/lib/content';
 import { getSupabaseConfig, supabaseRest } from '@/lib/supabase-rest';
 
 /**
@@ -55,6 +55,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const slug = (body as { slug?: unknown } | null)?.slug;
+  await ensurePostsLoaded();
   if (
     typeof slug !== 'string' ||
     slug.length === 0 ||
