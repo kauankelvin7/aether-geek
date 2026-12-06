@@ -123,7 +123,7 @@ export async function GET(request: Request) {
             color: '#6B6B72',
           }}
         >
-          <span>aether-geek.vercel.app</span>
+          <span>eter-geek.vercel.app</span>
           <span>DIREÇÃO EDITORIAL · FONTES PRIMÁRIAS</span>
         </div>
       </div>

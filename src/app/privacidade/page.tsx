@@ -92,7 +92,7 @@ export default function PrivacidadePage() {
           Você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos
           dados, correção de dados incompletos ou desatualizados, eliminação, portabilidade e
           revogação do consentimento. Para exercer qualquer direito, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Respondemos em
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>. Respondemos em
           até 15 dias corridos, conforme o Art. 19 da LGPD.
         </p>
 
@@ -100,7 +100,7 @@ export default function PrivacidadePage() {
         <p>
           Encarregado (DPO): <strong>Kauan Kelvin — Redação Éter Geek</strong>. Canal oficial de
           atendimento:{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Veja também os{' '}
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>. Veja também os{' '}
           <Link href="/termos">Termos de Uso</Link> e a nossa{' '}
           <Link href="/acessibilidade">Declaração de Acessibilidade</Link>.
         </p>

@@ -1,4 +1,4 @@
-# Relatório de Implementação — Aether Geek · Nova Identidade (Direção A v1.0)
+# Relatório de Implementação — Éter Geek · Nova Identidade (Direção A v1.0)
 
 **Data:** 5 de dezembro de 2026  
 **Direção:** Direção A — Jornal puro, pixel só nos acentos  
@@ -8,7 +8,7 @@
 
 ## 1. Resumo Executivo
 
-O Aether Geek foi reconstruído como um jornal digital de cultura pop e tecnologia, com hierarquia tipográfica serifada, filetes finos de 1 px (sem sombras e sem `border-radius`), paleta **Papel** (claro) e **CRT** (noite), e elementos 2D/pixel restritos a acentos precisos: monograma 7×7, kickers curtos, medidor de nota de review, iconografia `24×24`, sprites `16×16`/`32×32` em estados vazios/erro/newsletter e microinterações em passos.
+O Éter Geek foi reconstruído como um jornal digital de cultura pop e tecnologia, com hierarquia tipográfica serifada, filetes finos de 1 px (sem sombras e sem `border-radius`), paleta **Papel** (claro) e **CRT** (noite), e elementos 2D/pixel restritos a acentos precisos: monograma 7×7, kickers curtos, medidor de nota de review, iconografia `24×24`, sprites `16×16`/`32×32` em estados vazios/erro/newsletter e microinterações em passos.
 
 Todas as integrações do fluxo editorial **Muse (Atlas)** (`content/posts/*.json`, `/api/muse/*`, `scripts/muse-cli.mjs`) foram mantidas 100% compatíveis e estendidas com curadoria de capa (`content/home-layout.json`), suporte a correções, tipos de fonte (`primary`/`secondary`), regra de datação (`published`/`updated`/`revisited`) e blocos estruturados de mídia.
 

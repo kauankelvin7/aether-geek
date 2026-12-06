@@ -163,7 +163,7 @@ export default function CookiesPage() {
           direito a confirmação da existência de tratamento, acesso, correção, anonimização ou
           eliminação de dados, portabilidade, informação sobre compartilhamento e revogação do
           consentimento. Para exercer seus direitos, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a> ou consulte nossa{' '}
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a> ou consulte nossa{' '}
           <Link href="/privacidade">Política de Privacidade (LGPD)</Link>.
         </p>
       </div>

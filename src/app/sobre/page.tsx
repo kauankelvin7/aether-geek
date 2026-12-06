@@ -65,7 +65,7 @@ export default function SobrePage() {
           Errou, corrige — sem apagar a história. Todas as correções factuais ficam registradas no
           corpo da matéria afetada e no índice público de <Link href="/correcoes">Correções</Link>.
           Para reportar um erro, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>.
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>.
         </p>
       </div>
     </article>

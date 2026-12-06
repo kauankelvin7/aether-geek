@@ -68,7 +68,7 @@ export default function TermosPage() {
         <p>
           Para dúvidas, pedidos de direito de resposta, notificações de direitos autorais ou
           correções, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>.
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>.
         </p>
       </div>
     </article>

@@ -56,14 +56,14 @@ export default function AcessibilidadePage() {
             Ajuste tema, idioma ou pause o ticker diretamente nas preferências:
           </p>
           <div className="mt-3">
-            <OpenPreferencesButton label="Abrir preferências do site" />
+            <OpenPreferencesButton label="Abrir preferências do site" target="site" />
           </div>
         </div>
 
         <h2>Reporte barreiras de acessibilidade</h2>
         <p>
           Se você encontrar qualquer obstáculo ao navegar ou ler no Éter Geek, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a> descrevendo a
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a> descrevendo a
           página e a tecnologia assistiva utilizada. Tratamos correções de acessibilidade com
           prioridade.
         </p>

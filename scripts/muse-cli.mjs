@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * muse-cli — ferramenta de gerenciamento editorial do Aether Geek para o Atlas (Muse).
+ * muse-cli — ferramenta de gerenciamento editorial do Éter Geek para o Atlas (Muse).
  *
  * Uso:
  *   node scripts/muse-cli.mjs list [--status published]
