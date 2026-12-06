@@ -5,7 +5,7 @@ import { Rule } from '@/design-system/ui/Rule';
 
 export const metadata: Metadata = {
   title: 'Contato',
-  description: 'Fale com a redação do Aether Geek: redacao@aethergeek.com.br.',
+  description: 'Fale com a redação do Éter Geek: redacao@etergeek.com.br.',
 };
 
 export default function ContatoPage() {
@@ -22,7 +22,7 @@ export default function ContatoPage() {
           séries e tecnologia: a redação responde pelo e-mail oficial.
         </p>
         <p className="font-mono text-base">
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>
+          <a href="mailto:redacao@etergeek.com.br">redacao@etergeek.com.br</a>
         </p>
         <h2>Antes de escrever</h2>
         <p>
