@@ -1,0 +1,52 @@
+{
+ "affiliateLinks": [
+  {
+   "label": "PRO X Superlight 2 e PRO X Superlight 2 DEX no Mercado Livre",
+   "store": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825"
+  }
+ ],
+ "author": "Kauan Kelvin",
+ "category": "Tecnologia",
+ "contentHtml": "<p>O PRO X Superlight 2 é o mouse que a Logitech construiu junto com jogadores profissionais, e em dezembro de 2026 ele continua sendo a referência mais segura do competitivo: 60 gramas, sensor HERO 2 e uma proposta simples — nada de botão sobrando, nada de luz, só o essencial para mirar. A pergunta não é se ele é bom. É se ele é o certo para a sua mão, para o seu grip e para o seu bolso.</p><h2>O que o sensor HERO 2 entrega na prática</h2><p>O HERO 2 trabalha de 100 a 44.000 DPI, com velocidade máxima de 888 IPS e aceleração de até 88 G, sem suavização, aceleração artificial ou filtragem no sinal, segundo a Logitech. Na prática, isso significa que o mouse acompanha flicks rápidos em sensibilidade baixa sem perder o rastreio — o cenário que mais expõe sensor fraco em FPS tático. A taxa de atualização sem fio chega a 8.000 Hz no receptor LIGHTSPEED, o que derruba o intervalo de resposta para 0,125 ms. É um número que só faz diferença para quem já joga em nível alto, mas é o padrão que a categoria adotou em 2026.</p><p>Os switches são os LIGHTFORCE, híbridos óptico-mecânicos, com vida útil estimada em 70 milhões de cliques. O clique é firme e rápido, sem o duplo clique que assombrava gerações anteriores de switches mecânicos puros.</p><h2>Bateria: o número de 95 horas tem asterisco</h2><p>A Logitech anuncia até 95 horas de bateria — mas esse número vale para a taxa de 1.000 Hz. Subir para 8.000 Hz derruba a autonomia para algo em torno de um dia de uso contínuo, na casa das 20 horas. É o preço do polling alto, e vale para qualquer mouse da categoria. Quem joga com 1.000 Hz, o padrão de quase todo mundo, carrega o mouse uma vez por semana, no máximo.</p><h2>Superlight 2 ou DEX: a diferença é o formato</h2><p>O Superlight 2 simétrico serve a qualquer mão — destra ou canhota — e a qualquer grip: palm, claw ou fingertip. O DEX, lançado depois, mantém exatamente as mesmas especificações — 60 g, HERO 2, 8.000 Hz e 95 horas — num corpo assimétrico, mais alto e inclinado, feito para destros. Quem joga de palm grip ou sente o pulso cansar em sessões longas tende a preferir o DEX. Quem alterna de grip, ou é canhoto, fica com o simétrico.</p><p>Os dois têm cinco botões e nenhum LED RGB. A escolha é ergonomia, não desempenho.</p><h2>O kit que acompanha</h2><p>A Logitech posiciona o teclado PRO X TKL como o par natural do mouse: sem teclado numérico, com switches mecânicos trocáveis e o mesmo desenho discreto. Não é obrigatório — qualquer teclado serve —, mas o conjunto faz sentido para quem monta o setup do zero e quer o mesmo padrão de construção nos dois periféricos. Um mousepad grande, de pano, completa o kit: com sensor de 44.000 DPI, o que limita a precisão é a superfície, não o mouse.</p><h2>Preço: o que se sabe</h2><p>Na loja oficial da Logitech nos Estados Unidos, o PRO X Superlight 2 custa US$ 159,99 — e estava por US$ 149,99 em promoção no dia 6 de dezembro de 2026. O DEX sai pelo mesmo valor cheio, US$ 159,99. No Brasil, o preço varia por loja e por cor, então vale conferir o valor no dia da compra e comprar em loja confiável.</p><h2>Veredito</h2><p>Para quem joga FPS competitivo e quer um mouse leve sem abrir mão de bateria e construção, o Superlight 2 continua sendo a compra mais segura de 2026 — e o DEX é a melhor versão dele para destros de palm grip. Para quem joga de tudo um pouco, ou quer RGB e mais botões, há opções mais baratas que entregam 90% da experiência. O Superlight 2 não é o mouse mais barato, nem o mais leve, nem o mais cheio de recursos. É o mais difícil de errar.</p>",
+ "cover": {
+  "alt": "Close do scroll e do mecanismo interno do PRO X Superlight 2 em preto, em imagem oficial de divulgação da Logitech.",
+  "caption": "O PRO X Superlight 2 em close: 60 gramas e sensor HERO 2 são a base da proposta do mouse competitivo da Logitech.",
+  "credit": "Logitech G",
+  "src": "/images/posts/mouse-gamer-pro-x-superlight-2-guia.webp"
+ },
+ "editorias": [
+  "tecnologia"
+ ],
+ "id": "16",
+ "isFeaturedReview": false,
+ "isHero": false,
+ "isTrending": false,
+ "kicker": "GUIA DE COMPRA",
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 5,
+ "slug": "mouse-gamer-pro-x-superlight-2-guia",
+ "sources": [
+  {
+   "name": "Logitech G — PRO X Superlight 2 (página oficial)",
+   "type": "primary",
+   "url": "https://www.logitechg.com/en-us/shop/p/pro-x2-superlight-wireless-mouse"
+  },
+  {
+   "name": "Tom's Hardware — Logitech G Pro X Superlight 2 Dex Review",
+   "type": "secondary",
+   "url": "https://www.tomshardware.com/peripherals/gaming-mice/logitech-g-pro-x-superlight-2-dex-review"
+  }
+ ],
+ "status": "published",
+ "subtitle": "60 gramas, sensor HERO 2 de 44.000 DPI e até 95 horas de bateria: o que o mouse competitivo da Logitech entrega — e quando o modelo DEX faz mais sentido.",
+ "tags": [
+  "mouse-gamer",
+  "logitech-g",
+  "pro-x-superlight-2",
+  "fps",
+  "hardware"
+ ],
+ "title": "PRO X Superlight 2: o mouse leve da Logitech ainda é referência em 2026",
+ "updatedAt": "2026-12-06T11:52:00-03:00"
+}

@@ -1,0 +1,47 @@
+{
+ "affiliateLinks": [
+  {
+   "label": "SSDs NVMe Gen5 e Gen4 no Mercado Livre",
+   "store": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825"
+  }
+ ],
+ "author": "Kauan Kelvin",
+ "category": "Tecnologia",
+ "contentHtml": "<p>O SSD NVMe PCIe 5.0 chegou ao número que parecia inalcançável há dois anos: o Samsung 9100 PRO, referência de topo da categoria, lê a até 14.800 MB/s e escreve a até 13.400 MB/s, segundo o datasheet oficial da Samsung. É quase o dobro de um bom Gen4. A pergunta que fica é se esse número muda alguma coisa no seu uso — porque, para muita gente, não muda. Este guia separa quando o Gen5 vale o investimento e quando ele é dinheiro parado no slot M.2.</p><h2>O que o 9100 Pro entrega</h2><p>Os números são do datasheet oficial da Samsung, revisão 2.0: interface PCIe 5.0 x4 com NVMe 2.0, formato M.2 2280, capacidades de 1 TB, 2 TB, 4 TB e 8 TB. A leitura sequencial chega a 14.800 MB/s nos modelos de 4 TB e 8 TB (14.700 MB/s nos de 1 TB e 2 TB) e a escrita sequencial a 13.400 MB/s (13.300 MB/s no de 1 TB). A leitura aleatória chega a 2.200 mil IOPS e a escrita aleatória a 2.600 mil IOPS nos modelos maiores. A garantia é de 5 anos, limitada, com resistência de 600 TB escritos no modelo de 1 TB, 1.200 TB no de 2 TB, 2.400 TB no de 4 TB e 4.800 TB no de 8 TB. O drive é retrocompatível com PCIe 4.0 e 3.0 — funciona em placa mais antiga, mas no ritmo da interface dela. O detalhe físico que importa: os modelos de 1 TB a 4 TB têm no máximo 2,38 mm de espessura, e o de 8 TB tem 3,88 mm. O próprio datasheet avisa para conferir as especificações do equipamento antes de instalar o modelo de 8 TB.</p><h2>Quando o Gen5 faz diferença</h2><p>O Gen5 brilha onde há volume grande de dados em sequência: copiar pastas de dezenas de gigabytes, editar vídeo em 4K com arquivos pesados no timeline e trabalhar com bancos de dados e máquinas virtuais. Nesses usos, o dobro de velocidade sequencial aparece no relógio. Em jogos, a história é outra: o carregamento de fases depende mais da leitura aleatória e do motor do jogo do que da velocidade sequencial máxima, e a diferença entre um bom Gen4 e o 9100 PRO no carregamento é pequena — segundos, não minutos. O DirectStorage, que deixa a GPU puxar dados direto do SSD, também não exige Gen5: ele funciona no Gen4. Ou seja, para jogar, o Gen5 é conforto futuro, não necessidade de hoje.</p><h2>No PS5</h2><p>A Samsung lista o PlayStation 5 entre as aplicações do 9100 PRO no próprio datasheet, e o SSD é compatível com o slot de expansão do console. Mas há dois limites: o slot do PS5 é PCIe 4.0, então o 9100 PRO roda no ritmo do Gen4 dentro do console — você paga pelo Gen5 e usa metade da velocidade; e o PS5 exige dissipador no SSD do slot de expansão, então é preciso comprar a versão com dissipador ou instalar um dissipador compatível. Para o PS5, um bom Gen4 com dissipador custa menos e entrega exatamente o mesmo desempenho que o 9100 PRO entregaria lá dentro.</p><h2>Antes de comprar: o checklist</h2><p>Primeiro, confira se a sua placa-mãe tem slot M.2 PCIe 5.0 — sem ele, o Gen5 vira Gen4. Segundo, veja se há dissipador no slot ou se o SSD traz o seu próprio: drive Gen5 esquenta, e sem dissipação ele reduz a velocidade para se proteger. Terceiro, meça a espessura disponível: o modelo de 8 TB, com 3,88 mm, pode não caber em alguns notebooks e no slot do PS5. Quarto, pense na capacidade: 1 TB enche rápido com jogos atuais, e 2 TB é o patamar confortável para quem joga e trabalha na mesma máquina.</p><h2>Veredito</h2><p>Vale a pena se você edita vídeo, move arquivos gigantes com frequência ou está montando um PC novo com placa-mãe Gen5 e quer o topo por vários anos: o 9100 PRO é a referência certa, com 2 TB como ponto de equilíbrio entre preço e espaço. Não vale se o uso é só jogar e navegar: um SSD Gen4 de 2 TB entrega a mesma experiência por bem menos, e a diferença de preço paga outro upgrade — ou mais jogos. E no PS5, nem pense duas vezes: Gen4 com dissipador é a compra certa. Ofertas de SSDs NVMe Gen5 e Gen4 estão no perfil de afiliado do Éter Geek no Mercado Livre.</p><blockquote>Gen5 é velocidade de sobra para quase todo mundo. A pergunta não é se o SSD é rápido — é se o seu uso consegue gastar essa velocidade.</blockquote>",
+ "cover": {
+  "alt": "Capa tipográfica do Éter Geek com o monograma É em brasa sobre fundo papel: SSD NVMe Gen5 vale a pena?",
+  "caption": "Guia do SSD NVMe PCIe 5.0 com o Samsung 9100 PRO como referência.",
+  "credit": "Éter Geek",
+  "src": "/images/posts/ssd-nvme-pcie-5-0-vale-a-pena-9100-pro.webp"
+ },
+ "editorias": [
+  "tecnologia"
+ ],
+ "id": "24",
+ "isFeaturedReview": false,
+ "isHero": false,
+ "isTrending": false,
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 6,
+ "slug": "ssd-nvme-pcie-5-0-vale-a-pena-9100-pro",
+ "sources": [
+  {
+   "name": "Samsung — SSD 9100 PRO Datasheet Rev. 2.0 (PDF oficial)",
+   "publisher": "Samsung",
+   "type": "primary",
+   "url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf"
+  }
+ ],
+ "status": "published",
+ "subtitle": "Leitura de até 14.800 MB/s no datasheet oficial — mas velocidade sequencial não é tudo. O guia mostra quando o Gen5 paga o investimento e quando o Gen4 resolve.",
+ "tags": [
+  "ssd",
+  "samsung",
+  "nvme",
+  "pcie-5",
+  "guia-de-compra"
+ ],
+ "title": "SSD NVMe PCIe 5.0 vale a pena em 2026? Guia com o 9100 Pro como referência",
+ "updatedAt": "2026-12-06T11:52:00-03:00"
+}

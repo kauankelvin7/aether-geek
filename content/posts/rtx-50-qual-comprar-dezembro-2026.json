@@ -1,0 +1,65 @@
+{
+ "affiliateLinks": [
+  {
+   "label": "Placas de vídeo GeForce RTX 50 no Mercado Livre",
+   "store": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825"
+  }
+ ],
+ "author": "Kauan Kelvin",
+ "category": "Tecnologia",
+ "contentHtml": "<p>A série GeForce RTX 50 chegou completa a dezembro de 2026: são sete modelos, da RTX 5050 à RTX 5090, todos na arquitetura Blackwell, com PCIe Gen 5 e DLSS 5. A página oficial da NVIDIA confirma a linha e o DLSS 5 com 3D-Guided Neural Rendering, que usa IA para reconstruir luz e materiais dentro da cena. É a primeira vez em anos que a prateleira não tem buraco óbvio — e é também por isso que a pergunta certa não é mais “qual é a melhor placa”, e sim “qual é a certa para a minha resolução”.</p><h2>A linha em números</h2><p>Os números oficiais da NVIDIA deixam a hierarquia clara. A RTX 5090 traz 32 GB de GDDR7 em barramento de 512 bits e 21.760 núcleos CUDA; a RTX 5080, 16 GB de GDDR7 em 256 bits e 10.752 núcleos; a RTX 5070 Ti, 16 GB de GDDR7 em 256 bits e 8.960 núcleos; a RTX 5070, 12 GB de GDDR7 em 192 bits e 6.144 núcleos; a RTX 5060 Ti existe em 16 GB e 8 GB de GDDR7 em 128 bits, com 4.608 núcleos; a RTX 5060 tem 8 GB de GDDR7 em 128 bits e 3.840 núcleos; e a RTX 5050 fecha a linha com 8 GB de GDDR6 em 128 bits e 2.560 núcleos. O consumo acompanha a escada: 575 W na 5090, 360 W na 5080, 300 W na 5070 Ti, 250 W na 5070, 180 W na 5060 Ti, 145 W na 5060 e 130 W na 5050 — e a fonte recomendada vai de 550 W a 1.000 W conforme o modelo. Antes de fechar a compra, confira se a sua fonte aguenta o modelo escolhido: placa nova com fonte no limite é o erro mais comum desse upgrade.</p><h2>1080p: RTX 5060 e 5060 Ti</h2><p>Para jogar em 1080p, a RTX 5060 dá conta dos jogos atuais com folga, e a RTX 5060 Ti é o passo seguinte para quem quer margem. O ponto de atenção é a VRAM: a 5060 tem 8 GB, e a 5060 Ti existe nas versões de 8 GB e 16 GB. Em 1080p, 8 GB ainda funcionam, mas já é o piso — texturas em qualidade alta em lançamentos recentes encostam nesse limite. Se a diferença de preço entre a 5060 Ti de 8 GB e a de 16 GB couber no orçamento, a versão de 16 GB é a compra mais segura para durar: é o mesmo chip, com o dobro de memória para os jogos dos próximos anos.</p><h2>1440p: RTX 5070 e 5070 Ti</h2><p>Em 1440p, o ponto de equilíbrio da linha é a RTX 5070, com 12 GB de GDDR7. Ela cobre a resolução com sobra para a maioria dos jogos e deixa o DLSS 5 fazer o trabalho pesado nos títulos com ray tracing. A RTX 5070 Ti, com 16 GB e barramento de 256 bits, é a escolha para quem joga em 1440p com taxa alta de quadros ou já pensa em dar o salto para 4K sem trocar de placa no ano que vem. Entre as duas, a diferença prática é memória e fôlego: a 5070 resolve o hoje, a 5070 Ti compra tempo.</p><h2>4K: RTX 5080 e 5090</h2><p>Em 4K, não tem atalho: a RTX 5080, com 16 GB, é a porta de entrada real, e a RTX 5090, com 32 GB, é a única placa da linha que trata 4K com tudo no máximo como rotina. O DLSS 5 com Multi Frame Generation ajuda as duas — a tecnologia gera até cinco quadros por quadro renderizado — mas geração de quadros não substitui VRAM: em 4K com texturas no máximo, 16 GB já é o mínimo confortável, e é aí que a 5090 se distancia. Para quem trabalha com criação além de jogar, os 32 GB e os 3.352 AI TOPS da 5090 pesam na decisão; para jogo puro, a 5080 entrega a experiência 4K por bem menos.</p><h2>Comprar agora ou esperar a Super?</h2><p>A RTX 50 Super não foi anunciada pela NVIDIA até 6 de dezembro de 2026, e tudo o que circula sobre ela é rumor. O que existe de concreto: o site BenchLife, de Taiwan, relatou no início de novembro que a NVIDIA planejava uma RTX 5080 com 24 GB de GDDR7 para o primeiro trimestre de 2027, substituindo a atual de 16 GB. Dias depois, o canal Board Channels afirmou que o lançamento de janeiro tinha sido cancelado, sem nova data, por causa do custo dos chips de memória GDDR7 de 3 GB. Os dois relatos não se anulam, mas mostram o mesmo quadro: a NVIDIA não confirmou nada, os parceiros não receberam os kits de desenvolvimento até o fim de outubro e o cronograma já mudou mais de uma vez. Esperar por uma placa que não foi anunciada, sem data e sem preço, é apostar no escuro. Quem precisa da placa agora compra a linha atual; quem pode esperar sem pressa, espera — mas sem contar com a Super em janeiro.</p><h2>Veredito</h2><p>Em 1080p, RTX 5060 Ti de 16 GB. Em 1440p, RTX 5070 — ou 5070 Ti para quem quer folga. Em 4K, RTX 5080 no mínimo, 5090 para quem quer o topo sem concessão. A regra que resume o guia: compre pela VRAM e pela resolução que você joga hoje, não pela promessa do próximo lançamento. A linha atual está completa, o DLSS 5 já está nas placas à venda e a Super segue sendo rumor — com direito a cancelamento de última hora. Ofertas das placas da linha estão no perfil de afiliado do Éter Geek no Mercado Livre, e o preço de varejo muda por loja: confira o valor no dia da compra antes de fechar.</p><blockquote>A pergunta não é qual RTX 50 é a melhor. É qual delas cabe na sua resolução, na sua fonte e no seu bolso — nessa ordem.</blockquote>",
+ "cover": {
+  "alt": "Half-Life 2 RTX com ray tracing ativado: luz e reflexos reconstruídos por IA na demonstração oficial da NVIDIA para a série RTX 50.",
+  "caption": "Half-Life 2 RTX com ray tracing ativado, na demonstração oficial da NVIDIA para a série RTX 50.",
+  "credit": "NVIDIA",
+  "src": "/images/posts/rtx-50-qual-comprar-dezembro-2026.webp"
+ },
+ "editorias": [
+  "tecnologia"
+ ],
+ "id": "22",
+ "isFeaturedReview": false,
+ "isHero": false,
+ "isTrending": false,
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 8,
+ "slug": "rtx-50-qual-comprar-dezembro-2026",
+ "sources": [
+  {
+   "name": "NVIDIA — GeForce RTX 50 Series (página oficial)",
+   "publisher": "NVIDIA",
+   "type": "primary",
+   "url": "https://www.nvidia.com/en-eu/geforce/graphics-cards/50-series/"
+  },
+  {
+   "name": "NVIDIA — Comparativo oficial das séries GeForce (especificações)",
+   "publisher": "NVIDIA",
+   "type": "primary",
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "name": "Notebookcheck — RTX 5080 de 24 GB cogitada para o 1º trimestre de 2027 (rumor)",
+   "publisher": "Notebookcheck",
+   "type": "secondary",
+   "url": "https://www.notebookcheck.net/Nvidia-s-rumoured-RTX-5080-24-GB-could-become-its-most-powerful-GeForce-GPU-available-in-2027.1422225.0.html"
+  },
+  {
+   "name": "Tech Insider — Lançamento de janeiro da RTX 5080 de 24 GB é dado como cancelado (rumor)",
+   "publisher": "Tech Insider",
+   "type": "secondary",
+   "url": "https://tech-insider.org/nvidia-rtx-50-super-delay-2026/"
+  }
+ ],
+ "status": "published",
+ "subtitle": "A linha Blackwell está completa, com sete modelos e DLSS 5. O guia separa por resolução, explica o papel da VRAM e responde se faz sentido esperar a próxima leva.",
+ "tags": [
+  "nvidia",
+  "rtx-50",
+  "geforce",
+  "placa-de-video",
+  "guia-de-compra"
+ ],
+ "title": "Qual RTX 50 comprar em dezembro de 2026 — e se vale esperar a Super",
+ "updatedAt": "2026-12-06T11:52:00-03:00"
+}

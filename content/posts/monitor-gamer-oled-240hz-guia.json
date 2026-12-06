@@ -1,0 +1,47 @@
+{
+ "affiliateLinks": [
+  {
+   "label": "Monitores gamer OLED no Mercado Livre",
+   "store": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825"
+  }
+ ],
+ "author": "Kauan Kelvin",
+ "category": "Tecnologia",
+ "contentHtml": "<p>Em dezembro de 2022, a LG apresentou os primeiros monitores OLED de 240 Hz do mundo, e o número que definiu a categoria foi 0,03 ms — o tempo de resposta dos painéis UltraGear 27GR95QE e 45GR95QE, anunciado no comunicado oficial da empresa. Quatro anos depois, 240 Hz com OLED virou o padrão do monitor gamer de ponta. A pergunta que resta é se o salto vale para o seu uso — porque OLED muda o jogo de um jeito e cobra o preço de outro.</p><h2>O que 240 Hz e 0,03 ms mudam na prática</h2><p>Taxa de atualização de 240 Hz significa 240 imagens por segundo na tela, e tempo de resposta de 0,03 ms significa que cada pixel muda de cor quase instantaneamente. Na prática, o movimento fica limpo: sem rastro, sem fantasma atrás do personagem, sem borrão na mira em movimento rápido. É a combinação que mais importa em jogos competitivos — Valorant, CS2, Apex — onde ver o inimigo um quadro antes decide o round. Para jogos de história e mundo aberto, a diferença existe, mas pesa menos: 144 Hz ou 165 Hz já entregam fluidez de sobra, e o que chama a atenção nesses jogos é o contraste do OLED, não a taxa.</p><h2>OLED ou IPS</h2><p>O OLED acende cada pixel individualmente, então o preto é preto de verdade e o contraste anunciado pela LG é de 1.500.000:1, com cobertura de 98,5% da gama de cores DCI-P3. Em cenas escuras — terror, ficção científica, jogos noturnos — a diferença para o IPS aparece na hora. O IPS continua com duas vantagens: preço bem menor e brilho maior em ambientes claros, além de não ter o risco de burn-in. Para uso misto — jogar, trabalhar, navegar, assistir — o IPS é a escolha sem preocupação. Para quem joga no escuro e prioriza imagem, o OLED é o salto. Os dois modelos de referência da LG mostram o leque: o 27GR95QE tem 27 polegadas com resolução QHD (2560 x 1440), e o 45GR95QE tem 45 polegadas curvas com proporção 21:9 e resolução WQHD (3440 x 1440), com curvatura de 800R. Ambos têm 240 Hz, 0,03 ms, HDMI 2.1, G-Sync Compatible e FreeSync Premium.</p><h2>Burn-in: o risco real e como mitigar</h2><p>Burn-in é a marca permanente que uma imagem estática deixa no painel OLED quando fica horas no mesmo lugar — barra de tarefas do Windows, HUD de jogo, logotipo de canal. É um risco real, não lenda, e é o motivo de o OLED exigir alguns cuidados que o IPS não pede: esconder a barra de tarefas, variar o conteúdo, não deixar a mesma tela parada por horas e usar os recursos de proteção do monitor, como a atualização de pixels. Os fabricantes evoluíram as proteções e as garantias ao longo das gerações, mas os termos variam por marca e modelo — confira a cobertura de burn-in na garantia antes de comprar, porque ela faz parte do preço real do monitor.</p><h2>27 polegadas QHD ou 45 ultrawide?</h2><p>O formato de 27 polegadas QHD é o padrão do competitivo: cabe na mesa, cabe no campo de visão e 1440p é a resolução em que as placas atuais entregam 240 Hz sem sufoco. O ultrawide curvo de 45 polegadas é outra proposta: imersão total, com a tela preenchendo a visão periférica, e espaço de sobra para trabalhar com várias janelas. O preço é a exigência: para empurrar 3440 x 1440 a 240 Hz, a placa de vídeo precisa ser de topo. Quem joga competitivo compra 27 polegadas; quem quer imersão e usa o monitor para trabalhar também, avalia o ultrawide com calma — e com a placa certa.</p><h2>Um aviso honesto sobre os modelos citados</h2><p>Os modelos 27GR95QE e 45GR95QE são de 2022 e 2023 — foram os primeiros OLED de 240 Hz do mundo, e é por isso que servem de referência para o que define a categoria. A linha UltraGear evoluiu desde então, com gerações mais novas de painel, mais brilho e mais recursos. Não trate os modelos citados como lançamento de 2026: antes de recomendar ou comprar um modelo específico, confira a linha UltraGear atual no Brasil, com preço e disponibilidade do dia.</p><h2>Veredito</h2><p>Vale se você joga competitivo e sente a diferença de fluidez, ou se joga no escuro e quer o melhor contraste que existe hoje: OLED de 240 Hz em 27 polegadas QHD é a compra certa. Não vale se o uso é misto, com horas de tela estática por dia, ou se a placa não sustenta 240 Hz na resolução escolhida — nesse caso, um IPS de 165 Hz entrega quase toda a experiência por bem menos, sem o cuidado extra do OLED. Ofertas de monitores gamer OLED estão no perfil de afiliado do Éter Geek no Mercado Livre.</p><blockquote>OLED de 240 Hz é o melhor monitor de jogos que existe. Também é o único que pede que você cuide dele — e essa é a conta que decide a compra.</blockquote>",
+ "cover": {
+  "alt": "Monitor LG UltraGear OLED curvo de 45 polegadas exibindo um jogo em tela ultrawide, modelo 45GR95QE.",
+  "caption": "LG UltraGear 45GR95QE: OLED curvo de 45 polegadas, 240 Hz e 0,03 ms de resposta.",
+  "credit": "LG",
+  "src": "/images/posts/monitor-gamer-oled-240hz-guia.webp"
+ },
+ "editorias": [
+  "tecnologia"
+ ],
+ "id": "15",
+ "isFeaturedReview": false,
+ "isHero": false,
+ "isTrending": false,
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 7,
+ "slug": "monitor-gamer-oled-240hz-guia",
+ "sources": [
+  {
+   "name": "LG — Comunicado oficial dos monitores UltraGear OLED 240 Hz (27GR95QE e 45GR95QE)",
+   "publisher": "LG",
+   "type": "primary",
+   "url": "https://www.lg.com/sg/about-lg/press-and-media/lg-launches-ultragear-gaming-monitors-with-worlds-first-240hz-oled-panel/"
+  }
+ ],
+ "status": "published",
+ "subtitle": "0,03 ms de resposta e contraste de 1.500.000:1 definiram a categoria — mas o OLED cobra cuidados que o IPS não pede. O guia separa quando o salto vale.",
+ "tags": [
+  "lg",
+  "ultragear",
+  "oled",
+  "monitor-gamer",
+  "guia-de-compra"
+ ],
+ "title": "Monitor gamer OLED 240 Hz: o salto que muda o jogo — e quando não vale",
+ "updatedAt": "2026-12-06T11:52:00-03:00"
+}

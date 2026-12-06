@@ -1,0 +1,48 @@
+{
+ "affiliateLinks": [
+  {
+   "label": "Archer GE800 e roteadores Wi-Fi 7 no Mercado Livre",
+   "store": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825"
+  }
+ ],
+ "author": "Kauan Kelvin",
+ "category": "Tecnologia",
+ "contentHtml": "<p>Trocar de roteador raramente é a primeira coisa que um jogador pensa — e, quando pensa, geralmente é tarde: o lag aparece na ranked, o download trava no meio da atualização e a culpa cai na internet. O Wi-Fi 7 muda parte dessa equação. O Archer GE800, topo da linha gamer da TP-Link, é o exemplo mais claro do que a nova geração promete: mais velocidade, menos espera e ferramentas pensadas para jogo. A pergunta é quando isso vale o investimento — e quando o problema está em outro lugar.</p><h2>O que é o Wi-Fi 7, sem jargão</h2><p>O Wi-Fi 7, padrão 802.11be, é a sétima geração do Wi-Fi. Três recursos importam para quem joga. O primeiro é a banda de 6 GHz, mais larga e menos congestionada que as de 2,4 e 5 GHz. O segundo é o canal de 320 MHz — o dobro da largura do Wi-Fi 6 —, que deixa passar mais dados de uma vez. O terceiro é o MLO (Multi-Link Operation): o dispositivo pode usar mais de uma banda ao mesmo tempo, o que reduz a latência e mantém a conexão estável quando uma banda fica congestionada. Nada disso aumenta a velocidade da sua internet. O que melhora é o caminho entre o seu PC ou console e o roteador.</p><h2>O que o GE800 entrega</h2><p>O Archer GE800 é um roteador tri-band BE19000: até 11.520 Mbps na banda de 6 GHz, 5.760 Mbps em 5 GHz e 1.376 Mbps em 2,4 GHz, somando 19 Gbps teóricos. Na prática, nenhum dispositivo usa tudo isso — os números são o teto do padrão, não a velocidade que chega no seu PC. O que importa mais está atrás: duas portas de 10 Gbps (uma combo SFP+/RJ45 para a WAN e uma WAN/LAN), duas portas de 2,5 Gbps e quatro de 1 Gbps. É o tipo de roteador que não vira gargalo nem com internet de 1 Gbps ou mais.</p><p>O lado gamer fica no Game Center: aceleração de jogos por QoS, porta dedicada que prioriza o tráfego do console ou PC ligado nela, aceleração de jogos mobile pelo aplicativo Tether e aceleração de servidores pela rede WTFast GPN, que promete encurtar o caminho até o servidor do jogo. Há ainda uma banda dedicada de 5 GHz para jogos e um painel que mostra estatísticas da rede em tempo real, incluindo ping.</p><h2>Quando o Wi-Fi 7 resolve — e quando não resolve</h2><p>O Wi-Fi 7 resolve três problemas: rede local lenta, muitos dispositivos disputando o ar e latência instável dentro de casa. Ele não resolve internet lenta, rota ruim até o servidor do jogo, nem Wi-Fi fraco por parede no caminho. Se o seu ping oscila porque o sinal atravessa dois cômodos e uma laje, nenhum roteador novo corrige isso sozinho — o caminho é cabo, ou um ponto de acesso mais perto do setup. Se a sua internet é de 500 Mbps e o roteador atual já entrega isso com folga no cabo, o GE800 não vai deixar o jogo mais rápido.</p><p>Também vale o óbvio: para aproveitar o Wi-Fi 7, os dispositivos precisam suportá-lo. Um celular ou placa Wi-Fi 6 não ganha nada com o roteador novo, além de uma rede menos congestionada.</p><h2>E as opções mais baratas?</h2><p>A TP-Link tem roteadores Wi-Fi 7 de entrada na linha Archer, como o BE400 e o BE550, para quem quer a banda de 6 GHz e o MLO sem as portas de 10 Gbps e o Game Center do GE800. São a escolha certa para quem joga no cabo, tem internet de até 1 Gbps e quer trocar o roteador pelos próximos anos, não pelo topo da linha. O GE800 faz sentido para quem tem internet acima de 1 Gbps, joga no Wi-Fi e quer as ferramentas de aceleração — ou simplesmente quer um roteador que não precise ser trocado tão cedo.</p><h2>Veredito</h2><p>O Archer GE800 é um roteador para quem já esgotou o resto do setup: internet rápida, dispositivos Wi-Fi 7 e uma casa em que a rede local é o gargalo. Para esse perfil, as portas de 10 Gbps e o Game Center justificam o topo da linha. Para todo o resto — internet de até 500 Mbps, jogo no cabo, poucos dispositivos — um Wi-Fi 7 de entrada entrega o que importa por bem menos. Antes de trocar o roteador, vale o teste mais barato: ligar o cabo, medir o ping e descobrir onde o lag realmente mora.</p>",
+ "cover": {
+  "alt": "Roteador TP-Link Archer GE800 preto, de design angular com iluminação laranja, em foto oficial de produto.",
+  "caption": "O Archer GE800 é o topo gamer da TP-Link: tri-band Wi-Fi 7 de até 19 Gbps, duas portas de 10 Gbps e Game Center.",
+  "credit": "TP-Link",
+  "src": "/images/posts/wi-fi-7-roteador-gamer-archer-ge800.webp"
+ },
+ "editorias": [
+  "tecnologia"
+ ],
+ "id": "29",
+ "isFeaturedReview": false,
+ "isHero": false,
+ "isTrending": false,
+ "kicker": "GUIA DE COMPRA",
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 5,
+ "slug": "wi-fi-7-roteador-gamer-archer-ge800",
+ "sources": [
+  {
+   "name": "TP-Link — Archer GE800 BE19000 Tri-Band Wi-Fi 7 Gaming Router (página oficial)",
+   "type": "primary",
+   "url": "https://www.tp-link.com/za/home-networking/wifi-router/archer-ge800/"
+  }
+ ],
+ "status": "published",
+ "subtitle": "Tri-band de até 19 Gbps, duas portas de 10 Gbps e aceleração de jogos: o roteador gamer da TP-Link resolve o lag — ou o problema está em outro lugar?",
+ "tags": [
+  "wi-fi-7",
+  "roteador",
+  "tp-link",
+  "archer-ge800",
+  "rede",
+  "hardware"
+ ],
+ "title": "Wi-Fi 7 no setup gamer: o Archer GE800 e quando trocar de roteador",
+ "updatedAt": "2026-12-06T11:52:00-03:00"
+}

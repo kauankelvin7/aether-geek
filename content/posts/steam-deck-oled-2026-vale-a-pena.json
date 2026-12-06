@@ -1,0 +1,57 @@
+{
+ "id": "25",
+ "slug": "steam-deck-oled-2026-vale-a-pena",
+ "title": "Steam Deck OLED em 2026: o portátil da Valve ainda é a melhor opção?",
+ "subtitle": "Tela HDR OLED de 90 Hz, bateria maior e o fim do modelo LCD: o Deck continua sendo o portátil mais coerente para quem vive no Steam — mas o preço subiu e o estoque oscila.",
+ "category": "Tecnologia",
+ "editorias": [
+  "tecnologia"
+ ],
+ "tags": [
+  "steam-deck",
+  "valve",
+  "portatil",
+  "oled",
+  "pc-gamer",
+  "hardware"
+ ],
+ "author": "Kauan Kelvin",
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "updatedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 6,
+ "cover": {
+  "src": "/images/posts/steam-deck-oled-2026-vale-a-pena.webp",
+  "alt": "Capa tipográfica do Éter Geek com o monograma É em brasa sobre fundo papel e o título da matéria sobre o Steam Deck OLED.",
+  "caption": "Steam Deck OLED: tela HDR de 7,4 polegadas e bateria de 50 Wh, segundo a Valve.",
+  "credit": "Éter Geek"
+ },
+ "isHero": false,
+ "isTrending": false,
+ "isFeaturedReview": false,
+ "status": "published",
+ "sources": [
+  {
+   "name": "Valve — Steam Deck (página oficial, specs e aviso de estoque)",
+   "url": "https://store.steampowered.com/steamdeck",
+   "type": "primary"
+  },
+  {
+   "name": "Tom's Hardware — Valve discontinues the $399 Steam Deck LCD",
+   "url": "https://www.tomshardware.com/video-games/handheld-gaming/valve-discontinues-the-most-affordable-steam-deck-usd399-lcd-version-on-the-way-out-as-new-starting-point-is-usd549",
+   "type": "secondary"
+  }
+ ],
+ "affiliateLinks": [
+  {
+   "label": "Steam Deck OLED no Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825",
+   "store": "Mercado Livre"
+  },
+  {
+   "label": "Cartão microSD e dock para Steam Deck no Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825",
+   "store": "Mercado Livre"
+  }
+ ],
+ "contentHtml": "<p>O Steam Deck OLED é o mesmo portátil de 2023 com a tela que ele sempre deveria ter tido: um painel HDR OLED de 7,4 polegadas, 1280 x 800, com taxa de atualização de até 90 Hz e pico de 1.000 nits em HDR (600 nits em SDR). A bateria de 50 Wh rende de 3 a 12 horas de jogo, e a própria Valve diz que a autonomia é de 30% a 50% maior que a do modelo LCD. O chip é um APU AMD de 6 nm, com Wi-Fi 6E. Em dezembro de 2026, a pergunta não é mais se o hardware é bom — é se ele ainda vale o preço e a espera.</p><h2>O que o OLED muda na prática</h2><p>A diferença mais visível é o contraste: no OLED cada pixel acende ou apaga sozinho, então o preto é preto de verdade e as cores ganham profundidade sem precisar de brilho exagerado. Em jogos escuros — terror, ficção científica, qualquer cena noturna — a mudança é imediata. Os 90 Hz também importam: a interface e os jogos que alcançam essa taxa ficam visivelmente mais fluidos que os 60 Hz do LCD, e a tela maior ocupa melhor a frente do aparelho.</p><p>A bateria maior é a segunda mudança que se sente no dia a dia. A Valve estima de 3 a 12 horas dependendo do jogo, com a medição feita a 30 fps, metade do brilho e metade do volume. Jogos leves passam fácil das 6 horas; jogos pesados em 90 Hz continuam drenando rápido. É um ganho real, mas não transforma o Deck num portátil de voo longo.</p><h2>O fim do LCD e o aviso de estoque</h2><p>A Valve encerrou a produção do Steam Deck LCD de 256 GB em dezembro de 2025. Quando o estoque acabou, no início de 2026, o OLED virou o único Deck novo à venda — e o preço de entrada subiu junto. A própria Valve avisa hoje na página oficial do produto que o OLED pode ficar sem estoque de forma intermitente em algumas regiões, por falta de memória e armazenamento. É o efeito direto da crise de componentes do fim de 2026: os mesmos chips de memória e SSD que faltam para PCs e celulares também limitam a produção do Deck.</p><p>Em maio de 2026 a Valve também reajustou os preços dos dois modelos OLED, citando o custo dos componentes — o aparelho em si não mudou. O valor exato varia por região e muda com o tempo, então confira na loja da Steam antes de decidir. E um aviso importante para o Brasil: o Steam Deck não é vendido oficialmente no país. Quem compra aqui depende de importação ou revenda, sem garantia local da Valve.</p><h2>A concorrência dos portáteis Windows</h2><p>Os portáteis com Windows ficaram mais fortes desde 2023: chips mais novos, telas de maior resolução e acesso direto a outras lojas além do Steam. O que nenhum deles entrega é a coerência do Deck. O SteamOS foi desenhado para o aparelho: suspender e retomar o jogo funciona como num console, a interface é feita para controle, e a verificação de compatibilidade diz antes da compra se o jogo roda bem. No Windows, o jogador ganha liberdade e perde esse acabamento — além de lidar com uma interface de desktop num aparelho de 7 polegadas.</p><p>O outro lado é que o hardware do Deck está parado no tempo. O APU é de 2023, e jogos lançados em 2026 já pedem concessões: resolução interna menor, 30 fps travados, configurações no médio. O Deck continua rodando a biblioteca Steam, mas a margem para os lançamentos mais pesados diminui a cada ano. A Valve já disse que só lança um sucessor quando houver um salto claro de desempenho, sem data anunciada.</p><h2>Veredito</h2><p>O Steam Deck OLED continua sendo a melhor opção para quem quer um portátil para a biblioteca Steam, sem lidar com Windows num aparelho pequeno: tela, bateria e acabamento de software seguem sem equivalente direto. Vale menos para quem quer rodar os lançamentos mais pesados no máximo, para quem precisa de garantia oficial no Brasil ou para quem não aceita pagar o preço reajustado de 2026. Se o preço e o estoque estiverem razoáveis na hora da compra, é o portátil certo. Se não estiverem, esperar — ou aceitar um portátil Windows — é a decisão mais sensata.</p>"
+}

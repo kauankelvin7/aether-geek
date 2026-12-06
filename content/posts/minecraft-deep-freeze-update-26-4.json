@@ -1,0 +1,49 @@
+{
+ "affiliateLinks": [
+  {
+   "label": "Minecraft (Java & Bedrock) — ofertas no Mercado Livre",
+   "store": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825"
+  }
+ ],
+ "author": "Kauan Kelvin",
+ "category": "Games",
+ "contentHtml": "<p>O último game drop de Minecraft em 2026 já tem data: Deep Freeze chega na terça-feira, 8 de dezembro, como Java Edition 26.4 e Bedrock Edition 26.70, no mesmo dia nas duas edições. A Mojang anunciou a data em 4 de dezembro, depois de fechar o ciclo de testes com o pre-release 3, em 1º de dezembro, e o primeiro release candidate, em 3 de dezembro.</p><p>É o quarto e último drop do ano, depois de Tiny Takeover (26.1), Chaos Cubed (26.2) e Wilderness Bound (26.3). E é o drop de inverno: tudo nele gira em torno do frio.</p><h2>Cavernas de gelo</h2><p>A novidade central são as cavernas de gelo, um novo bioma de caverna que surge sob biomas frios, feito de gelo compactado, neve e calcita. Lá dentro há estalactites de gelo que caem e machucam, cristais de gelo que brilham no escuro e fendas cobertas por gelo quebradiço — o Brittle Ice, que racha sob os seus pés até quebrar.</p><p>É um bioma que muda a lógica da mineração no subsolo: o chão não é confiável, a luz é escassa e o perigo vem de cima e de baixo ao mesmo tempo.</p><h2>O Frostbite</h2><p>O morador das cavernas de gelo é o Frostbite, uma variante congelada do zumbi. Ele ataca de perto, aplicando o novo efeito Freezing — que desacelera e causa dano ao longo do tempo — e de longe, arremessando bolas de gelo. Derrotar um Frostbite rende as bolas de gelo, que viram arma de arremesso ou ingrediente da Poção de Congelamento.</p><p>Os filhotes são mais rápidos que os adultos. A dica prática é a mesma de sempre em Minecraft: escudo na mão antes de descer.</p><h2>Para quem constrói</h2><p>Quem joga mais para construir do que para explorar também ganha material: conjuntos completos de blocos de gelo compactado e de neve — com escadas, lajes e muros — e uma família ampliada de blocos de calcita, com pilares, escadas, lajes e muros.</p><p>As jukeboxes também mudaram: colocar um baú sobre a jukebox faz ela tocar os discos guardados dentro, em sequência, como uma playlist. E há um disco novo, “Flurry”.</p><h2>Como jogar antes do dia 8</h2><p>Quem não quer esperar pode testar o conteúdo agora: no Java, basta abrir o launcher, ativar as versões de teste na aba de instalações e escolher o pre-release ou o release candidate do 26.4. No Bedrock, o conteúdo está no Minecraft Preview. A própria Mojang avisa: versões de teste podem corromper mundos, então faça backup ou jogue em uma pasta separada.</p><p>Vale lembrar que a versão nativa de Minecraft para o Nintendo Switch 2 chegou em 27 de outubro de 2026 — quem joga no console novo recebe o drop no mesmo dia 8, junto com todo mundo.</p><blockquote>Deep Freeze fecha 2026 com o bioma que faltava a Minecraft: o frio, enfim, virou lugar — e não só clima.</blockquote><p>Quatro drops em um ano, um por estação, e o de inverno é o mais hostil deles. Se você volta ao jogo só no fim do ano, este é o motivo.</p>",
+ "cover": {
+  "alt": "Capa editorial tipográfica do Éter Geek para Minecraft: Deep Freeze, com o monograma É em brasa sobre papel creme.",
+  "caption": "Capa editorial: o último game drop de 2026 chega em 8 de dezembro.",
+  "credit": "Éter Geek",
+  "src": "/images/posts/minecraft-deep-freeze-update-26-4.webp"
+ },
+ "dateRule": "published",
+ "editorias": [
+  "games"
+ ],
+ "id": "14",
+ "isFeaturedReview": false,
+ "isHero": false,
+ "isTrending": false,
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 6,
+ "slug": "minecraft-deep-freeze-update-26-4",
+ "sources": [
+  {
+   "accessedAt": "2026-12-06",
+   "name": "Minecraft — Minecraft 26.4 Pre-Release 3 (artigo oficial)",
+   "publisher": "Mojang",
+   "type": "primary",
+   "url": "https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-3"
+  }
+ ],
+ "status": "published",
+ "subtitle": "Cavernas de gelo, o zumbi Frostbite, efeito de congelamento e blocos novos fecham o ano de Minecraft — e já dá para testar tudo nas versões de teste.",
+ "tags": [
+  "minecraft",
+  "deep-freeze",
+  "mojang",
+  "java-edition",
+  "bedrock"
+ ],
+ "title": "Minecraft: Deep Freeze — o último game drop de 2026 chega em 8 de dezembro",
+ "updatedAt": "2026-12-06T11:52:00-03:00"
+}

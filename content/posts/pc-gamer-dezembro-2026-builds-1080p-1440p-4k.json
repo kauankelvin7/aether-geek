@@ -1,0 +1,72 @@
+{
+ "id": "18",
+ "slug": "pc-gamer-dezembro-2026-builds-1080p-1440p-4k",
+ "title": "PC gamer de dezembro de 2026: três builds por faixa de preço",
+ "subtitle": "Três configurações equilibradas para 1080p, 1440p e 4K, com a mesma base de CPU e SSD: o que muda é a placa de vídeo — e o orçamento não pode morrer só nela.",
+ "category": "Tecnologia",
+ "editorias": [
+  "tecnologia"
+ ],
+ "tags": [
+  "pc-gamer",
+  "rtx-50",
+  "ryzen",
+  "montagem",
+  "hardware",
+  "guia"
+ ],
+ "author": "Kauan Kelvin",
+ "publishedAt": "2026-12-06T11:52:00-03:00",
+ "updatedAt": "2026-12-06T11:52:00-03:00",
+ "readTimeMinutes": 7,
+ "cover": {
+  "src": "/images/posts/pc-gamer-dezembro-2026-builds-1080p-1440p-4k.webp",
+  "alt": "Capa tipográfica do Éter Geek com o monograma É em brasa sobre fundo papel e o título da matéria sobre builds de PC gamer.",
+  "caption": "Três builds de PC gamer para dezembro de 2026: 1080p, 1440p e 4K com base em RTX 50 e Ryzen 7 9800X3D.",
+  "credit": "Éter Geek"
+ },
+ "isHero": false,
+ "isTrending": false,
+ "isFeaturedReview": false,
+ "status": "published",
+ "sources": [
+  {
+   "name": "NVIDIA — GeForce RTX 50 Series (página oficial)",
+   "url": "https://www.nvidia.com/en-eu/geforce/graphics-cards/50-series/",
+   "type": "primary"
+  },
+  {
+   "name": "AMD — Ryzen 7 9800X3D (documento oficial de produto)",
+   "url": "https://www.amd.com/content/dam/amd/en/documents/products/processors/consumer/ryzen-9800x3d-hts-competitive.pdf",
+   "type": "secondary"
+  },
+  {
+   "name": "Samsung — SSD 9100 PRO Datasheet Rev. 2.0",
+   "url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
+   "type": "secondary"
+  }
+ ],
+ "affiliateLinks": [
+  {
+   "label": "Placas RTX 50 no Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825",
+   "store": "Mercado Livre"
+  },
+  {
+   "label": "Ryzen 7 9800X3D no Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825",
+   "store": "Mercado Livre"
+  },
+  {
+   "label": "SSD NVMe 9100 Pro no Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825",
+   "store": "Mercado Livre"
+  },
+  {
+   "label": "Fontes, gabinetes e DDR5 no Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/social/kk20260823111846825",
+   "store": "Mercado Livre"
+  }
+ ],
+ "contentHtml": "<p>Montar um PC gamer em dezembro de 2026 tem uma regra que não mudou: a placa de vídeo define a resolução que você joga, o processador define se ela consegue trabalhar, e o resto — fonte, refrigeração, SSD e memória — define se a máquina dura. As três builds abaixo usam a mesma base e mudam onde faz diferença. Nenhum preço está fixado aqui: memória e armazenamento estão caros e com oferta apertada no fim de 2026, e o preço de cada peça muda por loja e por semana. Levante os valores no dia da compra, com data e hora, antes de fechar qualquer configuração.</p><h2>A base comum das três builds</h2><p>O processador é o mesmo nas três: o Ryzen 7 9800X3D, com 8 núcleos Zen 5, boost de até 5,2 GHz e 104 MB de cache total, segundo a AMD. É o chip que menos limita a placa de vídeo em jogos, e a escolha se justifica nas três faixas: em 1080p ele sustenta taxas altas, em 1440p e 4K ele some do caminho. A placa-mãe é uma AM5 com slot M.2 PCIe 5.0 — o soquete AM5 é o mesmo desde 2022, o que deixa a porta aberta para trocar só o processador no futuro.</p><p>A memória é 32 GB de DDR5, o mínimo sensato para um PC novo em 2026: 16 GB já apertam com jogo, navegador e Discord abertos ao mesmo tempo. O armazenamento é o Samsung 9100 Pro, PCIe 5.0 x4, com leitura sequencial de até 14.800 MB/s e escrita de até 13.400 MB/s nos modelos de 2 TB ou mais, segundo o datasheet da Samsung. Se o orçamento apertar, um SSD Gen4 de boa marca entrega praticamente a mesma experiência em jogos por menos — o Gen5 só se paga em edição de vídeo e transferência de arquivos grandes.</p><h2>Build 1080p: alto desempenho sem exagero</h2><p>Placa de vídeo RTX 5060, Ryzen 7 9800X3D, 32 GB de DDR5, SSD 9100 Pro de 1 TB, fonte de 650 W com certificação 80 Plus Gold e gabinete com fluxo de ar decente. A RTX 5060 é a porta de entrada da linha Blackwell, com DLSS 5 e Multi Frame Generation, e dá conta de 1080p com folga na maioria dos jogos. Aqui o 9800X3D faz sentido se o foco for competitivo: em 1080p com monitor de 144 Hz ou mais, é o processador que mais aparece. Se o plano for jogar a 60 Hz numa TV, dá para gastar menos no CPU e subir o SSD para 2 TB.</p><h2>Build 1440p: o ponto de equilíbrio</h2><p>Placa de vídeo RTX 5070 Ti, o mesmo 9800X3D, 32 GB de DDR5, SSD 9100 Pro de 2 TB, fonte de 750 W 80 Plus Gold e refrigeração a ar de torre dupla ou water cooler de 240 mm. É a configuração mais equilibrada das três: a 5070 Ti leva 1440p com ray tracing e DLSS sem sufoco, e o conjunto não tem gargalo óbvio em nenhum ponto. O SSD de 2 TB importa aqui porque jogos atuais passam fácil dos 100 GB — 1 TB vira um exercício constante de desinstalar jogo.</p><h2>Build 4K: tudo no máximo, sem atalho</h2><p>Placa de vídeo RTX 5080, 9800X3D, 32 GB de DDR5, SSD 9100 Pro de 2 TB ou 4 TB, fonte de 850 W 80 Plus Gold e gabinete grande, com refrigeração à altura. Em 4K a placa de vídeo faz quase todo o trabalho, e a 5080 é a segunda da linha Blackwell, abaixo apenas da 5090. Não economize na fonte nem no fluxo de ar: placa e processador de topo geram calor de verdade, e um gabinete abafado tira desempenho de peça cara. A RTX 5090 fica de fora desta lista porque o salto de preço não acompanha o salto de desempenho para a maioria dos jogadores.</p><h2>O que não pode faltar em nenhuma das três</h2><p>Fonte é item de segurança, não de economia: uma fonte ruim pode levar outras peças junto, e a certificação 80 Plus Gold é o piso para estas configurações. Refrigeração também não é opcional — o 9800X3D não acompanha cooler na caixa. E atenção à placa-mãe: confirme que ela já vem com a BIOS atualizada para o processador, ou que permite atualizar sem CPU instalado.</p><p>Um aviso honesto sobre o momento: a linha RTX 50 Super não foi anunciada pela NVIDIA até dezembro de 2026. O que circula sobre uma RTX 5080 de 24 GB no primeiro trimestre de 2027 é rumor, publicado por sites como BenchLife e VideoCardz, não fato. Quem precisa do PC agora compra agora; quem pode esperar, espera por um anúncio oficial — não por um rumor.</p><h2>Veredito</h2><p>A build de 1440p é a recomendação geral: é onde cada real rende mais, sem gargalo e sem exagero. A de 1080p é a porta de entrada certa para quem joga competitivo ou tem orçamento limitado — e aceita upgrade de GPU depois, sem trocar o resto. A de 4K é para quem já tem o monitor e o orçamento: fora disso, o dinheiro da diferença entre a 5080 e a 5070 Ti compra monitor, SSD e periféricos melhores. Em qualquer uma das três, o equilíbrio vale mais que a peça mais cara da lista.</p>"
+}
