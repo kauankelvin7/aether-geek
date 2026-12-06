@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Kicker } from '@/design-system/ui/Kicker';
+import { Rule } from '@/design-system/ui/Rule';
 
 export const metadata: Metadata = {
   title: 'Contato',
@@ -8,24 +11,29 @@ export const metadata: Metadata = {
 export default function ContatoPage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
-      <h1 className="text-[clamp(1.9rem,6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-primary">Contato</h1>
-      <div className="article-body mt-6">
+      <Kicker>REDAÇÃO</Kicker>
+      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+        Contato
+      </h1>
+      <Rule variant="thin" className="mt-5" />
+      <div className="article-body mt-7">
         <p>
-          Pauta, correção, parceria ou só um papo sobre games e cinema: a redação responde pelo
-          e-mail oficial.
+          Pauta, correção factual, pedido de privacidade (LGPD) ou conversa sobre games, cinema,
+          séries e tecnologia: a redação responde pelo e-mail oficial.
         </p>
-        <p>
+        <p className="font-mono text-base">
           <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>
         </p>
         <h2>Antes de escrever</h2>
         <p>
-          Correções de matéria vão mais rápido se você mandar o link da matéria e o trecho em
-          questão. Sugestões de pauta funcionam melhor com a fonte oficial do assunto — é daí que a
-          nossa curadoria parte.
+          Correções de matéria são analisadas mais rápido quando você envia o link da página e a
+          fonte de referência. Todas as correções aceitas são publicadas no nosso{' '}
+          <Link href="/correcoes">Registro de Correções</Link>.
         </p>
         <p>
-          Não aceitamos publieditorial disfarçado de matéria nem nota de review combinada. Parcerias
-          comerciais, quando existirem, serão sempre identificadas como tal.
+          Sugestões de pauta funcionam melhor com link para o comunicado ou documentação oficial —
+          é daí que a nossa curadoria parte. Não aceitamos publieditorial disfarçado nem nota de
+          review combinada.
         </p>
       </div>
     </article>

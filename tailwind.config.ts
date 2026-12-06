@@ -1,49 +1,70 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Tailwind mapeado para os tokens semânticos Neo-Retrô Editorial v1.0.
- * As cores apontam para variáveis CSS (design-tokens.json / globals.css),
- * então claro/escuro trocam sem nenhuma classe `dark:`.
+ * Tailwind mapeado nos tokens semânticos do Aether DS (Direção A v1.0).
+ * Fonte única em src/design-system/tokens.css — claro (Papel) e noite (CRT)
+ * alternam via variáveis CSS sem duplicação de classes `dark:`.
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
+    screens: {
+      sm: '600px',
+      md: '900px',
+      lg: '1200px',
+      xl: '1280px',
+    },
+    borderRadius: {
+      none: '0px',
+      DEFAULT: '0px',
+    },
     extend: {
       colors: {
-        void: 'var(--bg-void)',
-        panel: 'var(--bg-panel)',
-        panelAlt: 'var(--bg-panel-alt)',
-        // aliases da etapa anterior → tokens semânticos
-        ink: 'var(--bg-void)',
-        primary: 'var(--text-ink)',
-        secondary: 'var(--text-muted)',
-        line: 'var(--border-rule)',
-        accent: 'var(--accent-ether)',
-        accent2: 'var(--accent-ember)',
-        ether: 'var(--accent-ether)',
-        ember: 'var(--accent-ember)',
-        mint: 'var(--accent-mint)',
-        gilt: 'var(--accent-gilt)',
-        sky: 'var(--accent-sky)',
-        onAccent: 'var(--text-on-accent)',
+        paper: 'var(--paper)',
+        paperAlt: 'var(--paper-alt)',
+        ink: 'var(--ink)',
+        ink2: 'var(--ink-2)',
+        ink3: 'var(--ink-3)',
+        rule: 'var(--rule)',
+        ember: 'var(--ember)',
+        moss: 'var(--moss)',
+        onEmber: 'var(--on-ember)',
+        onInk: 'var(--on-ink)',
+
+        /* Aliases semânticos de compatibilidade */
+        void: 'var(--paper)',
+        panel: 'var(--paper)',
+        panelAlt: 'var(--paper-alt)',
+        primary: 'var(--ink)',
+        secondary: 'var(--ink-2)',
+        subtle: 'var(--ink-3)',
+        line: 'var(--rule)',
+        accent: 'var(--ember)',
+        onAccent: 'var(--on-ember)',
       },
       fontFamily: {
-        sans: [
-          '"Bricolage Grotesque Variable"', '"Bricolage Grotesque"', 'system-ui', 'sans-serif',
-        ],
-        display: [
-          '"Bricolage Grotesque Variable"', '"Bricolage Grotesque"', 'system-ui', 'sans-serif',
-        ],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        pixel: ['Silkscreen', 'monospace'],
-      },
-      borderRadius: {
-        card: '4px',
-        panel: '6px',
+        display: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
+        serif: ['"Source Serif 4 Variable"', '"Source Serif 4"', 'Georgia', 'serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        pixel: ['"Pixelify Sans"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
-        reading: '65ch',
-        shell: '1200px',
+        reading: '66ch',
+        shell: '1248px',
+      },
+      spacing: {
+        gutter: '24px',
+      },
+      transitionDuration: {
+        fast: 'var(--dur-fast)',
+        base: 'var(--dur-base)',
+        slow: 'var(--dur-slow)',
+        xslow: 'var(--dur-xslow)',
+      },
+      transitionTimingFunction: {
+        editorial: 'var(--ease-out)',
+        stepped: 'var(--ease-step)',
       },
     },
   },

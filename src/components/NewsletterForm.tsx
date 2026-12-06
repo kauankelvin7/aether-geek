@@ -1,11 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
+import React, { useState } from 'react';
+import { Button } from '@/design-system/ui/Button';
+import { Input } from '@/design-system/ui/Input';
+import { NewsletterCoinSprite } from '@/design-system/sprites/PixelSprites';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
 
-/** Newsletter: POST para /api/newsletter com honeypot. Sem mailto, sem provedor externo. */
+/**
+ * Newsletter editorial (Seção 6.2 / 7.1 item 9):
+ * double opt-in, honeypot anti-bot, consentimento LGPD explícito e
+ * sprite de moeda pixelada de 8 quadros em CSS steps(8) na confirmação.
+ */
 export default function NewsletterForm() {
+  const { t } = useI18n();
   const [state, setState] = useState<State>('idle');
   const [message, setMessage] = useState('');
 
@@ -24,20 +34,30 @@ export default function NewsletterForm() {
         }),
       });
       const data = (await res.json()) as { message?: string; error?: string };
-      if (!res.ok) throw new Error(data.error ?? 'Não foi possível concluir agora.');
+      if (!res.ok) throw new Error(data.error ?? t.newsletter.errorFallback);
       setState('done');
       setMessage(data.message ?? 'Inscrição confirmada.');
     } catch (err) {
       setState('error');
-      setMessage(err instanceof Error ? err.message : 'Não foi possível concluir agora.');
+      setMessage(err instanceof Error ? err.message : t.newsletter.errorFallback);
     }
   }
 
   if (state === 'done') {
     return (
-      <p role="status" aria-live="polite" className="border border-mint bg-panelAlt px-4 py-3 text-sm text-primary">
-        {message} Toda semana, um resumo direto ao ponto — sem spam.
-      </p>
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex items-center gap-4 border border-[var(--ink)] bg-[var(--paper-alt)] px-4 py-4"
+      >
+        <NewsletterCoinSprite size={32} />
+        <div>
+          <p className="font-sans text-sm font-bold text-[var(--ink)]">{message}</p>
+          <p className="mt-0.5 font-sans text-xs leading-relaxed text-[var(--ink-2)]">
+            {t.newsletter.confirmedSuffix}
+          </p>
+        </div>
+      </div>
     );
   }
 
@@ -45,15 +65,15 @@ export default function NewsletterForm() {
     <form onSubmit={onSubmit} className="space-y-3" noValidate={false}>
       <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor="newsletter-email" className="sr-only">
-          Seu e-mail
+          {t.newsletter.emailLabel}
         </label>
-        <input
+        <Input
           id="newsletter-email"
           name="email"
           type="email"
           required
-          placeholder="seu@email.com"
-          className="min-h-[44px] w-full flex-1 border border-line bg-void px-4 py-2.5 font-mono text-sm text-primary placeholder:text-secondary focus:outline-none"
+          placeholder={t.newsletter.emailPlaceholder}
+          className="flex-1"
         />
         {/* Honeypot anti-bot: invisível para humanos */}
         <input
@@ -64,25 +84,32 @@ export default function NewsletterForm() {
           aria-hidden="true"
           className="hidden"
         />
-        <button
-          type="submit"
-          disabled={state === 'sending'}
-          className="btn-pixel pri min-h-[44px] disabled:opacity-60"
-        >
-          {state === 'sending' ? 'Enviando...' : 'Assinar grátis'}
-        </button>
+        <Button type="submit" variant="primary" disabled={state === 'sending'}>
+          {state === 'sending' ? t.newsletter.sending : t.newsletter.submit}
+        </Button>
       </div>
-      <label className="flex items-start gap-2 text-xs leading-relaxed text-secondary">
-        <input type="checkbox" name="consent" required className="mt-0.5" />
-        Aceito receber a newsletter do Aether Geek e sei que posso cancelar quando quiser, conforme a{' '}
-        <a href="/privacidade" className="underline underline-offset-2">Política de Privacidade</a>.
+      <label className="flex items-start gap-2.5 font-sans text-xs leading-relaxed text-[var(--ink-2)]">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 h-4 w-4 accent-[var(--ember)]"
+        />
+        <span>
+          {t.newsletter.consentPrefix}{' '}
+          <Link href="/privacidade" className="underline decoration-[var(--ember)] underline-offset-2">
+            {t.newsletter.privacyLink}
+          </Link>
+          .
+        </span>
       </label>
+      <p className="font-mono text-[0.72rem] text-[var(--ink-3)]">{t.newsletter.doubleOptInNote}</p>
       <div aria-live="polite">
-        {state === 'error' && (
-          <p role="alert" className="text-sm text-ember">
-            {message} Confira o e-mail digitado e tente de novo.
+        {state === 'error' ? (
+          <p role="alert" className="font-sans text-sm font-medium text-[var(--ember)]">
+            {message}
           </p>
-        )}
+        ) : null}
       </div>
     </form>
   );

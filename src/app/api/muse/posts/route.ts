@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
-import { PostSchema, loadAllPosts } from '@/lib/content';
+import { PostSchema, clearPostsCache, loadAllPosts } from '@/lib/content';
 import { requireMuseKey } from '@/lib/muse-auth';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'posts');
@@ -53,6 +53,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Já existe um post com esse slug.' }, { status: 409 });
   }
   fs.writeFileSync(postPath(parsed.data.slug), JSON.stringify(parsed.data, null, 2) + '\n');
+  clearPostsCache();
   return NextResponse.json({ ok: true, slug: parsed.data.slug }, { status: 201 });
 }
 
@@ -66,8 +67,11 @@ export async function PATCH(request: Request) {
   } catch {
     return NextResponse.json({ error: 'JSON inválido.' }, { status: 400 });
   }
-  const slug = body.slug as string | undefined;
-  if (!slug || !fs.existsSync(postPath(slug))) {
+  const slug = typeof body.slug === 'string' ? body.slug : undefined;
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return NextResponse.json({ error: 'Slug inválido.' }, { status: 400 });
+  }
+  if (!fs.existsSync(postPath(slug))) {
     return NextResponse.json({ error: 'Post não encontrado.' }, { status: 404 });
   }
   const current = JSON.parse(fs.readFileSync(postPath(slug), 'utf-8'));
@@ -77,5 +81,6 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: 'Schema inválido.', issues: parsed.error.issues }, { status: 422 });
   }
   fs.writeFileSync(postPath(slug), JSON.stringify(parsed.data, null, 2) + '\n');
+  clearPostsCache();
   return NextResponse.json({ ok: true, slug });
 }

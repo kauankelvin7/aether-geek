@@ -1,0 +1,101 @@
+'use client';
+
+import Link from 'next/link';
+import React, { useEffect, useState } from 'react';
+import type { Article } from '@/lib/domain';
+import { IconPause, IconPlay } from '@/design-system/icons';
+import { useI18n } from '@/lib/i18n/I18nProvider';
+import { TICKER_PAUSE_STORAGE_KEY } from './PreferencesModal';
+
+/**
+ * Ticker "Em pauta" (Seção 6.1 / 7.1 item 10):
+ * curadoria manual, pausa persistente em localStorage, pausa no hover/foco
+ * e lista estática (sem duplicação visual) quando prefers-reduced-motion está ativo.
+ */
+export function EmPautaTicker({ posts }: { posts: Article[] }) {
+  const { t } = useI18n();
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => setReducedMotion(mq.matches);
+    syncMotion();
+    mq.addEventListener?.('change', syncMotion);
+
+    const syncPause = () => {
+      try {
+        setPaused(window.localStorage.getItem(TICKER_PAUSE_STORAGE_KEY) === 'true');
+      } catch {
+        // ignore
+      }
+    };
+    syncPause();
+    window.addEventListener('aether-ticker-change', syncPause);
+    return () => {
+      mq.removeEventListener?.('change', syncMotion);
+      window.removeEventListener('aether-ticker-change', syncPause);
+    };
+  }, []);
+
+  function togglePause() {
+    const next = !paused;
+    setPaused(next);
+    try {
+      window.localStorage.setItem(TICKER_PAUSE_STORAGE_KEY, String(next));
+      window.dispatchEvent(new CustomEvent('aether-ticker-change', { detail: next }));
+    } catch {
+      // ignore
+    }
+  }
+
+  if (posts.length === 0) return null;
+
+  const items = reducedMotion ? posts : [...posts, ...posts];
+
+  return (
+    <div
+      className="border-b border-[var(--rule)] bg-[var(--paper-alt)]"
+      role="region"
+      aria-label={t.ticker.ariaLabel}
+    >
+      <div className="wrap flex items-stretch gap-2">
+        <span className="flex shrink-0 items-center gap-2 border-r border-[var(--rule)] py-2 pr-3 font-pixel text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[var(--ember)]">
+          <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[var(--ember)]" />
+          {t.ticker.label}
+        </span>
+        <div className="ticker-mask relative flex min-w-0 flex-1 items-center overflow-hidden py-1">
+          <div
+            className={`ticker-track flex w-max items-center gap-8 whitespace-nowrap ${
+              paused || reducedMotion ? 'paused' : ''
+            }`}
+          >
+            {items.map((p, i) => (
+              <Link
+                key={`${p.slug}-${i}`}
+                href={`/materia/${p.slug}`}
+                className="inline-flex min-h-[28px] items-center font-sans text-[0.8125rem] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                tabIndex={i >= posts.length ? -1 : 0}
+                aria-hidden={i >= posts.length}
+              >
+                <span className="mr-2 font-mono text-[0.72rem] font-bold uppercase text-[var(--ink)]">
+                  {p.kicker ?? p.category}
+                </span>
+                {p.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={togglePause}
+          aria-pressed={paused}
+          aria-label={paused ? t.ticker.resume : t.ticker.pause}
+          className="relative z-10 grid min-h-[36px] min-w-[40px] shrink-0 place-items-center border-l border-[var(--rule)] bg-[var(--paper-alt)] pl-2 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+        >
+          {paused ? <IconPlay size={16} /> : <IconPause size={16} />}
+        </button>
+      </div>
+    </div>
+  );
+}

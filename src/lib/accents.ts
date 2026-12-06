@@ -1,25 +1,24 @@
 /**
- * Acentos por editoria (Design System Neo-Retrô v1.0, seção 3.2).
- * Módulo PURO, sem Node/fs — seguro para Client Components.
- * (O mapa editorial completo, EDITORIAS, vive em src/lib/content.ts.)
+ * Acentos editoriais Aether DS (Direção A v1.0):
+ * A paleta é sóbria (papel, tinta, filete) com brasa (--ember) como único
+ * acento editorial, usado em no máximo 1 destaque por bloco.
+ * Mantemos o contrato de função para compatibilidade com rotas existentes.
  */
 export type AccentName = 'ether' | 'ember' | 'mint' | 'gilt' | 'sky';
 
 export const EDITORIA_ACCENT: Record<string, AccentName> = {
   games: 'ember',
-  cinema: 'gilt',
-  series: 'ether',
-  tecnologia: 'sky',
-  reviews: 'gilt',
-  anime: 'mint', // reservado — editoria futura
+  cinema: 'ember',
+  series: 'ember',
+  tecnologia: 'ember',
+  reviews: 'ember',
+  anime: 'mint',
 };
 
-/** Variável CSS do acento (ex.: accentVar('ember') -> 'var(--accent-ember)'). */
 export function accentVar(accent: AccentName): string {
-  return `var(--accent-${accent})`;
+  return accent === 'mint' ? 'var(--moss)' : 'var(--ember)';
 }
 
-/** Acento dominante a partir da lista de editorias de um post. */
 export function accentForEditorias(editorias: readonly string[]): AccentName {
-  return EDITORIA_ACCENT[editorias[0]] ?? 'ether';
+  return EDITORIA_ACCENT[editorias[0]] ?? 'ember';
 }

@@ -1,43 +1,71 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Kicker } from '@/design-system/ui/Kicker';
+import { Rule } from '@/design-system/ui/Rule';
 
 export const metadata: Metadata = {
   title: 'Sobre e Política Editorial',
-  description: 'Como o Aether Geek trabalha: curadoria humana com apoio de IA, fontes primárias e zero clickbait.',
+  description:
+    'Como o Aether Geek trabalha: curadoria humana com apoio de IA, fontes primárias, política de datas e zero clickbait.',
 };
 
 export default function SobrePage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
-      <h1 className="text-[clamp(1.9rem,6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-primary">Sobre o Aether Geek</h1>
-      <div className="article-body mt-6">
+      <Kicker>O JORNAL</Kicker>
+      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+        Sobre o Aether Geek
+      </h1>
+      <p className="mt-3 font-serif text-lg leading-relaxed text-[var(--ink-2)]">
+        Jornalismo digital de games, cinema, séries e tecnologia com contexto, fontes primárias e
+        zero clickbait.
+      </p>
+      <Rule variant="thin" className="mt-5" />
+
+      <div className="article-body mt-7">
         <p>
-          O Aether Geek é um blog de cultura pop em alta definição: games, cinema, séries,
-          tecnologia e reviews. Nasceu para fazer o contrário do que a internet virou — em vez de
-          correr atrás do clique, a gente corre atrás do contexto.
+          O Aether Geek nasceu para fazer o contrário do que a imprensa apressada de entretenimento
+          virou: em vez de perseguir o clique fácil, corremos atrás do contexto, da documentação
+          original e do texto que respeita o tempo de quem lê.
         </p>
-        <h2>Política editorial</h2>
+
+        <h2>Política editorial e uso transparente de IA</h2>
         <p>
-          Nossa curadoria é humana, feita a partir do Briefing Geek semanal, e conta com apoio de
-          IA (o Atlas, da Muse) para pesquisar, organizar e rascunhar. Nenhuma matéria é publicada
-          sem revisão humana e sem aprovação editorial explícita.
+          Nossa curadoria é humana, definida a partir do Briefing Geek de sábado, e conta com apoio
+          do <strong>Atlas (Muse)</strong> — nosso assistente editorial para coleta de comunicados
+          oficiais, checagem estrutural e rascunho. Nenhuma matéria vai ao ar sem revisão humana e
+          aprovação explícita da edição. Conheça os detalhes na página{' '}
+          <Link href="/equipe">Equipe e autoria</Link>.
         </p>
         <p>
-          Trabalhamos só com fontes primárias sempre que possível: páginas oficiais de estúdios,
-          fabricantes, distribuidoras e plataformas. Cada matéria lista suas fontes ao final do
-          texto, para você conferir por conta própria.
+          Trabalhamos com fontes primárias sempre que existem: páginas oficiais de estúdios,
+          fabricantes, notas técnicas, trailers oficiais e a obra analisada em si. Cada matéria
+          exibe uma caixa dedicada de fontes ao final do texto, diferenciando fontes primárias e
+          complementares.
         </p>
-        <h2>Reviews</h2>
+
+        <h2>Política de datas (Publicado, Atualizado e Revisitado)</h2>
         <p>
-          Nota não se compra e não se negocia. Reviews trazem nota numérica, prós, contras e
-          veredito curto, com os critérios na mesa. Se algo mudar depois da publicação — um patch,
-          uma correção de preço, um fato novo — a matéria é atualizada e a data de atualização fica
-          visível.
+          Transparência temporal é parte da confiança editorial. Diferenciamos explicitamente três
+          estados: <strong>Publicado</strong> (data da primeira edição), <strong>Atualizado</strong>{' '}
+          (quando um fato novo, patch ou correção altera o texto) e <strong>Revisitado</strong>{' '}
+          (quando uma obra de ano anterior volta à pauta por relevância atual). Nenhuma análise de
+          anos anteriores retorna à capa disfarçada de lançamento inédito.
         </p>
-        <h2>Correções</h2>
+
+        <h2>Reviews sem nota comprada</h2>
         <p>
-          Errou, corrige. Se você encontrar um erro, escreva para{' '}
-          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a> que a gente
-          verifica e corrige com registro da alteração.
+          Nota não se negocia. Reviews apresentam nota numérica de 0 a 10 com uma casa decimal,
+          medidor visual acessível, prós, contras e veredito objetivo. Se uma atualização posterior
+          mudar substancialmente a experiência, registramos a data e o motivo da revisão.
+        </p>
+
+        <h2>Correções e transparência</h2>
+        <p>
+          Errou, corrige — sem apagar a história. Todas as correções factuais ficam registradas no
+          corpo da matéria afetada e no índice público de <Link href="/correcoes">Correções</Link>.
+          Para reportar um erro, escreva para{' '}
+          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>.
         </p>
       </div>
     </article>

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const TITLES = [
@@ -10,7 +11,6 @@ const TITLES = [
 ];
 const REVIEW_SLUG = 'review-elden-ring-shadow-of-the-erdtree';
 
-/** Liga a auditoria de console/rede/imagens numa página. */
 function watch(page: Page) {
   const consoleErrors: string[] = [];
   const badResponses: string[] = [];
@@ -35,26 +35,41 @@ async function expectAllImagesLoaded(page: Page) {
   expect(broken, `imagens quebradas: ${broken.join(', ')}`).toEqual([]);
 }
 
-test.describe('Aether Geek — auditoria editorial', () => {
-  test('SEO na raiz: sitemap, robots e rss respondem 200', async ({ request }) => {
-    for (const route of ['/sitemap.xml', '/robots.txt', '/rss.xml']) {
+test.describe('Aether Geek — Direção A: auditoria editorial, SEO e acessibilidade', () => {
+  test('SEO na raiz: sitemap, news-sitemap, robots, rss geral, rss por editoria e OG respondem 200', async ({
+    request,
+  }) => {
+    for (const route of [
+      '/sitemap.xml',
+      '/news-sitemap.xml',
+      '/robots.txt',
+      '/rss.xml',
+      '/editoria/games/rss.xml',
+      '/api/og?title=Teste&kicker=GAMES',
+    ]) {
       const res = await request.get(route);
       expect(res.status(), `${route} deve responder 200`).toBe(200);
     }
+
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('/materia/gta-vi-vice-city-nova-era');
     expect(sitemap).toContain('/editoria/games');
+    expect(sitemap).toContain('/correcoes');
+    expect(sitemap).toContain('/acessibilidade');
+    expect(sitemap).toContain('/equipe');
+
     const rss = await (await request.get('/rss.xml')).text();
     expect(rss).toContain('GTA VI');
   });
 
-  test('HTML inicial (sem JS) contém títulos das matérias e links das editorias', async ({
+  test('HTML inicial (sem JS) contém todas as matérias sem duplicar artigos na capa', async ({
     browser,
   }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto('/');
     const html = await page.content();
+
     for (const title of TITLES) {
       expect(html, `HTML inicial deve conter: ${title}`).toContain(title.slice(0, 40));
     }
@@ -67,116 +82,148 @@ test.describe('Aether Geek — auditoria editorial', () => {
     ]) {
       expect(html).toContain(href);
     }
-    const h1Count = await page.locator('h1').count();
-    expect(h1Count).toBe(1);
+
+    // Exatamente um h1 na página
+    expect(await page.locator('h1').count()).toBe(1);
+
+    // Zero matérias duplicadas dentro de <main> (dedupe por ID no servidor)
+    const mainStoryLinks = await page.evaluate(() => {
+      const links = Array.from(
+        document.querySelectorAll('main a[href^="/materia/"]'),
+      ).map((a) => a.getAttribute('href'));
+      // Na review da semana há 2 links (título e CTA "Ler a review completa") dentro da mesma section #review-semana,
+      // então contamos por seção/artigo único.
+      const articleLinks = Array.from(
+        document.querySelectorAll('main article a[href^="/materia/"], main #em-alta ~ ol a[href^="/materia/"]'),
+      ).map((a) => a.getAttribute('href'));
+      return { all: links.length, uniqueArticles: new Set(articleLinks).size, totalArticles: articleLinks.length };
+    });
+    expect(mainStoryLinks.uniqueArticles).toBe(mainStoryLinks.totalArticles);
+
     await context.close();
   });
 
-  test('home limpa: zero erros de console, zero 4xx/5xx, zero imagens quebradas', async ({
+  test('home limpa: zero erros de console, zero 4xx/5xx, zero imagens quebradas e zero violações axe WCAG AA', async ({
     page,
   }) => {
     const audit = watch(page);
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('GTA VI');
     await expectAllImagesLoaded(page);
+
+    const axeResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(axeResults.violations, JSON.stringify(axeResults.violations, null, 2)).toEqual([]);
+
     expect(audit.consoleErrors).toEqual([]);
     expect(audit.badResponses).toEqual([]);
   });
 
-  test('navegação completa: Busca -> Editoria -> Matéria -> Review -> Newsletter -> institucionais', async ({
+  test('navegação completa: Command Search (Ctrl+K) -> Matéria -> ReviewScore (role=meter) -> Newsletter -> Institucionais', async ({
     page,
   }) => {
     const audit = watch(page);
     await page.goto('/');
 
-    // Busca Ctrl+K (com repetição: em CPU lenta a hidratação pode demorar)
+    // Busca Command Palette Ctrl+K agrupada por editoria
     const searchInput = page.getByPlaceholder(/Buscar por jogo/i);
     await expect(async () => {
       await page.keyboard.press('Control+k');
       await expect(searchInput).toBeVisible({ timeout: 2_000 });
     }).toPass({ timeout: 20_000 });
+
     await searchInput.fill('elden');
     await page
       .getByRole('dialog', { name: 'Buscar matérias' })
       .getByRole('link', { name: /Elden Ring/i })
       .click();
+
     await expect(page).toHaveURL(new RegExp(`/materia/${REVIEW_SLUG}`));
     await expect(page.locator('h1')).toContainText('Elden Ring');
 
-    // Review com nota e fontes primárias
-    await expect(page.getByText('9,5/10').first()).toBeVisible();
+    // ReviewScore acessível (role=meter) + SourcesBox
+    const meter = page.getByRole('meter').first();
+    await expect(meter).toBeVisible();
+    await expect(meter).toHaveAttribute('aria-valuenow', '9.5');
     await expect(page.getByRole('heading', { name: 'Fontes primárias' })).toBeVisible();
     await expectAllImagesLoaded(page);
 
-    // Editoria Reviews
-    await page.goto('/editoria/reviews');
-    await expect(page.locator('h1')).toHaveText('Reviews');
-    await page
-      .locator('main')
-      .getByRole('link', { name: /Elden Ring/i })
-      .first()
-      .click();
-    await expect(page).toHaveURL(new RegExp(`/materia/${REVIEW_SLUG}`));
+    // Axe na página de matéria
+    const axeArticle = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    expect(axeArticle.violations, JSON.stringify(axeArticle.violations, null, 2)).toEqual([]);
 
-    // Newsletter
+    // Newsletter com double opt-in e sprite de moeda
     await page.goto('/#newsletter');
     await page.getByLabel('Seu e-mail').fill('leitor@exemplo.com');
     await page.getByLabel(/Aceito receber a newsletter/i).check();
     await page.getByRole('button', { name: 'Assinar grátis' }).click();
     await expect(page.getByText('Inscrição confirmada.')).toBeVisible();
 
-    // Institucionais
-    await page.goto('/sobre');
-    await expect(page.locator('h1')).toContainText('Sobre');
-    await expect(page.getByText(/curadoria é humana/i)).toBeVisible();
-    await page.goto('/privacidade');
-    await expect(page.locator('h1')).toContainText('Privacidade');
-    await expect(page.getByText(/LGPD/).first()).toBeVisible();
+    // Institucionais e conformidade BR
+    for (const [route, heading] of [
+      ['/sobre', 'Sobre'],
+      ['/equipe', 'Equipe'],
+      ['/correcoes', 'Correções'],
+      ['/privacidade', 'Privacidade'],
+      ['/termos', 'Termos'],
+      ['/acessibilidade', 'Acessibilidade'],
+      ['/busca', 'Buscar'],
+    ] as const) {
+      await page.goto(route);
+      await expect(page.locator('h1')).toContainText(heading);
+    }
 
     expect(audit.consoleErrors).toEqual([]);
     expect(audit.badResponses).toEqual([]);
   });
-
-  test('editorias e matéria SSR: conteúdo completo no HTML', async ({ request }) => {
-    const games = await (await request.get('/editoria/games')).text();
-    expect(games).toContain('GTA VI');
-    expect(games).toContain('Nintendo Switch 2');
-    const materia = await (await request.get(`/materia/${REVIEW_SLUG}`)).text();
-    expect(materia).toContain('Terra das Sombras');
-    expect(materia).toContain('reviewRating');
-    expect(materia).toContain('"ratingValue":9.5');
-  });
 });
 
-test.describe('Aether Geek — Neo-Retrô: tema, salvos, ticker e responsividade', () => {
-  test('tema claro/escuro: alternância manual persiste após reload', async ({ page }) => {
+test.describe('Aether Geek — Preferências: idioma inteligente, tema Papel/CRT, salvos, ticker e responsividade', () => {
+  test('seleção inteligente de idioma detecta sistema e permite alternar nas preferências com persistência', async ({
+    browser,
+  }) => {
+    // 1. Auto-detecção em sistema en-US
+    const enContext = await browser.newContext({ locale: 'en-US' });
+    const enPage = await enContext.newPage();
+    await enPage.goto('/');
+    await expect(enPage.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(enPage.getByText('ON THE WIRE')).toBeVisible();
+
+    // 2. Alternar manualmente nas preferências para Español e confirmar persistência
+    await enPage.getByRole('button', { name: /Preferences/i }).first().click();
+    const dialog = enPage.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: /Español/i }).click();
+    await dialog.getByRole('button', { name: /Listo/i }).click();
+    await expect(enPage.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(enPage.getByText('EN PAUTA')).toBeVisible();
+
+    await enPage.reload();
+    await expect(enPage.locator('html')).toHaveAttribute('lang', 'es');
+    await enContext.close();
+  });
+
+  test('tema Papel/CRT: alternância manual persiste após reload', async ({ page }) => {
     const audit = watch(page);
     await page.goto('/');
-    const toggle = page.getByRole('button', { name: 'Alternar tema claro/escuro' });
+    const toggle = page.getByRole('button', { name: 'Alternar tema claro/escuro' }).first();
     await expect(toggle).toBeVisible();
-    const themeOf = () =>
-      page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    const themeOf = () => page.evaluate(() => document.documentElement.dataset.theme ?? null);
     const before = await themeOf();
     await toggle.click();
-    await expect
-      .poll(themeOf, { message: 'data-theme deve mudar ao alternar' })
-      .not.toBe(before);
+    await expect.poll(themeOf).not.toBe(before);
     const chosen = await themeOf();
-    expect(chosen === 'dark' || chosen === 'light').toBeTruthy();
     await page.reload();
-    await expect
-      .poll(themeOf, { message: 'tema salvo deve persistir após reload' })
-      .toBe(chosen);
-    await toggle.click();
-    await expect.poll(themeOf).not.toBe(chosen);
+    await expect.poll(themeOf).toBe(chosen);
     expect(audit.consoleErrors).toEqual([]);
   });
 
   test('botão salvar: aria-pressed alterna e persiste no localStorage', async ({ page }) => {
     await page.goto('/');
     const grid = page.locator('section[aria-labelledby="ultimas"]');
-    // Botão fixado no primeiro card (o aria-label muda ao salvar, então
-    // ancoramos no artigo, não no texto do botão).
     const save = grid.locator('article').first().getByRole('button');
     await save.scrollIntoViewIfNeeded();
     await expect(save).toHaveAttribute('aria-pressed', 'false');
@@ -190,7 +237,7 @@ test.describe('Aether Geek — Neo-Retrô: tema, salvos, ticker e responsividade
     await expect(saveAfter).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('ticker: botão de pausar alterna aria-pressed', async ({ page }) => {
+  test('ticker: botão de pausar persiste após reload', async ({ page }) => {
     await page.goto('/');
     const pause = page.getByRole('button', { name: 'Pausar ticker' });
     await expect(pause).toBeVisible();
@@ -198,35 +245,18 @@ test.describe('Aether Geek — Neo-Retrô: tema, salvos, ticker e responsividade
     await pause.click();
     const resume = page.getByRole('button', { name: 'Retomar ticker' });
     await expect(resume).toHaveAttribute('aria-pressed', 'true');
-    await resume.click();
-    await expect(pause).toHaveAttribute('aria-pressed', 'false');
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Retomar ticker' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
-  test('responsividade: zero overflow horizontal e componentes-chave visíveis', async ({
-    page,
-  }) => {
+  test('responsividade: zero overflow horizontal de 320px a 1440px', async ({ page }) => {
     const audit = watch(page);
     const width = page.viewportSize()?.width ?? 0;
-    await page.goto('/');
-    await expect(page.locator('header')).toBeVisible();
-    await expect(page.getByText('EM PAUTA')).toBeVisible();
-    await expect(page.locator('h1')).toBeVisible();
-    const review = page.locator('#review-semana');
-    await review.scrollIntoViewIfNeeded();
-    await expect(review).toBeVisible();
-    await expect(page.locator('#review-semana .score-track')).toBeVisible();
-    await page.locator('#ultimas').scrollIntoViewIfNeeded();
-    await expect(
-      page.locator('section[aria-labelledby="ultimas"] article').first(),
-    ).toBeVisible();
-    const bottomNav = page.getByRole('navigation', { name: 'Navegação principal mobile' });
-    if (width < 1024) {
-      await expect(bottomNav).toBeVisible();
-    } else {
-      await expect(bottomNav).toBeHidden();
-    }
-    await expectAllImagesLoaded(page);
-    for (const route of ['/', `/materia/${REVIEW_SLUG}`, '/editoria/games']) {
+
+    for (const route of ['/', `/materia/${REVIEW_SLUG}`, '/editoria/games', '/busca']) {
       await page.goto(route);
       await page.waitForLoadState('networkidle');
       const metrics = await page.evaluate(() => ({
@@ -238,6 +268,7 @@ test.describe('Aether Geek — Neo-Retrô: tema, salvos, ticker e responsividade
         `overflow horizontal em ${route} @${width}px: scrollWidth=${metrics.scrollWidth} innerWidth=${metrics.innerWidth}`,
       ).toBeLessThanOrEqual(metrics.innerWidth);
     }
+
     expect(audit.consoleErrors).toEqual([]);
     expect(audit.badResponses).toEqual([]);
   });

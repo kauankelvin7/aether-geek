@@ -1,25 +1,35 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { IconMoon, IconSun } from '@/design-system/icons';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 
 type Theme = 'light' | 'dark';
 
 /**
- * Alternância manual de tema (DS v1.0, seção 3.2): respeita
- * prefers-color-scheme por padrão; a escolha manual é persistida em
- * localStorage ('aether-theme') e aplicada via data-theme no <html>
- * pelo script inline do layout (sem flash, sem erro de hidratação).
+ * Alternância de tema Papel (claro) / CRT (noite).
+ * Persiste em localStorage ('aether-theme') e aplica data-theme no <html>.
  */
-export default function ThemeToggle() {
+export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
+  const { t } = useI18n();
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem('aether-theme');
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved);
-    } else {
-      setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    }
+    const sync = () => {
+      try {
+        const saved = window.localStorage.getItem('aether-theme');
+        if (saved === 'light' || saved === 'dark') {
+          setTheme(saved);
+        } else {
+          setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        }
+      } catch {
+        setTheme('light');
+      }
+    };
+    sync();
+    window.addEventListener('aether-theme-change', sync);
+    return () => window.removeEventListener('aether-theme-change', sync);
   }, []);
 
   function toggle() {
@@ -28,19 +38,26 @@ export default function ThemeToggle() {
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next: Theme = current === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    window.localStorage.setItem('aether-theme', next);
+    try {
+      window.localStorage.setItem('aether-theme', next);
+    } catch {
+      // ignore
+    }
     setTheme(next);
+    window.dispatchEvent(new CustomEvent('aether-theme-change', { detail: next }));
   }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label="Alternar tema claro/escuro"
-      title={theme === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'}
-      className="grid h-11 w-11 place-items-center border border-line bg-panel font-mono text-base text-secondary transition-colors hover:text-primary"
+      aria-label={t.utility.themeAria}
+      title={theme === 'dark' ? t.preferences.themeLight : t.preferences.themeDark}
+      className={`inline-flex items-center justify-center border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:border-[var(--ink)] hover:text-[var(--ink)] ${
+        compact ? 'h-8 w-8' : 'h-9 w-9'
+      }`}
     >
-      <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+      {theme === 'dark' ? <IconSun size={16} /> : <IconMoon size={16} />}
     </button>
   );
 }

@@ -1,78 +1,182 @@
+'use client';
+
 import Link from 'next/link';
-import { EDITORIAS, accentVar } from '@/lib/content';
-import Logo from './Logo';
+import React from 'react';
+import { BrandLogo } from '@/design-system/ui/Monogram';
+import { Rule } from '@/design-system/ui/Rule';
+import { IconRss } from '@/design-system/icons';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 
 const ASCII_SIG = String.raw`
    ▄▀█ █▀▀ ▀█▀ █ █ █▀▀ █▀█   █▀▀ █▀▀ █▀▀ █▄▀
    █▀█ ██▄  █  █▀█ ██▄ █▀▄   █▄█ ██▄ ██▄ █ █`.trim();
 
-/** Rodapé editorial: Editorias dinâmicas, institucionais e assinatura ASCII discreta. */
+/**
+ * Rodapé editorial em 4 colunas (Seção 6.2):
+ * Linha 1: monograma + frase editorial;
+ * Colunas: Editorias, O Aether Geek, Legal (LGPD + preferências de cookies) e Seguir;
+ * Linha final: copyright, acessibilidade, mapa do site e ASCII art easter egg discreto.
+ */
 export default function Footer() {
+  const { t, setPreferencesOpen } = useI18n();
+
+  const sections = [
+    { slug: 'games', label: t.nav.games },
+    { slug: 'cinema', label: t.nav.cinema },
+    { slug: 'series', label: t.nav.series },
+    { slug: 'tecnologia', label: t.nav.tecnologia },
+    { slug: 'reviews', label: t.nav.reviews },
+  ];
+
   return (
-    <footer className="mt-20 border-t border-line bg-panel pb-24 lg:pb-0">
-      <div className="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-secondary">
-            Cultura pop em alta definição. Games, cinema, séries e tecnologia com contexto, fontes
-            primárias e zero clickbait.
+    <footer className="mt-20 bg-[var(--paper)]">
+      <div className="wrap">
+        <Rule variant="double" />
+      </div>
+
+      {/* Linha 1: Monograma + frase editorial */}
+      <div className="wrap border-b border-[var(--rule)] py-7">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <Link href="/" aria-label="Aether Geek">
+            <BrandLogo monogramSize={32} wordmarkClassName="text-2xl" />
+          </Link>
+          <p className="max-w-md font-serif text-sm italic text-[var(--ink-2)] sm:text-right">
+            {t.siteTagline}
           </p>
-          <a href="/rss.xml" className="mt-4 inline-block font-mono text-sm text-accent hover:underline">
-            Feed RSS
-          </a>
         </div>
-        <nav aria-label="Editorias do rodapé">
-          <h2 className="font-mono text-[0.8rem] font-bold uppercase tracking-[0.08em] text-primary">
-            Editorias
+      </div>
+
+      {/* 4 Colunas editoriais */}
+      <div className="wrap grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <nav aria-label={t.footer.sectionsTitle}>
+          <h2 className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink)]">
+            {t.footer.sectionsTitle}
           </h2>
-          <ul className="mt-4 space-y-2.5">
-            {EDITORIAS.map((e) => (
-              <li key={e.slug}>
+          <ul className="mt-4 space-y-2.5 font-sans text-sm">
+            {sections.map((s) => (
+              <li key={s.slug}>
                 <Link
-                  href={`/editoria/${e.slug}`}
-                  className="font-mono text-sm text-secondary hover:text-primary"
-                  style={{ '--c': accentVar(e.accent) } as React.CSSProperties}
+                  href={`/editoria/${s.slug}`}
+                  className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
                 >
-                  <span aria-hidden="true" style={{ color: accentVar(e.accent) }}>▸ </span>
-                  {e.name}
+                  {s.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label="Institucional">
-          <h2 className="font-mono text-[0.8rem] font-bold uppercase tracking-[0.08em] text-primary">
-            O Aether Geek
+
+        <nav aria-label={t.footer.aboutTitle}>
+          <h2 className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink)]">
+            {t.footer.aboutTitle}
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/sobre" className="text-secondary hover:text-primary">Sobre e Política Editorial</Link></li>
-            <li><Link href="/contato" className="text-secondary hover:text-primary">Contato</Link></li>
-            <li><Link href="/privacidade" className="text-secondary hover:text-primary">Privacidade (LGPD)</Link></li>
-            <li><Link href="/termos" className="text-secondary hover:text-primary">Termos de Uso</Link></li>
+          <ul className="mt-4 space-y-2.5 font-sans text-sm">
+            <li>
+              <Link href="/sobre" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.aboutPolicy}
+              </Link>
+            </li>
+            <li>
+              <Link href="/equipe" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.teamLink}
+              </Link>
+            </li>
+            <li>
+              <Link href="/correcoes" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.correctionsLink}
+              </Link>
+            </li>
+            <li>
+              <Link href="/contato" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.contactLink}
+              </Link>
+            </li>
           </ul>
         </nav>
-        <div>
-          <h2 className="font-mono text-[0.8rem] font-bold uppercase tracking-[0.08em] text-primary">
-            No ar
+
+        <nav aria-label={t.footer.legalTitle}>
+          <h2 className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink)]">
+            {t.footer.legalTitle}
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-secondary">
-            Matérias novas toda semana, a partir da
-            curadoria do Briefing Geek de sábado.
-          </p>
-          <p className="mt-3 text-sm text-secondary">
-            Redação:{' '}
-            <a href="mailto:redacao@aethergeek.com.br" className="text-accent hover:underline">
-              redacao@aethergeek.com.br
-            </a>
+          <ul className="mt-4 space-y-2.5 font-sans text-sm">
+            <li>
+              <Link href="/privacidade" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.privacyLink}
+              </Link>
+            </li>
+            <li>
+              <Link href="/termos" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.termsLink}
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => setPreferencesOpen(true)}
+                className="text-left text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:text-[var(--ink)] hover:decoration-[var(--ember)]"
+              >
+                {t.footer.cookiePreferences}
+              </button>
+            </li>
+            <li>
+              <Link href="/acessibilidade" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.accessibilityLink}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-pixel text-[0.75rem] uppercase tracking-[0.06em] text-[var(--ink)]">
+            {t.footer.followTitle}
+          </h2>
+          <ul className="mt-4 space-y-2.5 font-sans text-sm">
+            <li>
+              <a
+                href="/rss.xml"
+                className="inline-flex items-center gap-2 text-[var(--ink-2)] hover:text-[var(--ink)]"
+              >
+                <IconRss size={16} className="text-[var(--ember)]" />
+                {t.footer.rssLink}
+              </a>
+            </li>
+            <li>
+              <a href="/#newsletter" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.newsletterLink}
+              </a>
+            </li>
+            <li>
+              <Link href="/busca" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.nav.searchPage}
+              </Link>
+            </li>
+            <li>
+              <a href="/sitemap.xml" className="text-[var(--ink-2)] hover:text-[var(--ink)]">
+                {t.footer.sitemapLink}
+              </a>
+            </li>
+          </ul>
+          <p className="mt-4 font-sans text-xs leading-relaxed text-[var(--ink-3)]">
+            {t.footer.scheduleNote}
           </p>
         </div>
       </div>
-      <div className="border-t border-line py-5">
-        <div className="wrap flex flex-col items-center gap-3 text-center">
-          <pre aria-hidden="true" className="ascii-sig">{ASCII_SIG}</pre>
-          <p className="font-mono text-xs text-secondary">
-            © 2026 Aether Geek — Cultura pop em alta definição.
-          </p>
+
+      {/* Linha final + ASCII art easter egg discreto */}
+      <div className="border-t border-[var(--rule)] py-6">
+        <div className="wrap flex flex-col items-center gap-4 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs text-[var(--ink-3)]">
+            <span>{t.footer.copyright}</span>
+            <Link href="/acessibilidade" className="hover:text-[var(--ink)]">
+              {t.footer.accessibilityLink}
+            </Link>
+            <a href="/sitemap.xml" className="hover:text-[var(--ink)]">
+              {t.footer.sitemapLink}
+            </a>
+          </div>
+          <pre aria-hidden="true" className="ascii-sig opacity-70">
+            {ASCII_SIG}
+          </pre>
         </div>
       </div>
     </footer>

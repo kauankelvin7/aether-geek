@@ -1,48 +1,101 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Kicker } from '@/design-system/ui/Kicker';
+import { Rule } from '@/design-system/ui/Rule';
+import { OpenPreferencesButton } from '@/components/layout/OpenPreferencesButton';
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidade',
-  description: 'Como o Aether Geek trata seus dados, em conformidade com a LGPD (Lei nº 13.709/2018).',
+  title: 'Política de Privacidade (LGPD)',
+  description:
+    'Como o Aether Geek trata dados pessoais em conformidade com a LGPD (Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).',
 };
 
-/** Adaptado das páginas legais do Leve (Privacy.tsx), ajustado para a newsletter do Aether Geek. */
 export default function PrivacidadePage() {
   return (
     <article className="mx-auto mt-10 max-w-reading">
-      <h1 className="text-[clamp(1.9rem,6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-primary">Política de Privacidade</h1>
-      <div className="article-body mt-6">
+      <Kicker>LGPD · LEI Nº 13.709/2018</Kicker>
+      <h1 className="mt-3 font-display text-[var(--text-h1)] font-black leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+        Política de Privacidade
+      </h1>
+      <p className="mt-3 font-mono text-xs text-[var(--ink-3)]">
+        Última atualização: 5 de dezembro de 2026 · Controlador: Aether Geek (Redação Editorial)
+      </p>
+      <Rule variant="thin" className="mt-5" />
+
+      <div className="article-body mt-7">
         <p>
-          Esta política explica, sem juridiquês desnecessário, quais dados o Aether Geek coleta,
-          por quê e quais são os seus direitos — em conformidade com a Lei Geral de Proteção de
-          Dados (LGPD, Lei nº 13.709/2018).
+          Esta política explica de forma direta quais dados o Aether Geek coleta, com qual base
+          legal e como você exerce seus direitos — em conformidade com a Lei Geral de Proteção de
+          Dados Pessoais (LGPD, Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).
         </p>
-        <h2>Quais dados coletamos</h2>
+
+        <h2>1. Princípio da minimização de dados</h2>
         <p>
-          O único dado pessoal que pedimos é o seu e-mail, quando você assina a newsletter. Não
-          pedimos nome, CPF, endereço ou qualquer dado sensível. A navegação no site não exige
-          cadastro.
+          A leitura das matérias é 100% aberta e não exige cadastro. Não coletamos CPF, nome
+          completo, endereço residencial ou qualquer dado pessoal sensível (Art. 5º, II da LGPD).
+          O único dado pessoal coletado voluntariamente é o seu endereço de e-mail quando você
+          assina a newsletter semanal.
         </p>
-        <h2>Para que usamos</h2>
+
+        <h2>2. Finalidade, base legal e retenção</h2>
+        <ul>
+          <li>
+            <strong>Newsletter (Briefing de Sábado):</strong> usamos seu e-mail exclusivamente para
+            enviar o resumo editorial semanal. A base legal é o seu <strong>consentimento explícito</strong>{' '}
+            (Art. 7º, I da LGPD), confirmado por double opt-in e revogável em 1 clique em qualquer envio.
+          </li>
+          <li>
+            <strong>Segurança e prevenção a abuso:</strong> registros técnicos mínimos de requisição
+            podem ser processados temporariamente em memória para limitação de taxa (rate limit) e
+            proteção contra spam, com fundamento no legítimo interesse de segurança da plataforma
+            (Art. 7º, IX da LGPD e Art. 15 do Marco Civil da Internet).
+          </li>
+          <li>
+            <strong>Retenção:</strong> seu e-mail permanece ativo apenas enquanto você mantiver a
+            assinatura; ao cancelar ou solicitar exclusão, os dados são eliminados definitivamente.
+          </li>
+        </ul>
+
+        <h2>3. Cookies, armazenamento local e terceiros</h2>
         <p>
-          Seu e-mail serve para uma coisa só: enviar a newsletter semanal do Aether Geek. A base
-          legal é o seu consentimento, dado no momento da assinatura. Não vendemos, não alugamos e
-          não compartilhamos sua lista com anunciantes.
+          O Aether Geek adota privacidade por padrão (<em>privacy by design</em>): não carregamos
+          scripts de publicidade comportamental, pixels de rastreamento ou fontes hospedadas em
+          servidores de terceiros em tempo de execução. Todas as fontes tipográficas são servidas
+          diretamente pelo próprio site.
         </p>
-        <h2>Seus direitos</h2>
         <p>
-          Você pode pedir a qualquer momento a confirmação, o acesso, a correção ou a exclusão dos
-          seus dados, além de revogar o consentimento — basta cancelar a assinatura ou escrever para{' '}
+          Utilizamos exclusivamente armazenamento local estritamente necessário no seu navegador para
+          lembrar suas escolhas de idioma, tema (Papel/CRT), pausa do ticker e matérias salvas.
+          Vídeos incorporados de plataformas externas (como YouTube via domínio{' '}
+          <code>youtube-nocookie.com</code>) ficam bloqueados atrás de uma fachada e só carregam
+          após o seu clique explícito.
+        </p>
+
+        <div className="my-6 border border-[var(--rule)] bg-[var(--paper-alt)] p-4 font-sans">
+          <p className="m-0 text-sm font-semibold text-[var(--ink)]">
+            Gerencie suas preferências de privacidade e cookies agora:
+          </p>
+          <div className="mt-3">
+            <OpenPreferencesButton />
+          </div>
+        </div>
+
+        <h2>4. Direitos do titular (Art. 18 da LGPD)</h2>
+        <p>
+          Você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos
+          dados, correção de dados incompletos ou desatualizados, eliminação, portabilidade e
+          revogação do consentimento. Para exercer qualquer direito, escreva para{' '}
           <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Respondemos em
-          até 15 dias, como manda a LGPD.
+          até 15 dias corridos, conforme o Art. 19 da LGPD.
         </p>
-        <h2>Cookies e medição</h2>
+
+        <h2>5. Encarregado pelo Tratamento de Dados (DPO — Art. 41)</h2>
         <p>
-          Usamos apenas o estritamente necessário para o site funcionar. Se um dia adotarmos
-          medição de audiência, esta página será atualizada antes, explicando o quê e por quê.
-        </p>
-        <h2>Encarregado de dados</h2>
-        <p>
-          Dúvidas sobre privacidade: <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>.
+          Encarregado (DPO): <strong>Kauan Kelvin — Redação Aether Geek</strong>. Canal oficial de
+          atendimento:{' '}
+          <a href="mailto:redacao@aethergeek.com.br">redacao@aethergeek.com.br</a>. Veja também os{' '}
+          <Link href="/termos">Termos de Uso</Link> e a nossa{' '}
+          <Link href="/acessibilidade">Declaração de Acessibilidade</Link>.
         </p>
       </div>
     </article>

@@ -1,4 +1,15 @@
+import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
+
+/**
+ * Comparação em tempo constante via hash SHA-256 + timingSafeEqual
+ * para não vazar nem conteúdo nem comprimento do segredo.
+ */
+export function safeEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a).digest();
+  const hashB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
 
 /** Protege as rotas /api/muse/* e /api/revalidate com a MUSE_API_KEY. */
 export function requireMuseKey(request: Request): NextResponse | null {
@@ -10,7 +21,7 @@ export function requireMuseKey(request: Request): NextResponse | null {
     );
   }
   const provided = request.headers.get('x-muse-api-key');
-  if (!provided || provided !== expected) {
+  if (!provided || !safeEqual(provided, expected)) {
     return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
   }
   return null;

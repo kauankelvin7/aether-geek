@@ -1,36 +1,48 @@
-# Aether Geek — Next.js
+# Aether Geek — Portal Editorial (Direção A v1.0)
 
-Cultura pop em alta definição. Portal editorial em **Next.js 15 (App Router) + TypeScript + Tailwind CSS**, refatoração do site estático original (`index.html` + `posts.js`) para SSR/SSG/ISR de verdade, pronto para a Vercel.
+Jornal digital de cultura pop e tecnologia — **contexto, fontes primárias e zero clickbait**. Implementado em **Next.js 15 (App Router) + React 19 + TypeScript estrito + Aether DS + Tailwind CSS**, pronto para deploy na Vercel.
 
-Site em produção (versão estática atual): https://aether-geek.vercel.app
+Produção: https://aether-geek.vercel.app
 
-## Rodar localmente
+## Comandos principais
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # build de produção
-npm run start      # serve o build
-npm run test:e2e   # Playwright: desktop 1440x900 + mobile 390x844
+npm run dev          # servidor local (http://localhost:3000)
+npm run typecheck    # verificação estrita TypeScript (tsc --noEmit)
+npm run test:unit    # Vitest: contraste WCAG AA, densidade/dedupe, i18n, XSS, rate limit e cache
+npm run muse -- review  # auditoria editorial de schema, fontes HTTPS e capas WebP
+npm run build        # build de produção (SSG/ISR)
+npm run test:e2e     # Playwright + axe-core WCAG 2.2 AA (1440px, 768px, 390px, 320px)
 ```
 
-## Estrutura
+## Identidade e Arquitetura (Direção A: Jornal Puro, Pixel só nos Acentos)
 
-- `src/app/` — rotas: `/`, `/editoria/[slug]`, `/materia/[slug]`, `/sobre`, `/privacidade`, `/termos`, `/contato`, `sitemap.ts`, `robots.ts`, `rss.xml/route.ts` (SEO na raiz) e `api/` (newsletter, muse, revalidate).
-- `content/posts/*.json` — as matérias, validadas por Zod em `src/lib/content.ts`.
-- `public/images/posts/*.webp` — capas otimizadas (16:9) + `cover-fallback.webp`.
-- `src/components/` — Header glass, BreakingTicker, SearchModal (Ctrl+K), BottomNav, ReviewSpotlight, PostCover com fallback editorial etc.
-- `scripts/muse-cli.mjs` — CLI de gerenciamento editorial do Atlas.
-- `MUSE_RULES.md` — manual operacional do agente. `DESIGN.md` + `design-tokens.json` — governança de design.
+- **Design System (`src/design-system/`):** tokens em 3 camadas (`tokens.css`, `tokens.ts`, `design-tokens.json`), paleta Papel (`#F6F2E8`) e CRT (`#101014`), monograma 7×7 (`Monogram.tsx`, `public/favicon.svg`), 27 ícones pixelados `24×24` (`icons/` + `public/icons-sprite.svg`), sprites `16×16`/`32×32` (`sprites/PixelSprites.tsx`) e primitivos acessíveis (`Button`, `Input`, `Kicker`, `Rule`, `Skeleton`, `EmptyState`, `ErrorState`, `Toast`).
+- **Header em 3 camadas e Navegação (`src/components/layout/`):** barra utilitária com data localizada e nº da edição, masthead com filete duplo, barra de editorias + disclosure "Mais", barra compacta sticky de 56 px via `transform`/`opacity`, `MobileDrawer` com focus trap e `inert`, `EmPautaTicker` com pausa persistente e `CommandSearch` (`Ctrl/⌘+K`) agrupado por editoria com WAI-ARIA `combobox`/`listbox`.
+- **Capa de densidade variável (`src/lib/cms/home-layout.ts` + `content/home-layout.json`):** alterna automaticamente entre **Rica** (>= 12 matérias), **Média** (6–11) e **Enxuta** (< 6), com deduplicação estrita por ID no servidor e módulos de serviço no meio da capa.
+- **Domínio, Mídia e Editorial (`src/components/editorial/`, `src/components/media/`):** `StoryCard` (6 variantes), `ReviewScore` com `role="meter"` de 10 segmentos, `SourcesBox` (fontes primárias e complementares), `CorrectionNotice`, `Byline` com regra de data (`published`/`updated`/`revisited`) e `ShareMenu`, `ReadingProgress`, `VideoPlayer`, `LoopClip` (GIF-como-vídeo respeitando `reduced-motion`), `Gallery`, `EmbedFacade` (`youtube-nocookie.com` / Vimeo `dnt=1` sob clique) e `BodyBlocks` (13 tipos de bloco).
+- **Seleção inteligente de idioma (`src/lib/i18n/`):** detecta automaticamente o idioma do sistema (`pt-BR`, `en`, `es`) e permite alternação persistente nas Preferências do site (`PreferencesModal`), sem uso de cookies de rastreamento.
+- **SEO, Cache e Segurança:**
+  - `/sitemap.xml`, `/news-sitemap.xml`, `/robots.txt`, `/rss.xml`, `/editoria/[slug]/rss.xml` e imagem OG dinâmica em `/api/og`.
+  - Revalidação ISR por tags e paths em `POST /api/revalidate` (com limpeza do cache em memória e autenticação em tempo constante via SHA-256).
+  - Sanitização por allowlist (`sanitize-html`), escape seguro de JSON-LD, CSP restritiva em `next.config.ts`, honeypot + rate limit em `/api/newsletter`.
+- **Conformidade legal Brasil:** páginas completas e atualizadas para **LGPD** (Lei nº 13.709/2018 — `/privacidade` + painel de preferências), **Marco Civil da Internet** (Lei nº 12.965/2014), **CDC / CONAR** e transparência fiscal (`/termos`), **Direitos Autorais** (Lei nº 9.610/1998), **LBI / WCAG 2.2 AA** (`/acessibilidade`), **Equipe e Autoria** (`/equipe`) e **Registro de Correções** (`/correcoes`).
 
-## Decisões desta refatoração
+## Estrutura de pastas
 
-- **Editorias:** a navegação usa 5 slugs — `games`, `cinema`, `series`, `tecnologia`, `reviews`. Os posts originais usam os rótulos `Games`, `Cinema & Séries`, `Tech` e `Reviews`; o campo `editorias[]` de cada post faz o mapeamento. Posts de "Cinema & Séries" aparecem nas duas editorias (cinema e series), porque o dataset original não separa filme de série por tags de forma confiável. `reviews` é uma editoria derivada: lista todo post que tem o bloco `review` com nota.
-- **Fontes do site:** pilha de fontes do sistema, sem Google Fonts — zero dependência de rede no build e zero erro de console por fonte.
-- **Imagens:** as 7 capas originais foram convertidas para WebP (máx. 1280px) com PIL e ficam em `public/images/posts/` com o nome do slug do post.
-- **Newsletter:** formulário próprio para `/api/newsletter` com honeypot e confirmação em página. Ainda não há provedor de e-mail contratado — a rota valida e confirma, e a persistência entra quando o provedor for escolhido, sem mudar o contrato.
-- **Glass com parcimônia:** `backdrop-filter` só no Header, no modal de busca e nos badges de capa. Listas usam superfície sólida (regra de performance herdada do KKMovies).
+- `src/design-system/` — tokens, monograma, ícones pixelados, sprites 2D e primitivos de UI.
+- `src/components/layout/` — MastheadHeader, MobileDrawer, CommandSearch, EmPautaTicker, HomeLayout, PreferencesModal, ReadingProgress, Footer.
+- `src/components/editorial/` — StoryCard, ReviewScore, ProsCons, SourcesBox, CorrectionNotice, Byline, TrendingRail, ServiceModules, BodyBlocks.
+- `src/components/media/` — VideoPlayer, LoopClip, Gallery, EmbedFacade.
+- `src/components/skeletons/` — SkeletonStoryCard, SkeletonRail, SkeletonArticle, SkeletonVideo, SkeletonReviewScore, SkeletonSearchResults.
+- `src/lib/` — domínio (`domain.ts`), adaptador CMS/capa (`cms/home-layout.ts`, `content.ts`), `i18n/`, `sanitize.ts`, `rate-limit.ts`, `cache.ts`, `muse-auth.ts`.
+- `content/posts/*.json` e `content/home-layout.json` — fonte única de conteúdo e curadoria da capa.
+- `docs/RELATORIO_IMPLEMENTACAO_DIRECAO_A.md` — relatório detalhado de implementação e evidências.
+- `.github/workflows/ci.yml` — pipeline CI completo (typecheck, Vitest, muse review, build, Playwright + axe WCAG 2.2 AA).
 
-## Origem das referências
+## Documentação complementar
 
-Arquitetura App Router, ticker, atribuição de fontes e fallback de capa adaptados do CritHit; padrões de Liquid Glass e componentes do KKMovies; governança de tokens e páginas legais do Leve. Nada foi copiado como código morto: cada peça foi reescrita para o Aether Geek.
+- [`DESIGN.md`](DESIGN.md) e [`design-tokens.json`](design-tokens.json) — governança do Aether DS (Direção A v1.0).
+- [`MUSE_RULES.md`](MUSE_RULES.md) e [`MUSE_SPEC.md`](MUSE_SPEC.md) — operação editorial do Atlas (Muse).
+- [`docs/RELATORIO_IMPLEMENTACAO_DIRECAO_A.md`](docs/RELATORIO_IMPLEMENTACAO_DIRECAO_A.md) — relatório completo da implementação.

@@ -1,1 +1,57 @@
-{"$schema":"https://design-tokens.github.io/community-group/format/","color":{"editoriaAccent":{"anime":"accent-mint (reservado — editoria futura)","cinema":"accent-gilt","games":"accent-ember","reviews":"accent-gilt","series":"accent-ether","tecnologia":"accent-sky"},"semantic":{"accent-ember":{"dark":"#ff6a4d","description":"Editoria Games, alertas e contras de review (--ember)","light":"#c9391a","type":"color"},"accent-ether":{"dark":"#9a8aff","description":"Identidade principal e editoria Séries (--ether)","light":"#5a45e6","type":"color"},"accent-gilt":{"dark":"#f4c542","description":"Editorias Cinema e Reviews, notas e destaques (--gilt)","light":"#8f6200","type":"color"},"accent-mint":{"dark":"#5ee6c4","description":"Anime (reservado), confirmações e prós de review (--mint)","light":"#07806a","type":"color"},"accent-sky":{"dark":"#5cc0ff","description":"Editoria Tecnologia (--sky)","light":"#0a6fb5","type":"color"},"bg-panel":{"dark":"#151230","description":"Cards, blocos de review, header, rodapé (--panel)","light":"#ffffff","type":"color"},"bg-panel-alt":{"dark":"#1d1940","description":"Superfície secundária, hover sutil, trilho da barra de nota (--panel2)","light":"#e8e6f7","type":"color"},"bg-void":{"dark":"#0d0b1a","description":"Fundo geral da página (--void do protótipo)","light":"#f1f0fb","type":"color"},"border-rule":{"dark":"#2d2858","description":"Divisores e molduras de 1px (--rule)","light":"#cfcbea","type":"color"},"text-ink":{"dark":"#ece7f7","description":"Texto principal de alto contraste (--ink)","light":"#191535","type":"color"},"text-muted":{"dark":"#a09ac4","description":"Metadados, legendas, resumos secundários (--mute)","light":"#5b5683","type":"color"},"text-on-accent":{"dark":"#0d0b1a","description":"Texto sobre badges/botões preenchidos (--on)","light":"#ffffff","type":"color"}}},"glass":{"badge":{"type":"other","value":"color-mix(in srgb, var(--bg-void) 72%, transparent) + blur(8px)"},"header":{"type":"other","value":"color-mix(in srgb, var(--bg-panel) 88%, transparent) + blur(10px)"},"usage":{"type":"other","value":"backdrop-filter permitido SOMENTE em: Header, modal de busca (Ctrl+K) e badges de destaque sobre capas. Nunca em listas longas de cards (regra de performance 60fps)."}},"layout":{"coverAspect":{"type":"other","value":"16 / 9"},"divider":{"type":"other","value":"1px solid var(--border-rule)"},"scrollPaddingTop":{"type":"other","value":"calc(env(safe-area-inset-top, 0px) + 118px) — compensa ticker + header fixos"},"sectionRhythm":{"type":"other","value":"48–64px desktop / 36–44px mobile"},"shellMaxWidth":{"type":"dimension","value":"1200px"},"shellPaddingX":{"type":"other","value":"clamp(16px, 3vw, 28px) + safe-area-inset"},"touchTarget":{"type":"other","value":"36–44px nos controles críticos mobile"}},"meta":{"name":"Aether Geek Design Tokens","rule":"80/20 — 80% leitura limpa, 20% pixel/ASCII/anime em tags, contadores, notas, divisores e rodapé","system":"Neo-Retrô Editorial (Design System v1.0)","themes":["light","dark"],"version":"1.0.0"},"motion":{"duration":{"type":"duration","value":"180ms"},"reducedMotion":{"type":"other","value":"@media (prefers-reduced-motion: reduce) desliga animações e smooth scroll"},"ticker":{"type":"other","value":"70s linear; pausa no hover/focus, no botão de pausar e com prefers-reduced-motion"}},"radius":{"card":{"type":"dimension","value":"4px"},"note":"Neo-Retrô usa cantos quase retos e molduras de 1px.","panel":{"type":"dimension","value":"6px"}},"typography":{"articleBody":{"type":"other","value":"1rem–1.125rem / line-height 1.7–1.75; parágrafos com 20–24px de respiro; coluna ~65ch"},"font-mono":{"type":"fontFamily","usage":"Datas, tempo de leitura, fontes, metadados e divisores. Pacote: @fontsource/jetbrains-mono (400/700).","value":"\"JetBrains Mono\", ui-monospace, monospace"},"font-pixel":{"type":"fontFamily","usage":"SOMENTE etiquetas curtas ([ GAMES ]), rankings 01–04, notas e selos. Nunca parágrafos. Pacote: @fontsource/silkscreen (400/700).","value":"\"Silkscreen\", monospace"},"font-sans":{"type":"fontFamily","usage":"Manchetes, subtítulos, resumos e corpo de matéria. Pacote: @fontsource-variable/bricolage-grotesque (local, sem Google Fonts em runtime).","value":"\"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", system-ui, sans-serif"},"readingMeasure":{"type":"dimension","value":"65ch"}}}
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "Aether DS — Direção A",
+    "version": "2.0.0",
+    "system": "Jornal Puro, Pixel só nos Acentos (v1.0)",
+    "themes": ["light", "dark"],
+    "principles": [
+      "Informação primeiro: pixel nunca atrapalha a leitura",
+      "Pixel é assinatura e não fantasia (máximo 3 lugares por tela)",
+      "Movimento com função: apenas transform e opacity",
+      "Zero layout shift: aspect-ratio e skeletons proporcionais",
+      "Confiança visível: fontes primárias, autoria, datas e correções",
+      "A pessoa editora manda na capa (slots nomeados + fallback + dedupe)"
+    ]
+  },
+  "color": {
+    "semantic": {
+      "paper": { "type": "color", "light": "#F6F2E8", "dark": "#101014", "description": "Superfície principal (Papel / CRT)" },
+      "paper-alt": { "type": "color", "light": "#EDE7D8", "dark": "#18181F", "description": "Superfície secundária para caixas editoriais e serviço" },
+      "ink": { "type": "color", "light": "#14141A", "dark": "#EDE8DC", "description": "Texto principal de altíssimo contraste" },
+      "ink-2": { "type": "color", "light": "#3A3A40", "dark": "#C9C4B8", "description": "Texto secundário e resumos" },
+      "ink-3": { "type": "color", "light": "#595962", "dark": "#9C978D", "description": "Metadados e legendas (ajustado para WCAG 2.2 AA >= 4.5:1 também sobre paper-alt)" },
+      "rule": { "type": "color", "light": "#B9B3A2", "dark": "#3A3A42", "description": "Filetes finos de 1px entre colunas e seções" },
+      "ember": { "type": "color", "light": "#B3361A", "dark": "#E8683F", "description": "Brasa — acento único em kickers, foco e estado ativo (máx. 1 por bloco)" },
+      "moss": { "type": "color", "light": "#1F6B4B", "dark": "#5CC999", "description": "Confirmações e prós de review" },
+      "skeleton-bg": { "type": "other", "value": "color-mix(in srgb, var(--ink) 8%, var(--paper))" }
+    }
+  },
+  "typography": {
+    "font-display": { "type": "fontFamily", "value": "\"Playfair Display\", Georgia, serif", "weights": [700, 900], "usage": "Masthead e manchetes" },
+    "font-serif": { "type": "fontFamily", "value": "\"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, serif", "usage": "Corpo da matéria (18–20px, line-height 1.65, 62–70ch)" },
+    "font-sans": { "type": "fontFamily", "value": "\"Inter Variable\", Inter, system-ui, sans-serif", "usage": "UI, navegação, metadados e controles" },
+    "font-pixel": { "type": "fontFamily", "value": "\"Pixelify Sans\", \"JetBrains Mono\", monospace", "usage": "Somente rótulos curtos (kicker, nota, edição), mínimo 12px, com suporte completo a acentos PT-BR (ç, ã, é, õ, Á, É, Ç)" },
+    "font-mono": { "type": "fontFamily", "value": "\"JetBrains Mono\", ui-monospace, monospace", "usage": "Datas, tempo de leitura, atalhos de teclado e assinatura ASCII" },
+    "scalePx": [12, 14, 18, 22, 28, 36, 48, 64]
+  },
+  "layout": {
+    "baseUnitPx": 4,
+    "columns": 12,
+    "containerMaxPx": 1248,
+    "gutterPx": 24,
+    "breakpointsPx": { "sm": 600, "md": 900, "lg": 1200 },
+    "radius": "0px",
+    "shadows": "none",
+    "focusRing": "2px solid var(--ember), offset 2px"
+  },
+  "motion": {
+    "durFast": "120ms",
+    "durBase": "200ms",
+    "durSlow": "320ms",
+    "durXSlow": "560ms",
+    "easeOut": "cubic-bezier(.2,.7,.2,1)",
+    "easeStep": "steps(8, end)",
+    "reducedMotion": "Reduz durações para 1ms, desliga ticker animado, steps animados e View Transitions"
+  }
+}

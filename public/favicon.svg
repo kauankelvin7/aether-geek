@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0A84FF"/>
-      <stop offset="1" stop-color="#BF5AF2"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#07070A"/>
-  <path d="M32 10 L54 50 L44 50 L32 26 L20 50 L10 50 Z" fill="url(#g)"/>
-  <circle cx="32" cy="14" r="3.5" fill="#F5F5F7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" width="44" height="44" shape-rendering="crispEdges" role="img" aria-label="Aether Geek">
+  <rect width="11" height="11" fill="#F6F2E8"/>
+  <g transform="translate(2 2)">
+    <path fill="#14141A" d="M2 0h3v1H2zM1 1h2v1H1zM4 1h2v1H4zM0 2h2v1H0zM5 2h2v1H5zM0 3h7v1H0zM0 4h2v3H0zM5 4h2v3H5z"/>
+    <rect x="6" y="0" width="1" height="1" fill="#B3361A"/>
+  </g>
 </svg>

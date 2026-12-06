@@ -1,9 +1,11 @@
 node_modules/
 .next/
 out/
-.env*.local
 .env
+.env.local
+.env.*.local
+.vercel
 playwright-report/
 test-results/
-*.log
-.DS_Store
+tsconfig.tsbuildinfo
+*.tsbuildinfo

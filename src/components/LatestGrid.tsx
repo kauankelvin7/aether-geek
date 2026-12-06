@@ -1,31 +1,45 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import type { Post } from '@/lib/content';
-import PostCard from './PostCard';
+import React, { useMemo, useState } from 'react';
+import type { Article } from '@/lib/domain';
+import { EmptyState } from '@/design-system/ui/EmptyState';
+import { useI18n } from '@/lib/i18n/I18nProvider';
+import { StoryCard } from './editorial/StoryCard';
 
-const FILTERS = [
-  { slug: 'todas', name: 'Todas', accent: 'var(--accent-ether)' },
-  { slug: 'games', name: 'Games', accent: 'var(--accent-ember)' },
-  { slug: 'cinema', name: 'Cinema', accent: 'var(--accent-gilt)' },
-  { slug: 'series', name: 'Séries', accent: 'var(--accent-ether)' },
-  { slug: 'tecnologia', name: 'Tecnologia', accent: 'var(--accent-sky)' },
-  { slug: 'reviews', name: 'Reviews', accent: 'var(--accent-gilt)' },
-] as const;
-
-/** Grid de últimas matérias com filtro rápido por editoria (chips pixel, aria-pressed). */
-export default function LatestGrid({ posts }: { posts: Post[] }) {
+/**
+ * Grid de últimas matérias da capa com filtro editorial acessível (aria-pressed).
+ * Recebe apenas matérias deduplicadas pelo servidor.
+ */
+export default function LatestGrid({ posts }: { posts: Article[] }) {
+  const { t } = useI18n();
   const [filter, setFilter] = useState<string>('todas');
+
+  const filters = useMemo(
+    () => [
+      { slug: 'todas', name: t.home.allSections },
+      { slug: 'games', name: t.nav.games },
+      { slug: 'cinema', name: t.nav.cinema },
+      { slug: 'series', name: t.nav.series },
+      { slug: 'tecnologia', name: t.nav.tecnologia },
+      { slug: 'reviews', name: t.nav.reviews },
+    ],
+    [t],
+  );
+
   const visible = useMemo(() => {
     if (filter === 'todas') return posts;
-    if (filter === 'reviews') return posts.filter((p) => p.review);
-    return posts.filter((p) => p.editorias.includes(filter as Post['editorias'][number]));
+    if (filter === 'reviews') return posts.filter((p) => Boolean(p.review));
+    return posts.filter((p) => p.editorias.includes(filter as Article['editorias'][number]));
   }, [filter, posts]);
 
   return (
     <div>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por editoria">
-        {FILTERS.map((f) => {
+      <div
+        className="flex flex-wrap gap-1.5 border-b border-[var(--rule)] pb-4"
+        role="group"
+        aria-label={t.footer.sectionsTitle}
+      >
+        {filters.map((f) => {
           const active = filter === f.slug;
           return (
             <button
@@ -33,11 +47,10 @@ export default function LatestGrid({ posts }: { posts: Post[] }) {
               type="button"
               onClick={() => setFilter(f.slug)}
               aria-pressed={active}
-              style={{ '--c': f.accent } as React.CSSProperties}
-              className={`inline-flex min-h-[36px] items-center border px-3 font-pixel text-[0.68rem] transition-colors ${
+              className={`min-h-[36px] border px-3 font-pixel text-[0.75rem] uppercase tracking-[0.05em] transition-colors ${
                 active
-                  ? 'border-[var(--c)] bg-[var(--c)] text-onAccent'
-                  : 'border-line bg-panel text-secondary hover:text-primary'
+                  ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--on-ink)]'
+                  : 'border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
               }`}
             >
               {f.name}
@@ -45,19 +58,21 @@ export default function LatestGrid({ posts }: { posts: Post[] }) {
           );
         })}
       </div>
+
       <p aria-live="polite" className="sr-only">
-        {visible.length} {visible.length === 1 ? 'matéria exibida' : 'matérias exibidas'}
+        {visible.length}
       </p>
+
       {visible.length > 0 ? (
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p) => (
-            <PostCard key={p.slug} post={p} />
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((post) => (
+            <StoryCard key={post.id} post={post} variant="secondary" showSave />
           ))}
         </div>
       ) : (
-        <p className="mt-6 border border-dashed border-line p-6 text-sm text-secondary">
-          Ainda não há matérias nesta editoria. As próximas entram na curadoria da semana.
-        </p>
+        <div className="mt-6">
+          <EmptyState title={t.home.latestHeading} description={t.home.noStoriesInSection} />
+        </div>
       )}
     </div>
   );

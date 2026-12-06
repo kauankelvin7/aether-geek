@@ -1,1 +1,41 @@
-{"dependencies":{"@fontsource-variable/bricolage-grotesque":"^5.3.0","@fontsource/jetbrains-mono":"^5.3.0","@fontsource/silkscreen":"^5.3.0","next":"^15.2.4","react":"^19.0.0","react-dom":"^19.0.0","zod":"^3.24.2"},"description":"Aether Geek — Cultura pop em alta definição. Portal editorial em Next.js (App Router) + TypeScript + Tailwind CSS.","devDependencies":{"@playwright/test":"^1.49.1","@types/node":"^22.13.4","@types/react":"^19.0.8","@types/react-dom":"^19.0.4","autoprefixer":"^10.4.20","postcss":"^8.5.2","tailwindcss":"^3.4.17","typescript":"^5.7.3"},"name":"aether-geek","private":true,"scripts":{"build":"next build","dev":"next dev","muse":"node scripts/muse-cli.mjs","start":"next start","test:e2e":"playwright test","typecheck":"tsc --noEmit"},"version":"1.0.0"}
+{
+  "name": "aether-geek",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aether Geek — Jornal digital de cultura pop e tecnologia (Direção A: jornal puro, pixel só nos acentos). Next.js App Router + TypeScript + Aether DS.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "muse": "node scripts/muse-cli.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanitize-html": "^2.18.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.4",
+    "@types/sanitize-html": "^2.16.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  }
+}

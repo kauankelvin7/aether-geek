@@ -78,9 +78,15 @@ Arquivo `content/posts/<slug>.json`, validado por Zod em `src/lib/content.ts` �
 | `cover.alt` | obrigatório, ≥ 10 caracteres, descreve a imagem de verdade |
 | `cover.caption` / `cover.credit` | legenda editorial e detentor da imagem, sempre |
 | `status` | `draft`, `published` ou `archived` — rascunho nasce `draft` |
-| `sources` | ≥ 1 fonte primária, sempre `https://` |
-| `review` (opcional) | `score` 0–10, `verdict`, `pros[]` e `cons[]` — obrigatório em reviews |
-| `contentHtml` | HTML do corpo: `<p>`, `<h2>`, `<blockquote>`; ≥ 200 caracteres |
+| `sources` | ≥ 1 fonte primária, sempre `https://` (`type`: `primary` ou `secondary`, padrão `primary`) |
+| `kicker` (opcional) | rótulo curto (2–40 caracteres) exibido acima da manchete em fonte pixel |
+| `dateRule` (opcional) | `published` (padrão), `updated` ou `revisited` — transparência de datação |
+| `corrections` (opcional) | array `{ date, note }` exibido na matéria e em `/correcoes` |
+| `review` (opcional) | `score` 0–10, `subject`, `platform`, `verdict`, `pros[]` e `cons[]` — obrigatório em reviews |
+| `blocks` (opcional) | blocos estruturados (`video`, `loop`, `gallery`, `embed`, `table`, `spoiler` etc.) |
+| `contentHtml` | HTML editorial (sanitizado por allowlist): `<p>`, `<h2>`, `<blockquote>`; ≥ 200 caracteres |
+
+> **Curadoria da capa (`content/home-layout.json`):** permite definir `editionNumber`, `leadSlug`, `columnSlugs`, `secondarySlugs`, `trendingSlugs`, `featuredReviewSlug` e `tickerSlugs`. Slots vazios usam fallback automático e o servidor garante zero duplicação por ID na mesma capa.
 
 Exemplo mínimo de payload (POST `/api/muse/posts`):
 
