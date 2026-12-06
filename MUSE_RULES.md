@@ -155,4 +155,4 @@ Resumo das regras do `.agent/skills/humanizer-br/SKILL.md` aplicadas ao Aether G
 2. Nada de tom de anotação interna: nenhum trecho pode soar como lembrete, rascunho ou observação de processo.
 3. Nada de ênfase em CAIXA ALTA, exceto a grafia oficial de uma marca.
 4. Todo item de lista (prós, contras, destaques) é uma frase editorial completa, com sujeito e contexto — nunca fragmento telegráfico.
-5. Links de afiliado conferidos um a um, com a URL exata fornecida pelo dono — nunca trocar por link genérico do perfil nem presumir a URL do produto.
+5. Links de afiliado conferidos um a um, com a URL exata fornecida pelo dono — nunca trocar por link genérico do perfil nem presumir a URL do produto. Se a matéria precisa de link de afiliado de um produto, pedir a URL exata ao dono antes de publicar.
