@@ -39,16 +39,13 @@ describe('Bloco A.1 — PT-BR padrão inicial e tradução de categorias no tick
     });
   });
 
-  it('traduz categorias como "Cinema & Séries" e "Tech" conforme o idioma ativo', () => {
-    expect(localizeCategory('Cinema & Séries', DICTIONARIES.en)).toBe('Cinema & Series');
-    expect(localizeCategory('Cinema & Séries', DICTIONARIES['pt-BR'])).toBe('Cinema & Séries');
-    expect(localizeCategory('Cinema & Séries', DICTIONARIES.es)).toBe('Cine y Series');
-    expect(localizeKicker(undefined, 'Cinema & Séries', DICTIONARIES.en)).toBe('Cinema & Series');
-    expect(localizeKicker('Cinema & Séries', 'Cinema & Séries', DICTIONARIES.en)).toBe(
-      'Cinema & Series',
-    );
+  it('normaliza rótulos legados e retorna sempre editorias canônicas D5 (sem Cinema & Séries nem Tech)', () => {
+    expect(localizeCategory('Cinema', DICTIONARIES['pt-BR'])).toBe('Cinema');
+    expect(localizeCategory('Séries', DICTIONARIES['pt-BR'])).toBe('Séries');
     expect(localizeCategory('Tech', DICTIONARIES['pt-BR'])).toBe('Tecnologia');
-    expect(localizeCategory('Tech', DICTIONARIES.en)).toBe('Tech');
+    expect(localizeCategory('Tecnologia', DICTIONARIES['pt-BR'])).toBe('Tecnologia');
+    expect(localizeKicker(undefined, 'Tech', DICTIONARIES['pt-BR'])).toBe('Tecnologia');
+    expect(localizeKicker('series', 'Séries', DICTIONARIES['pt-BR'])).toBe('Séries');
   });
 });
 
