@@ -2,11 +2,22 @@ import type { NextConfig } from 'next';
 
 const isProd = process.env.NODE_ENV === 'production';
 
+// Host do Supabase Storage do projeto (as capas vivem no bucket `covers`).
+// Derivado da URL do projeto quando presente; o fallback é o host atual.
+const SUPABASE_HOST = (() => {
+  try {
+    const u = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+    return u ? new URL(u).hostname : 'udnjgnuwnzvrgwjfsaej.supabase.co';
+  } catch {
+    return 'udnjgnuwnzvrgwjfsaej.supabase.co';
+  }
+})();
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   isProd ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: https://${SUPABASE_HOST}`,
   "font-src 'self' data:",
   "connect-src 'self'",
   "media-src 'self' blob:",
@@ -38,9 +49,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2592000,
-    // Capas são arquivos locais otimizados em build de conteúdo (WebP em public/).
-    // Nenhum domínio remoto é permitido: zero hotlink por política editorial.
-    remotePatterns: [],
+    // Capas vivem no bucket `covers` do Supabase Storage do próprio projeto
+    // (nunca hotlink de terceiros): só esse host é permitido como remoto.
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: SUPABASE_HOST,
+        pathname: '/storage/v1/object/public/covers/**',
+      },
+    ],
   },
   async headers() {
     return [

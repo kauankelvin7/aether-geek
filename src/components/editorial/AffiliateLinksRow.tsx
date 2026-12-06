@@ -45,9 +45,6 @@ export function AffiliateLinksRow({ links }: { links?: AffiliateLink[] }) {
           </a>
         ))}
       </div>
-      <p className="mt-2 font-mono text-[0.6875rem] leading-relaxed text-[var(--ink-3)]">
-        {t.article.affiliateDisclosure}
-      </p>
     </div>
   );
 }

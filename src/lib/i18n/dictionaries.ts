@@ -113,7 +113,6 @@ export interface Dictionary {
     endNewsletterTitle: string;
     endNewsletterDesc: string;
     affiliateHeading: string;
-    affiliateDisclosure: string;
   };
   section: {
     kicker: string;
@@ -377,8 +376,6 @@ const ptBR: Dictionary = {
     endNewsletterDesc:
       'Uma curadoria editorial por semana com fontes primárias em games, cinema, séries e tecnologia. Sem spam.',
     affiliateHeading: 'Onde encontrar',
-    affiliateDisclosure:
-      'Links de afiliado podem gerar comissão sem custo extra para você.',
   },
   section: {
     kicker: 'EDITORIA',
@@ -651,8 +648,6 @@ const en: Dictionary = {
     endNewsletterDesc:
       'One curated dispatch per week backed by primary sources in games, cinema, series, and tech. Zero spam.',
     affiliateHeading: 'Where to buy',
-    affiliateDisclosure:
-      'Affiliate links may earn us a commission at no extra cost to you.',
   },
   section: {
     kicker: 'SECTION',
@@ -925,8 +920,6 @@ const es: Dictionary = {
     endNewsletterDesc:
       'Una selección editorial por semana con fuentes primarias de videojuegos, cine, series y tecnología. Cero spam.',
     affiliateHeading: 'Dónde encontrarlo',
-    affiliateDisclosure:
-      'Los enlaces de afiliado pueden generar comisión sin costo adicional para ti.',
   },
   section: {
     kicker: 'SECCIÓN',
