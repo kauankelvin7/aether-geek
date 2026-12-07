@@ -63,7 +63,15 @@ export const metadata: Metadata = {
     template: `%s — ${BRAND.name}`,
   },
   description: BRAND.description,
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
     siteName: BRAND.name,
@@ -75,6 +83,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image' },
   alternates: {
+    canonical: SITE_URL,
     types: { 'application/rss+xml': `${SITE_URL}/rss.xml` },
   },
 };
@@ -90,6 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     '@type': 'NewsMediaOrganization',
     name: BRAND.name,
     url: SITE_URL,
+    logo: `${SITE_URL}/icon-512.png`,
     slogan: BRAND.tagline,
     publishingPrinciples: `${SITE_URL}/sobre`,
     correctionsPolicy: `${SITE_URL}/correcoes`,
