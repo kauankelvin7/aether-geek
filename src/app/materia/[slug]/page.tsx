@@ -9,6 +9,7 @@ import {
   getRelatedPosts,
 } from '@/lib/content';
 import { BRAND } from '@/lib/brand';
+import { absoluteCoverImageUrl, coverImageUrl } from '@/lib/cover';
 import { editoriaKicker, editoriaLabel } from '@/lib/editorias';
 import { safeJsonLd, sanitizeEditorialHtml } from '@/lib/sanitize';
 import { extractTocAndInjectIds } from '@/lib/toc';
@@ -68,16 +69,19 @@ export async function generateMetadata({
       modifiedTime: post.updatedAt,
       authors: [post.author],
       section: editoriaLabel(post.editorias[0]),
+      // og:image principal é a capa oficial da matéria (base64 no
+      // banco servida por /api/covers/<slug>, URL absoluta https —
+      // nunca data URI); o card gerado /api/og fica como reserva.
       images: [
+        { url: absoluteCoverImageUrl(post), alt: post.cover.alt },
         { url: ogUrl, width: 1200, height: 630, alt: post.title },
-        { url: post.cover.src, alt: post.cover.alt },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.subtitle,
-      images: [ogUrl],
+      images: [absoluteCoverImageUrl(post)],
     },
   };
 }
@@ -119,7 +123,7 @@ export default async function MateriaPage({
     '@type': post.review ? 'Review' : 'NewsArticle',
     headline: post.title,
     description: post.subtitle,
-    image: [`${SITE_URL}${post.cover.src}`],
+    image: [absoluteCoverImageUrl(post)],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: { '@type': 'Person', name: post.author, url: `${SITE_URL}/equipe` },
@@ -206,7 +210,7 @@ export default async function MateriaPage({
       <figure className="mx-auto mt-8 max-w-4xl">
         <div className="relative aspect-video overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
           <PostCover
-            src={post.cover.src}
+            src={coverImageUrl(post)}
             alt={post.cover.alt}
             title={post.title}
             category={post.category}

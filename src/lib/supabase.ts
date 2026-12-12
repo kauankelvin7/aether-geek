@@ -43,6 +43,89 @@ export interface PostRow {
   date_rule?: string | null;
   ficha?: unknown;
   blocks?: unknown;
+  /**
+   * Subcampos da capa extraídos do jsonb sem o base64 (ver POST_SELECT).
+   * Presentes nas leituras reais; mocks antigos podem trazer `cover`
+   * como objeto — normalizePostRow aceita os dois formatos.
+   */
+  cover_src?: string | null;
+  cover_alt?: string | null;
+  cover_caption?: string | null;
+  cover_credit?: string | null;
+  cover_license?: string | null;
+  cover_mime?: string | null;
+  cover_sha?: string | null;
+}
+
+/**
+ * Colunas lidas de `posts` nas listagens e na matéria.
+ *
+ * A capa oficial vive em base64 dentro do jsonb `cover`
+ * (cover.base64 + cover.mime + cover.sha, decisão de 12/12/2026).
+ * Um `select('*')` arrastaria os bytes de todas as capas em toda
+ * leitura, então a capa é extraída por subcampo — mime/sha indicam
+ * que existe base64 e versionam a URL /api/covers/<slug>, sem nunca
+ * trazer os bytes para a listagem.
+ */
+const POST_SELECT = [
+  'id',
+  'slug',
+  'kicker',
+  'title',
+  'subtitle',
+  'category',
+  'editorias',
+  'tags',
+  'author',
+  'published_at',
+  'updated_at',
+  'date_rule',
+  'read_time_minutes',
+  'is_hero',
+  'is_trending',
+  'is_featured_review',
+  'status',
+  'sources',
+  'corrections',
+  'ficha',
+  'review',
+  'affiliate_links',
+  'blocks',
+  'content_html',
+  'cover_src:cover->>src',
+  'cover_alt:cover->>alt',
+  'cover_caption:cover->>caption',
+  'cover_credit:cover->>credit',
+  'cover_license:cover->>license',
+  'cover_mime:cover->>mime',
+  'cover_sha:cover->>sha',
+].join(',');
+
+/**
+ * Garante `row.cover` como objeto {src, alt, caption, credit, ...}
+ * a partir dos subcampos extraídos, e remove qualquer base64 que
+ * tenha vindo junto por engano (bytes da capa só saem pela rota
+ * /api/covers/<slug>, nunca numa listagem).
+ */
+function normalizePostRow(row: PostRow): PostRow {
+  const cover = row.cover as Record<string, unknown> | null;
+  if (cover && typeof cover === 'object' && typeof cover.src === 'string') {
+    if (!('base64' in cover)) return row;
+    const { base64: _dropped, ...rest } = cover;
+    return { ...row, cover: rest };
+  }
+  return {
+    ...row,
+    cover: {
+      src: row.cover_src ?? '',
+      alt: row.cover_alt ?? '',
+      caption: row.cover_caption ?? '',
+      credit: row.cover_credit ?? '',
+      ...(row.cover_license ? { license: row.cover_license } : {}),
+      ...(row.cover_mime ? { mime: row.cover_mime } : {}),
+      ...(row.cover_sha ? { sha: row.cover_sha } : {}),
+    },
+  };
 }
 
 export interface HomeLayoutRow {
@@ -92,7 +175,8 @@ function asStringArray(value: unknown): string[] | undefined {
  * o chamador registra o erro e ignora a linha, em vez de derrubar
  * a home por causa de uma matéria inválida.
  */
-export function mapPostRowToArticle(row: PostRow) {
+export function mapPostRowToArticle(rawRow: PostRow) {
+  const row = normalizePostRow(rawRow);
   const parsed = PostSchema.safeParse({
     id: row.id,
     slug: row.slug,
@@ -152,7 +236,18 @@ export function mapArticleToPostRow(article: Post): PostRow {
     updated_at: article.updatedAt,
     date_rule: article.dateRule ?? 'published',
     read_time_minutes: article.readTimeMinutes,
-    cover: article.cover,
+    // mime/sha/base64 da capa não são escritos por este caminho: os
+    // bytes em base64 são gravados pelo fluxo de publicação/backfill
+    // direto no jsonb, e updatePostRowBySlug preserva os existentes
+    // quando o src não muda. Escrever mime sem bytes faria o front
+    // apontar para /api/covers/<slug> sem imagem atrás.
+    cover: {
+      src: article.cover.src,
+      alt: article.cover.alt,
+      caption: article.cover.caption,
+      credit: article.cover.credit,
+      ...(article.cover.license ? { license: article.cover.license } : {}),
+    },
     is_hero: article.isHero ?? false,
     is_trending: article.isTrending ?? false,
     is_featured_review: article.isFeaturedReview ?? false,
@@ -186,10 +281,10 @@ export async function fetchPostsFromSupabase(
 ) {
   const { data, error } = await supabase
     .from('posts')
-    .select('*')
+    .select(POST_SELECT)
     .order('published_at', { ascending: false });
   if (error) throw new Error(`Falha ao ler posts do Supabase: ${error.message}`);
-  const rows = (data ?? []) as PostRow[];
+  const rows = ((data ?? []) as unknown as PostRow[]).map(normalizePostRow);
   const posts = rows
     .map((row) => mapPostRowToArticle(row))
     .filter((p): p is NonNullable<typeof p> => p !== null);
@@ -295,7 +390,7 @@ export async function fetchPostRowBySlug(
 ): Promise<PostRow | null> {
   const { data, error } = await supabase
     .from('posts')
-    .select('*')
+    .select(POST_SELECT)
     .eq('slug', slug)
     .maybeSingle();
   if (error) {
@@ -303,7 +398,38 @@ export async function fetchPostRowBySlug(
       `Falha ao ler post ${slug} do Supabase: ${asWriteError(error).message}`,
     );
   }
-  return (data ?? null) as PostRow | null;
+  return data ? normalizePostRow(data as unknown as PostRow) : null;
+}
+
+/**
+ * Lê os bytes em base64 da capa de uma matéria publicada — a única
+ * leitura que traz cover.base64, usada só pela rota
+ * /api/covers/<slug>. Retorna null quando a matéria não existe, não
+ * está publicada ou ainda não tem capa em base64 (front cai para
+ * cover.src nesse caso).
+ */
+export async function fetchCoverBase64BySlug(
+  slug: string,
+  supabase: SupabaseClient = getSupabaseClient(),
+): Promise<{ base64: string; mime: string; sha?: string } | null> {
+  const { data, error } = await supabase
+    .from('posts')
+    .select('status,base64:cover->>base64,mime:cover->>mime,sha:cover->>sha')
+    .eq('slug', slug)
+    .maybeSingle();
+  if (error) {
+    throw new Error(
+      `Falha ao ler capa de ${slug} do Supabase: ${asWriteError(error).message}`,
+    );
+  }
+  const row = data as {
+    status?: string;
+    base64?: string | null;
+    mime?: string | null;
+    sha?: string | null;
+  } | null;
+  if (!row || row.status !== 'published' || !row.base64 || !row.mime) return null;
+  return { base64: row.base64, mime: row.mime, sha: row.sha ?? undefined };
 }
 
 /**
@@ -314,14 +440,14 @@ export async function insertPostRow(
   row: PostRow,
   supabase: SupabaseClient = getSupabaseClient(),
 ): Promise<PostRow> {
-  const { data, error } = await supabase.from('posts').insert(row).select();
+  const { data, error } = await supabase.from('posts').insert(row).select(POST_SELECT);
   if (error) {
     const e = asWriteError(error);
     const err = new Error(`Falha ao inserir post no Supabase: ${e.message}`);
     if (e.code) (err as { code?: string }).code = e.code;
     throw err;
   }
-  const inserted = (data ?? []) as PostRow[];
+  const inserted = ((data ?? []) as unknown as PostRow[]).map(normalizePostRow);
   if (inserted.length !== 1) {
     throw new Error('Insert em posts não retornou exatamente 1 linha.');
   }
@@ -340,17 +466,47 @@ export async function updatePostRowBySlug(
   row: PostRow,
   supabase: SupabaseClient = getSupabaseClient(),
 ): Promise<PostRow | null> {
+  // Preserva a capa em base64 já gravada quando a atualização não
+  // troca a imagem (mesmo cover.src e nenhum base64 novo no payload):
+  // sem isso, qualquer edição de texto apagaria cover.base64 do jsonb
+  // e a matéria voltaria para o fallback cover.src. Se o src mudou,
+  // o base64 antigo é descartado de propósito — imagem nova pede
+  // backfill novo, nunca servir os bytes da capa anterior.
+  const incomingCover = row.cover as Record<string, unknown> | null;
+  if (incomingCover && typeof incomingCover === 'object' && !incomingCover.base64) {
+    const { data: existing } = await supabase
+      .from('posts')
+      .select('cover')
+      .eq('slug', slug)
+      .maybeSingle();
+    const existingCover = (existing as { cover?: Record<string, unknown> } | null)?.cover;
+    if (
+      existingCover &&
+      typeof existingCover.base64 === 'string' &&
+      existingCover.src === incomingCover.src
+    ) {
+      row = {
+        ...row,
+        cover: {
+          ...incomingCover,
+          base64: existingCover.base64,
+          mime: existingCover.mime,
+          sha: existingCover.sha,
+        },
+      };
+    }
+  }
   const { data, error } = await supabase
     .from('posts')
     .update(row)
     .eq('slug', slug)
-    .select();
+    .select(POST_SELECT);
   if (error) {
     throw new Error(
       `Falha ao atualizar post no Supabase: ${asWriteError(error).message}`,
     );
   }
-  const updated = (data ?? []) as PostRow[];
+  const updated = ((data ?? []) as unknown as PostRow[]).map(normalizePostRow);
   if (updated.length === 0) return null;
   if (updated.length !== 1) {
     throw new Error(`Update em posts afetou ${updated.length} linhas (slug=${slug}).`);

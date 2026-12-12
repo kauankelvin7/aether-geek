@@ -139,6 +139,16 @@ export interface Article {
     caption: string;
     credit: string;
     license?: string;
+    /**
+     * Presente quando a imagem oficial da capa está guardada em base64
+     * no banco (cover.base64 no jsonb `posts.cover`, decisão de
+     * 12/12/2026): o front serve a capa via /api/covers/<slug> e usa
+     * `src` só como fallback. O base64 em si nunca entra no Article —
+     * listagens não carregam os bytes da imagem.
+     */
+    mime?: string;
+    /** Hash curto (sha256 truncado) dos bytes da capa: versiona a URL. */
+    sha?: string;
   };
   isHero: boolean;
   isTrending: boolean;

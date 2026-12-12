@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { coverImageUrl } from '@/lib/cover';
 import type { Article } from '@/lib/domain';
 import { editoriaKicker } from '@/lib/editorias';
 import { Kicker } from '@/design-system/ui/Kicker';
@@ -48,7 +49,7 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
           className="group relative block aspect-[16/10] overflow-hidden border border-[var(--rule)] lg:col-span-5"
         >
           <PostCover
-            src={post.cover.src}
+            src={coverImageUrl(post)}
             alt={post.cover.alt}
             title={post.title}
             category={post.category}

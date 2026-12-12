@@ -165,6 +165,17 @@ export const PostSchema = z.object({
     caption: z.string().min(10),
     credit: z.string().min(2),
     license: z.string().optional(),
+    // Capa em base64 no banco (12/12/2026): mime presente indica que
+    // cover.base64 existe no jsonb e o front serve /api/covers/<slug>.
+    // O base64 nunca passa pelo schema nem pelas listagens.
+    mime: z
+      .string()
+      .regex(/^image\/(webp|jpeg|png|avif)$/, 'cover.mime deve ser um tipo de imagem')
+      .optional(),
+    sha: z
+      .string()
+      .regex(/^[a-f0-9]{8,64}$/, 'cover.sha deve ser hash hexadecimal curto')
+      .optional(),
   }),
   isHero: z.boolean().default(false),
   isTrending: z.boolean().default(false),

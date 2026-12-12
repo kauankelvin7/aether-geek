@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { coverImageUrl } from '@/lib/cover';
 import type { Article } from '@/lib/domain';
 import { editoriaKicker } from '@/lib/editorias';
 import { formatDate } from '@/lib/format';
@@ -48,7 +49,7 @@ export function StoryCard({
         <Link href={href} className="block" data-track-type={trackType} data-slug={post.slug}>
           <div className="relative aspect-video overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
             <PostCover
-              src={post.cover.src}
+              src={coverImageUrl(post)}
               alt={post.cover.alt}
               title={post.title}
               category={post.category}
@@ -113,7 +114,7 @@ export function StoryCard({
         <Link href={href} className="block space-y-2.5" data-track-type={trackType} data-slug={post.slug}>
           <div className="relative aspect-[4/3] overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
             <PostCover
-              src={post.cover.src}
+              src={coverImageUrl(post)}
               alt={post.cover.alt}
               title={post.title}
               category={post.category}
@@ -180,7 +181,7 @@ export function StoryCard({
           className="relative h-16 w-20 shrink-0 overflow-hidden border border-[var(--rule)]"
         >
           <PostCover
-            src={post.cover.src}
+            src={coverImageUrl(post)}
             alt={post.cover.alt}
             title={post.title}
             category={post.category}
@@ -197,7 +198,7 @@ export function StoryCard({
       <Link href={href} className="block" data-track-type={trackType} data-slug={post.slug}>
         <div className="relative aspect-video overflow-hidden border-b border-[var(--rule)] bg-[var(--paper-sunk)]">
           <PostCover
-            src={post.cover.src}
+            src={coverImageUrl(post)}
             alt={post.cover.alt}
             title={post.title}
             category={post.category}
