@@ -24,6 +24,10 @@ export const EVENT_TYPES = [
   // Visualizações (disparo programático via trackEvent, não por clique):
   'home_view', // 1 evento por visualização da home — slug NULL, target '/'
   'page_view', // fallback documentado — target = caminho da página ('/' na home)
+  'article_view', // 1 evento por visualização de matéria — slug da matéria,
+  // target = host do referrer ('direto' sem referrer). Gravado pela rota
+  // /api/views junto do contador agregado, sem IP nem dado pessoal:
+  // é a série temporal que o post_views (só contador) não guarda.
 ] as const;
 
 export type AnalyticsEventType = (typeof EVENT_TYPES)[number];

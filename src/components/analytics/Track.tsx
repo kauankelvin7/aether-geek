@@ -71,9 +71,39 @@ function sendJson(path: string, payload: Record<string, unknown>): void {
   }
 }
 
+const NOTRACK_KEY = 'eg-notrack';
+
+/**
+ * Opt-out das nossas próprias verificações: abrir qualquer página com
+ * ?eg_notrack=1 grava a flag neste navegador e as views param de
+ * contar aqui (?eg_notrack=0 desfaz). Sem isso, conferir matéria no
+ * celular vira "leitura" nas métricas.
+ */
+function isNotrack(): boolean {
+  try {
+    const param = new URLSearchParams(window.location.search).get('eg_notrack');
+    if (param === '1') window.localStorage.setItem(NOTRACK_KEY, '1');
+    if (param === '0') window.localStorage.removeItem(NOTRACK_KEY);
+    return window.localStorage.getItem(NOTRACK_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/** Só o host do referrer (sem caminho nem query): de onde o leitor veio. */
+function referrerHost(): string | undefined {
+  try {
+    if (!document.referrer) return undefined;
+    return new URL(document.referrer).hostname || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Conta 1 view por slug por sessão do navegador. Não exige consentimento. */
 export function trackView(slug: string): void {
   if (!slug || typeof window === 'undefined') return;
+  if (isNotrack()) return;
   try {
     const raw = window.sessionStorage.getItem(VIEWED_SESSION_KEY);
     const seen: unknown = raw ? JSON.parse(raw) : [];
@@ -83,7 +113,7 @@ export function trackView(slug: string): void {
   } catch {
     // sessionStorage indisponível: segue e conta mesmo assim (best-effort).
   }
-  sendJson('/api/views', { slug });
+  sendJson('/api/views', { slug, ref: referrerHost() });
 }
 
 /** Envia um evento agregado — só com consentimento de analytics. */

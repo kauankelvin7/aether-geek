@@ -72,6 +72,20 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/manifest.webmanifest',
+  // Imagem grande liberada para Google Discover/busca: as capas oficiais
+  // têm 1200px+ de largura, mas sem max-image-preview:large o Google
+  // pode limitar a prévia a thumbnail pequeno.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     type: 'website',
     siteName: BRAND.name,
