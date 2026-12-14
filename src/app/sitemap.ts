@@ -1,6 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { EDITORIAS, SITE_URL, ensurePostsLoaded, getPublishedPosts } from '@/lib/content';
 
+// ISR: sem isto o sitemap nasce estático no deploy e matéria nova publicada
+// via upsert no Supabase nunca entra até o próximo deploy. 300s é a rede de
+// segurança; a publicação também chama revalidatePath('/sitemap.xml').
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await ensurePostsLoaded();
   const posts = getPublishedPosts();
