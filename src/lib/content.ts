@@ -279,10 +279,20 @@ export function postAccent(post: Post): AccentName {
 let cache: Article[] | null = null;
 let layoutCache: HomeLayoutConfig | null = null;
 let refreshPromise: Promise<void> | null = null;
+// TTL do cache em memória. Sem expiração, uma instância serverless
+// quente que carregou os posts antes de uma publicação servia a lista
+// antiga para sempre: o POST /api/revalidate só limpa o cache da
+// instância que atende o POST, e a regeneração ISR do sitemap numa
+// instância quente antiga produzia sitemap novo com lista velha
+// (incidente de 16/12/2026: 34 matérias no sitemap contra 36 no banco).
+// Com TTL curto, qualquer instância relê o Supabase em no máximo 60s.
+const CACHE_TTL_MS = 60_000;
+let cacheLoadedAt = 0;
 
 export function clearPostsCache() {
   cache = null;
   layoutCache = null;
+  cacheLoadedAt = 0;
 }
 
 /**
@@ -300,6 +310,7 @@ export async function refreshPostsFromSupabase(): Promise<void> {
       ]);
       cache = posts;
       layoutCache = layout;
+      cacheLoadedAt = Date.now();
     } catch (err) {
       console.error(
         `[content] Supabase fora do ar ou sem credenciais — mantendo o último cache bom: ${err instanceof Error ? err.message : String(err)}`,
@@ -318,13 +329,19 @@ function ensureRefreshScheduled() {
 }
 
 /**
- * Garante o conteúdo carregado antes de renderizar: com o cache vazio,
- * AGUARDA o refresh do Supabase; com o cache quente, retorna na hora.
- * Toda rota/página que lê conteúdo chama isso primeiro — sem ele, uma
- * instância serverless nova renderiza a página vazia (ver o cabeçalho).
+ * Garante o conteúdo carregado antes de renderizar: com o cache vazio
+ * ou vencido (TTL de 60s), AGUARDA o refresh do Supabase; com o cache
+ * quente e dentro do TTL, retorna na hora. Toda rota/página que lê
+ * conteúdo chama isso primeiro — sem ele, uma instância serverless
+ * nova renderiza a página vazia (ver o cabeçalho), e sem o TTL uma
+ * instância quente antiga regenera páginas e sitemap com lista velha.
  */
 export async function ensurePostsLoaded(): Promise<void> {
-  if (cache === null || layoutCache === null) {
+  if (
+    cache === null ||
+    layoutCache === null ||
+    Date.now() - cacheLoadedAt > CACHE_TTL_MS
+  ) {
     await refreshPostsFromSupabase();
   }
 }
