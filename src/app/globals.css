@@ -519,3 +519,144 @@ ins.adsbygoogle[data-ad-status='unfilled'] {
   transition: none !important;
   transform: none !important;
 }
+
+/* ==========================================================================
+   Responsividade e acabamento editorial (20/12/2026)
+   Mobile-first: nada estoura a largura, título longo quebra com equilíbrio,
+   card ganha profundidade sutil em camadas sem sair do jornal neo-retrô.
+   ========================================================================== */
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+
+img,
+video {
+  height: auto;
+}
+
+.wrap {
+  padding-left: max(clamp(16px, 2.5vw, 24px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 2.5vw, 24px), env(safe-area-inset-right, 0px));
+}
+
+/* Profundidade sutil em camadas: sombra dura deslocada, assinatura de cartucho,
+   sem blur de pôster social. Hover levanta 2px só onde há ponteiro fino. */
+.story-card {
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+  transition:
+    transform var(--dur-base) var(--ease-press),
+    box-shadow var(--dur-base) var(--ease-press),
+    border-color var(--dur-base) var(--ease-press);
+}
+.panel-depth {
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover,
+  .story-card:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+    border-color: var(--ink);
+  }
+}
+
+/* Trilha horizontal (Na edição / abas): respiro no fim e fade na borda para
+   deixar claro que continua, sem esconder o próximo card por completo. */
+.rail-fade {
+  scroll-padding-inline: 16px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+@media (max-width: 1199px) {
+  .rail-fade {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+}
+
+/* Corpo da matéria: URL longa, tabela larga e mídia embutida nunca empurram
+   a página para o lado no celular. */
+.article-body {
+  overflow-wrap: break-word;
+}
+.article-body a {
+  overflow-wrap: anywhere;
+}
+.article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.article-body th,
+.article-body td {
+  min-width: 7.5rem;
+}
+.article-body pre,
+.article-body code {
+  overflow-wrap: anywhere;
+}
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  background-color: var(--paper-sunk);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+.article-body iframe,
+.article-body video,
+.article-body embed,
+.article-body object {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}
+.article-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Alvos de toque do rodapé e do breadcrumb sem mudar o desenho. */
+#site-footer nav a,
+#site-footer ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card {
+    transition: none !important;
+  }
+  .story-card:hover,
+  .story-card:focus-within {
+    transform: none !important;
+  }
+}
+:root[data-motion='reduced'] .story-card {
+  transition: none !important;
+}
+:root[data-motion='reduced'] .story-card:hover,
+:root[data-motion='reduced'] .story-card:focus-within {
+  transform: none !important;
+}

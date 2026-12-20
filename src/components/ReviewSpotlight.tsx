@@ -13,7 +13,7 @@ import { ProsCons } from './editorial/ProsCons';
 import { AffiliateLinksRow } from './editorial/AffiliateLinksRow';
 
 /**
- * C09 — Review da Semana (Protótipo v2):
+ * C09 — Jogo da Semana (review em destaque, atualizada toda semana):
  * - Painel em fundo --paper-sunk com régua superior grossa (2px --ink)
  * - Imagem à esquerda com dither sutil; à direita nota pixel + barra 20 blocos + prós/contras + CTA sublinhado
  */
@@ -26,27 +26,27 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
     <section
       id="review-verdict"
       aria-labelledby="review-semana"
-      className="border-y-2 border-[var(--ink)] bg-[var(--paper-sunk)] px-5 py-7 sm:px-8 sm:py-9"
+      className="panel-depth border-2 border-[var(--ink)] bg-[var(--paper-sunk)] px-4 py-6 sm:px-8 sm:py-9"
     >
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-3">
         <div className="flex items-center gap-3">
           <h2
             id="review-semana"
-            className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+            className="font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] sm:text-sm"
           >
-            ▸ Review da Semana
+            ▸ Jogo da Semana
           </h2>
           <Kicker>{kicker}</Kicker>
         </div>
         {review.platform ? (
-          <span className="font-mono text-xs text-[var(--ink-3)]">{review.platform}</span>
+          <span className="min-w-0 break-words text-right font-mono text-xs text-[var(--ink-3)]">{review.platform}</span>
         ) : null}
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start">
         <Link
           href={`/materia/${post.slug}`}
-          className="group relative block aspect-[16/10] overflow-hidden border border-[var(--rule)] lg:col-span-5"
+          className="group relative block aspect-[16/10] min-w-0 overflow-hidden border border-[var(--rule)] bg-[var(--paper)] lg:col-span-5 lg:aspect-[4/3]"
         >
           <PostCover
             src={coverImageUrl(post)}
@@ -58,14 +58,14 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
           <div aria-hidden="true" className="dither-overlay absolute inset-0" />
         </Link>
 
-        <div className="space-y-5 lg:col-span-7">
+        <div className="min-w-0 space-y-5 lg:col-span-7">
           <div>
             <Link href={`/materia/${post.slug}`} className="group block">
               <h3 className="font-display text-[length:var(--text-h2)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
                 <span className="headline-link">{post.title}</span>
               </h3>
             </Link>
-            <p className="mt-2 font-serif text-base leading-relaxed text-[var(--ink-2)]">
+            <p className="mt-2.5 font-serif text-[1.05rem] leading-relaxed text-[var(--ink-2)]">
               {review.verdict}
             </p>
           </div>

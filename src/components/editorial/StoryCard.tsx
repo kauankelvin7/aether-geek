@@ -84,7 +84,7 @@ export function StoryCard({
 
         {/* Protótipo v2: Credibilidade visível direto na capa */}
         {showSourcesStrip && post.sources.length > 0 ? (
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[var(--rule)] pt-3 font-mono text-[11px] text-[var(--ink-3)]">
+          <div className="mt-4 flex flex-col items-start gap-x-4 gap-y-1 border-t border-[var(--rule)] pt-3 font-mono text-[11px] text-[var(--ink-3)] sm:flex-row sm:flex-wrap sm:items-center">
             <span className="font-semibold uppercase tracking-[0.08em] text-[var(--ink)]">
               Fontes ▸
             </span>
@@ -94,12 +94,12 @@ export function StoryCard({
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:text-[var(--ink)] hover:decoration-[var(--accent-editorial)]"
+                className="inline-flex min-h-[36px] min-w-0 max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 py-1 text-[var(--ink-2)] underline decoration-[var(--rule)] underline-offset-4 hover:text-[var(--ink)] hover:decoration-[var(--accent-editorial)]"
               >
                 <span className="text-[10px] font-semibold uppercase text-[var(--accent-editorial)]">
                   [ {src.type === 'secondary' ? 'SECUNDÁRIA' : 'PRIMÁRIA'} ]
                 </span>
-                <span className="max-w-[260px] truncate">{src.name}</span>
+                <span className="min-w-0 break-words">{src.name}</span>
               </a>
             ))}
           </div>
@@ -110,9 +110,9 @@ export function StoryCard({
 
   if (variant === 'highlight') {
     return (
-      <article className="group flex h-full flex-col justify-between gap-3">
+      <article className="group flex h-full min-w-0 flex-col justify-between gap-3">
         <Link href={href} className="block space-y-2.5" data-track-type={trackType} data-slug={post.slug}>
-          <div className="relative aspect-[4/3] overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
+          <div className="relative aspect-[16/10] overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)] min-[700px]:aspect-[4/3]">
             <PostCover
               src={coverImageUrl(post)}
               alt={post.cover.alt}
@@ -125,11 +125,11 @@ export function StoryCard({
 
           <Kicker>{kickerLabel}</Kicker>
 
-          <Heading className="font-display text-xl font-bold leading-[1.18] tracking-[-0.015em] text-[var(--ink)]">
+          <Heading className="font-display text-lg font-bold leading-[1.18] tracking-[-0.015em] text-[var(--ink)] sm:text-xl">
             <span className="headline-link">{post.title}</span>
           </Heading>
 
-          <p className="line-clamp-2 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
+          <p className="line-clamp-3 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
             {post.subtitle}
           </p>
         </Link>
@@ -194,7 +194,7 @@ export function StoryCard({
 
   // standard / secondary / media
   return (
-    <article className="group flex h-full flex-col justify-between border border-[var(--rule)] bg-[var(--paper-raised)]">
+    <article className="story-card group flex h-full min-w-0 flex-col justify-between border border-[var(--rule)] bg-[var(--paper-raised)]">
       <Link href={href} className="block" data-track-type={trackType} data-slug={post.slug}>
         <div className="relative aspect-video overflow-hidden border-b border-[var(--rule)] bg-[var(--paper-sunk)]">
           <PostCover
@@ -213,18 +213,18 @@ export function StoryCard({
           ) : null}
         </div>
 
-        <div className="p-4 sm:p-5">
+        <div className="min-w-0 p-4 sm:p-5">
           <Kicker>{kickerLabel}</Kicker>
-          <Heading className="mt-2 font-display text-xl font-bold leading-[1.18] tracking-[-0.015em] text-[var(--ink)]">
+          <Heading className="mt-2 font-display text-lg font-bold leading-[1.18] tracking-[-0.015em] text-[var(--ink)] sm:text-xl">
             <span className="headline-link">{post.title}</span>
           </Heading>
-          <p className="mt-2 line-clamp-2 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
+          <p className="mt-2 line-clamp-3 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
             {post.subtitle}
           </p>
         </div>
       </Link>
 
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--rule)] px-4 py-2.5 sm:px-5">
+      <div className="flex min-h-[48px] items-center justify-between gap-2 border-t border-[var(--rule)] px-4 py-2 sm:px-5">
         <p className="font-mono text-[11px] text-[var(--ink-3)]">
           {post.author} · {post.readTimeMinutes} min
         </p>

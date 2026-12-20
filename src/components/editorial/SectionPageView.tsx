@@ -21,7 +21,7 @@ export function SectionPageView({ slug, editorialDescription, posts }: SectionPa
   const description = editorialDescription ?? ed.description;
 
   return (
-    <section className="py-8 sm:py-12">
+    <section className="py-6 sm:py-12">
       <header className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2.5">
@@ -51,7 +51,7 @@ export function SectionPageView({ slug, editorialDescription, posts }: SectionPa
           ) : null}
 
           {posts.length > 1 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {posts.slice(1).map((p) => (
                 <StoryCard key={p.id} post={p} variant="standard" showSave />
               ))}

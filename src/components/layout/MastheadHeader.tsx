@@ -92,14 +92,14 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
       <header id="site-header" ref={headerRef} className="bg-[var(--surface-paper)]">
         {/* Dateline (desktop >= 768px): data por extenso à esquerda + tagline à direita (D7) */}
         <div className="hidden border-b border-[var(--rule)] min-[768px]:block">
-          <div className="wrap flex h-9 items-center justify-between gap-4">
+          <div className="wrap flex min-h-9 items-center justify-between gap-4 py-1">
             <time
               dateTime={editionIsoDate}
               className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-3)]"
             >
               {formattedDate}
             </time>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
+            <p className="min-w-0 truncate text-right font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
               {BRAND.subTagline}
             </p>
           </div>
@@ -171,7 +171,7 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
                       data-target={href}
                       onMouseEnter={(e) => moveIndicator(e.currentTarget)}
                       onFocus={(e) => moveIndicator(e.currentTarget)}
-                      className={`inline-flex min-h-[46px] items-center px-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
+                      className={`inline-flex min-h-[46px] items-center px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors lg:px-3 lg:text-xs lg:tracking-[0.08em] ${
                         active
                           ? 'text-[var(--ink)]'
                           : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
@@ -189,12 +189,12 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
               </div>
             </nav>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 data-header-search-trigger="true"
-                className="inline-flex min-h-[40px] items-center gap-2 border border-[var(--rule)] bg-[var(--paper)] px-3 font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[var(--rule)] bg-[var(--paper)] px-2.5 font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] lg:px-3"
               >
                 <Search size={14} aria-hidden="true" />
                 <span>Buscar</span>
@@ -212,7 +212,7 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
 
               <a
                 href="/#newsletter"
-                className="inline-flex min-h-[40px] items-center border border-[var(--ink)] bg-[var(--ink)] px-3.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--on-ink)] transition-colors hover:bg-[var(--accent-editorial)] hover:border-[var(--accent-editorial)] hover:text-[var(--on-ember)]"
+                className="inline-flex min-h-[44px] items-center border border-[var(--ink)] bg-[var(--ink)] px-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--on-ink)] transition-colors hover:bg-[var(--accent-editorial)] hover:border-[var(--accent-editorial)] hover:text-[var(--on-ember)] lg:px-3.5"
               >
                 Assinar
               </a>
@@ -232,13 +232,13 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
         }`}
       >
         <div className="wrap flex h-full items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               tabIndex={compactVisible ? 0 : -1}
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir menu de navegação"
-              className="grid h-10 w-10 place-items-center border border-[var(--rule)] text-[var(--ink)] min-[768px]:hidden"
+              className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--rule)] text-[var(--ink)] min-[768px]:hidden"
             >
               <Menu size={18} aria-hidden="true" />
             </button>
@@ -281,7 +281,7 @@ export function MastheadHeader({ searchIndex, editionIsoDate }: MastheadHeaderPr
               tabIndex={compactVisible ? 0 : -1}
               onClick={() => setSearchOpen(true)}
               aria-label="Buscar matérias (Ctrl+K)"
-              className="grid h-10 w-10 place-items-center border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+              className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
             >
               <Search size={15} aria-hidden="true" />
             </button>

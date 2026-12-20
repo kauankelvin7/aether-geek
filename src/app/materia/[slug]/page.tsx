@@ -156,7 +156,7 @@ export default async function MateriaPage({
   };
 
   return (
-    <article className="py-8 sm:py-12">
+    <article className="py-6 sm:py-12">
       <TrackView slug={post.slug} />
       <ReadingProgress />
       <script
@@ -167,14 +167,14 @@ export default async function MateriaPage({
       {/* Cabeçalho editorial da matéria */}
       <header className="mx-auto max-w-reading">
         {/* Breadcrumb (Seção 9.1) */}
-        <nav aria-label="Caminho da matéria" className="mb-4 flex items-center gap-2 font-mono text-xs text-[var(--ink-3)]">
-          <Link href="/" className="hover:text-[var(--ink)]">
+        <nav aria-label="Caminho da matéria" className="mb-2 flex flex-wrap items-center gap-x-2 font-mono text-xs text-[var(--ink-3)]">
+          <Link href="/" className="inline-flex min-h-[36px] items-center hover:text-[var(--ink)]">
             Início
           </Link>
           <span aria-hidden="true" className="text-[var(--accent-editorial)]">
             ▸
           </span>
-          <Link href={`/editoria/${primarySlug}`} className="hover:text-[var(--ink)]">
+          <Link href={`/editoria/${primarySlug}`} className="inline-flex min-h-[36px] items-center hover:text-[var(--ink)]">
             {primaryLabel}
           </Link>
           {post.review && primarySlug !== 'reviews' ? (
@@ -207,7 +207,7 @@ export default async function MateriaPage({
       </header>
 
       {/* Mídia de abertura com legenda e crédito obrigatórios */}
-      <figure className="mx-auto mt-8 max-w-4xl">
+      <figure className="mx-auto mt-7 max-w-4xl sm:mt-8">
         <div className="relative aspect-video overflow-hidden border border-[var(--rule)] bg-[var(--paper-sunk)]">
           <PostCover
             src={coverImageUrl(post)}
@@ -270,7 +270,7 @@ export default async function MateriaPage({
             <section
               id="review-verdict"
               aria-labelledby="veredito"
-              className="mt-12 space-y-5 border-2 border-[var(--ink)] bg-[var(--paper-sunk)] p-6"
+              className="panel-depth mt-12 space-y-5 border-2 border-[var(--ink)] bg-[var(--paper-sunk)] p-4 sm:p-6"
             >
               <h2 id="veredito" className="sr-only">
                 Veredito da Review
@@ -292,7 +292,7 @@ export default async function MateriaPage({
           {!post.review && post.affiliateLinks && post.affiliateLinks.length > 0 ? (
             <section
               aria-labelledby="onde-encontrar"
-              className="mt-12 border-2 border-[var(--ink)] bg-[var(--paper-sunk)] p-6"
+              className="panel-depth mt-12 border-2 border-[var(--ink)] bg-[var(--paper-sunk)] p-4 sm:p-6"
             >
               <AffiliateLinksRow links={post.affiliateLinks} />
             </section>
@@ -372,7 +372,7 @@ export default async function MateriaPage({
           >
             ▸ Matérias relacionadas
           </h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {related.map((item) => (
               <StoryCard key={item.id} post={item} variant="standard" showSave />
             ))}

@@ -96,7 +96,7 @@ export default function LatestGrid({ posts, allPosts, inFeedSlot }: LatestGridPr
       <div
         role="tablist"
         aria-label="Filtrar últimas matérias por editoria"
-        className="scrollbar-none flex flex-nowrap gap-1 overflow-x-auto border-b border-[var(--rule)] snap-x snap-mandatory min-[768px]:flex-wrap min-[768px]:overflow-visible"
+        className="rail-fade scrollbar-none -mx-4 flex flex-nowrap gap-1 overflow-x-auto border-b border-[var(--rule)] px-4 snap-x snap-mandatory min-[768px]:mx-0 min-[768px]:flex-wrap min-[768px]:overflow-visible min-[768px]:px-0"
       >
         {filters.map((f) => {
           const active = filter === f.slug;
@@ -126,7 +126,7 @@ export default function LatestGrid({ posts, allPosts, inFeedSlot }: LatestGridPr
 
       {visible.length > 0 ? (
         <div className="mt-6 space-y-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {visible.map((post) => (
               <StoryCard key={post.id} post={post} variant="standard" showSave />
             ))}
@@ -139,7 +139,7 @@ export default function LatestGrid({ posts, allPosts, inFeedSlot }: LatestGridPr
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="min-h-[44px] border border-[var(--ink)] bg-[var(--paper)] px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--on-ink)]"
+                className="min-h-[48px] w-full border border-[var(--ink)] bg-[var(--paper)] px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--on-ink)] sm:w-auto"
               >
                 Carregar mais matérias
               </button>

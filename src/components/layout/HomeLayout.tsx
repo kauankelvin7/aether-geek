@@ -42,7 +42,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
     (lead ? 1 : 0) + column.length + highlights.length + (featuredReview ? 1 : 0) + mostRead.length;
 
   return (
-    <div data-density={density} className="space-y-12 py-6 sm:space-y-14 sm:py-8">
+    <div data-density={density} className="space-y-10 py-5 sm:space-y-14 sm:py-8">
       {/* 1. Capa 8/4 + "▸ Na edição" (numerais pixel 01–03, absorve "Em Alta" por D12) */}
       {lead ? (
         <section id="hero-section" aria-label="Capa da edição">
@@ -65,7 +65,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
                 <div className="mb-3 flex items-baseline justify-between border-b-2 border-[var(--ink)] pb-2">
                   <h2
                     id="na-edicao-titulo"
-                    className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+                    className="font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] sm:text-sm"
                   >
                     ▸ Na edição
                   </h2>
@@ -75,14 +75,14 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
                 </div>
 
                 {/* Mobile: trilha horizontal com scroll-snap; Desktop: lista vertical separada por réguas */}
-                <ol className="scrollbar-none flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:block lg:divide-y lg:divide-[var(--rule)] lg:overflow-visible lg:pb-0">
+                <ol className="rail-fade scrollbar-none -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 lg:block lg:divide-y lg:divide-[var(--rule)] lg:overflow-visible lg:pb-0">
                   {column.map((post, idx) => {
                     const num = String(idx + 1).padStart(2, '0');
                     const kicker = editoriaKicker(post.editorias[0]);
                     return (
                       <li
                         key={post.id}
-                        className="w-[82vw] max-w-[300px] shrink-0 snap-start border border-[var(--rule)] p-4 lg:w-auto lg:max-w-none lg:border-0 lg:px-0 lg:py-4 lg:first:pt-2 lg:last:pb-0"
+                        className="story-card w-[78vw] max-w-[320px] shrink-0 snap-start border border-[var(--rule)] bg-[var(--paper-raised)] p-4 min-[700px]:w-[44%] lg:w-auto lg:max-w-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none lg:first:pt-2 lg:last:pb-0"
                       >
                         <article className="group flex items-start gap-3.5">
                           <span
@@ -96,7 +96,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
                             <h3 className="mt-1.5 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-[var(--ink)]">
                               <span className="headline-link">{post.title}</span>
                             </h3>
-                            <p className="mt-1.5 line-clamp-2 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
+                            <p className="mt-1.5 line-clamp-3 font-serif text-sm leading-relaxed text-[var(--ink-2)]">
                               {post.subtitle}
                             </p>
                             <p className="mt-2 font-mono text-[11px] text-[var(--ink-3)]">
@@ -123,7 +123,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
               <SplitHeadline
                 as="h2"
                 id="destaques-titulo"
-                className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+                className="font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] sm:text-sm"
               >
                 ▸ Destaques
               </SplitHeadline>
@@ -132,9 +132,9 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
               </span>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--rule)]">
+            <div className="grid gap-8 min-[700px]:grid-cols-3 min-[700px]:gap-6 lg:gap-0 lg:divide-x lg:divide-[var(--rule)]">
               {highlights.map((post) => (
-                <div key={post.id} className="md:px-6 md:first:pl-0 md:last:pr-0">
+                <div key={post.id} className="min-w-0 lg:px-6 lg:first:pl-0 lg:last:pr-0">
                   <StoryCard post={post} variant="highlight" headingAs="h3" />
                 </div>
               ))}
@@ -146,12 +146,12 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
       {/* Slot opcional de publicidade (desligado por padrão, CLS = 0) */}
       <AdSlot placement="home-mid" />
 
-      {/* 3. Review da Semana (C09) */}
+      {/* 3. Jogo da Semana (C09) */}
       {featuredReview ? (
         <RevealBelowFold delayMs={40}>
           <SectionErrorBoundary
             fallbackTitle="Bloco indisponível"
-            fallbackDescription="Não foi possível exibir a review da semana agora."
+            fallbackDescription="Não foi possível exibir o jogo da semana agora."
             retryLabel="Tentar novamente"
           >
             <Suspense fallback={<SkeletonReviewScore />}>
@@ -175,7 +175,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
               <SplitHeadline
                 as="h2"
                 id="mais-lidas-titulo"
-                className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+                className="font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] sm:text-sm"
               >
                 ▸ {mostReadSource === 'views' ? 'Mais lidas' : 'Em alta'}
               </SplitHeadline>
@@ -184,12 +184,12 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
               </span>
             </div>
 
-            <ol className="grid gap-8 md:grid-cols-5 md:gap-0 md:divide-x md:divide-[var(--rule)]">
+            <ol className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-[var(--rule)]">
               {mostRead.map((post, idx) => {
                 const num = String(idx + 1).padStart(2, '0');
                 const kicker = editoriaKicker(post.editorias[0]);
                 return (
-                  <li key={post.id} className="md:px-5 md:first:pl-0 md:last:pr-0">
+                  <li key={post.id} className="min-w-0 border-t border-[var(--rule)] pt-4 first:border-t-0 first:pt-0 sm:[&:nth-child(2)]:border-t-0 sm:[&:nth-child(2)]:pt-0 lg:border-t-0 lg:px-5 lg:pt-0 lg:first:pl-0 lg:last:pr-0">
                     <article className="group flex items-start gap-3">
                       <span
                         aria-hidden="true"
@@ -222,7 +222,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
             <SplitHeadline
               as="h2"
               id="ultimas-titulo"
-              className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)]"
+              className="font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] sm:text-sm"
             >
               ▸ Últimas Matérias
             </SplitHeadline>
@@ -244,7 +244,7 @@ export function HomeLayout({ edition }: { edition: HomeEdition }) {
       <section
         id="newsletter-box"
         aria-labelledby="newsletter-titulo"
-        className="border-y-2 border-[var(--ink)] bg-[var(--newsletter-bg)] px-6 py-9 text-[var(--newsletter-fg)] sm:px-10 sm:py-12"
+        className="panel-depth border-2 border-[var(--ink)] bg-[var(--newsletter-bg)] px-5 py-8 text-[var(--newsletter-fg)] sm:px-10 sm:py-12"
       >
         <div id="newsletter" className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">

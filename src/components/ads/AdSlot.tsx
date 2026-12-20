@@ -47,7 +47,11 @@ export function AdSlot({ placement, slotId, className = '' }: AdSlotProps) {
     }
   }, [allowed, clientId, resolvedSlot, consent?.advertising]);
 
+  // Sem consentimento de publicidade o slot nem entra: caixa vazia reservada
+  // só polui a leitura e nunca preenche. Com consentimento, a reserva
+  // anti-CLS continua valendo.
   if (!allowed) return null;
+  if (clientId && !consent?.advertising) return null;
 
   return (
     <aside
