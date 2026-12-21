@@ -16,6 +16,10 @@ import { AffiliateLinksRow } from './editorial/AffiliateLinksRow';
  * C09 — Jogo da Semana (review em destaque, atualizada toda semana):
  * - Painel em fundo --paper-sunk com régua superior grossa (2px --ink)
  * - Imagem à esquerda com dither sutil; à direita nota pixel + barra 20 blocos + prós/contras + CTA sublinhado
+ * - Quadro da arte em 16:9 (aspect-video) em todas as larguras: a key art oficial
+ *   entra inteira, sem o object-cover cortar logotipo/personagem nas bordas
+ *   (em 4:3 no desktop e 16:10 no mobile o logo do Resident Evil Requiem cortava).
+ *   No desktop imagem e texto dividem 6/6 para a arte manter presença.
  */
 export default function ReviewSpotlight({ post }: { post: Article }) {
   if (!post.review) return null;
@@ -46,19 +50,19 @@ export default function ReviewSpotlight({ post }: { post: Article }) {
       <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start">
         <Link
           href={`/materia/${post.slug}`}
-          className="group relative block aspect-[16/10] min-w-0 overflow-hidden border border-[var(--rule)] bg-[var(--paper)] lg:col-span-5 lg:aspect-[4/3]"
+          className="group relative block aspect-video min-w-0 overflow-hidden border border-[var(--rule)] bg-[var(--paper)] lg:col-span-6"
         >
           <PostCover
             src={coverImageUrl(post)}
             alt={post.cover.alt}
             title={post.title}
             category={post.category}
-            sizes="(max-width: 1024px) 100vw, 480px"
+            sizes="(max-width: 1024px) 100vw, 560px"
           />
           <div aria-hidden="true" className="dither-overlay absolute inset-0" />
         </Link>
 
-        <div className="min-w-0 space-y-5 lg:col-span-7">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           <div>
             <Link href={`/materia/${post.slug}`} className="group block">
               <h3 className="font-display text-[length:var(--text-h2)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
